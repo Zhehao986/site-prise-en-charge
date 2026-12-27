@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traitement de l'obésité&nbsp;: renouveler à temps sa prise en charge</title>
+<meta name="description" content="Site d'information pour les personnes traitées pour l'obésité en Suisse : calendrier de renouvellement de la prise en charge, notice du stylo d'injection, résumé de ce que l'assurance de base rembourse.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+/* Layout idea: Swiss public-service paperwork. White stock, black ink, thin rules, no boxes; section names sit in a left margin
+   column on wide screens. Blue is for links and buttons only, red for what is due or stopped. The identity block is the one form-like element. */
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans Condensed";src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#595959;--hair:#C8C8C8;--blue:#1D3FAF;--red:#C8102E;
+--body:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;--display:"Fira Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}
+@media (prefers-contrast:more){:root{--grey:var(--ink);--hair:var(--ink)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto 0 clamp(0px,calc((100vw - 760px)*.35),160px);padding:10px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.4vw,3.25rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:1.375rem;line-height:1.15}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.card{border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.card>h2{margin-bottom:10px}
+.stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
+:lang(de) body{hyphens:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:780px){main>.card{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:32px;row-gap:10px}main>.card>h2{grid-column:1;grid-row:1;margin-bottom:0}main>.card>:not(h2){grid-column:2}main>footer{margin-left:222px}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.kicker{font-size:.9375rem;padding:10px 0}
+.lang{display:flex;margin-left:auto}
+.lang button{font:400 .9375rem var(--body);min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{margin-top:30px;max-width:13em}
+.intro{max-width:58ch;margin-top:14px}
+.draft{margin:6px 0}
+.state{font-size:.9375rem;color:var(--grey);margin-top:8px}
+</style>
+<style>
+.draft{margin:6px 0}
+.site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
+.site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
+.site a:hover{text-decoration:underline}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+</style>
+<header>
+  <div class="top">
+    <div class="kicker" data-k="kicker">Prise en charge de l'obésité, assurance de base suisse</div>
+    <div class="draft" data-k="draft">Projet. À relire avant diffusion.</div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" id="lang-de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-it" lang="it" aria-pressed="false">IT</button>
+      <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="site" aria-label="Pages du site">
+    <a href="index.html" data-file="index.html" aria-current="page">Accueil</a>
+    <a href="calendrier.html" data-file="calendrier.html">Calendrier</a>
+    <a href="stylo.html" data-file="stylo.html">Mode d'emploi du stylo</a>
+    <a href="prise-en-charge.html" data-file="prise-en-charge.html">Prise en charge</a>
+    <a href="a-propos.html" data-file="a-propos.html">À propos</a>
+  </nav>
+  <h1 data-k="h1">Traitement de l'obésité&nbsp;: renouveler à temps sa prise en charge</h1>
+  <p class="intro" data-k="intro">Ce site aide les personnes traitées pour l'obésité à comprendre ce que l'assurance de base rembourse, et à ne pas laisser expirer leur garantie de prise en charge.</p>
+</header>
+
+<style>
+/* The home page is an index of the site's three documents: one row each, the title is the link. */
+.index{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.index li{padding:12px 0 16px;border-top:1px solid var(--hair)}
+.index li:first-child{border-top:0;padding-top:0}
+.index a{display:inline-flex;align-items:center;min-height:44px;font:600 1.375rem/1.15 var(--display)}
+.index p,.card>p{max-width:60ch}
+.more{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="card" aria-labelledby="tools-title">
+  <h2 id="tools-title" data-k="toolsTitle">Sur ce site</h2>
+  <ul class="index">
+    <li><a href="calendrier.html" data-file="calendrier.html" data-k="t1">Calendrier de renouvellement</a><p data-k="t1d">Calcule les dates de contrôle et le moment de prendre rendez-vous.</p></li>
+    <li><a href="stylo.html" data-file="stylo.html" data-k="t2">Mode d'emploi du stylo d'injection</a><p data-k="t2d">Pour retrouver la notice officielle de votre stylo.</p></li>
+    <li><a href="prise-en-charge.html" data-file="prise-en-charge.html" data-k="t3">Ce que l'assurance de base prend en charge</a><p data-k="t3d">Un résumé de ce que l'assurance de base rembourse en cas d'obésité, et à quelles conditions.</p></li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="who-title">
+  <h2 id="who-title" data-k="whoTitle">Qui est derrière ce site</h2>
+  <p data-k="who1">Zoe, pharmacien en formation postgrade FPH dans le canton de Vaud. Projet privé, sans publicité ni financement d'une entreprise pharmaceutique ou d'une assurance.</p>
+  <p><a class="more" href="a-propos.html" data-file="a-propos.html" data-k="whoLink">En savoir plus sur ce site</a></p>
+</section>
+
+<section class="card" aria-labelledby="data-title">
+  <h2 id="data-title" data-k="dataTitle">Vos données</h2>
+  <p data-k="data1">Les calculs se font dans votre navigateur. Ce que vous saisissez n'est ni enregistré ni envoyé. Le site n'utilise ni cookies ni mesure d'audience.</p>
+  <p data-site="host">Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.</p>
+</section>
+
+<style>
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--grey);font-size:.875rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<footer>
+  <p data-k="f1">Information générale, sans valeur de conseil médical.</p>
+  <p><a href="https://tally.so/r/e5EPZo" data-k="report">Signaler une erreur</a></p>
+  <p data-k="reportNote">Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.</p>
+  <p data-k="f2">État : décembre 2026.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+/* French is the text in the page; the other three languages are held here. */
+var TR={
+ "en": {
+  "h1": "Obesity treatment: renewing your cost approval in time",
+  "intro": "This site helps people treated for obesity understand what basic health insurance reimburses, and keep their cost approval from running out.",
+  "toolsTitle": "On this site",
+  "t1": "Renewal calendar",
+  "t1d": "Works out the check dates and when to book the appointment.",
+  "t2": "Instructions for the injection pen",
+  "t2d": "Find the official leaflet for your pen.",
+  "t3": "What basic insurance covers",
+  "t3d": "A summary of what basic insurance reimburses for obesity, and under which conditions.",
+  "whoTitle": "Who is behind this site",
+  "who1": "Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no advertising and no funding from any pharmaceutical company or insurer.",
+  "whoLink": "More about this site",
+  "report": "Report an error",
+  "reportNote": "The form opens on another site, tally.so. Do not give your name or any health details there.",
+  "kicker": "Obesity care, Swiss basic health insurance",
+  "draft": "Draft. To be reviewed before release.",
+  "dataTitle": "Your data",
+  "data1": "The calculations run in your browser. What you enter is neither stored nor sent. The site uses no cookies and no audience measurement.",
+  "f1": "General information, not medical advice.",
+  "f2": "As of December 2026."
+ },
+ "de": {
+  "h1": "Adipositas-Behandlung: die Kostengutsprache rechtzeitig erneuern",
+  "intro": "Diese Website hilft Menschen, die wegen Adipositas behandelt werden, zu verstehen, was die Grundversicherung vergütet, und ihre Kostengutsprache nicht ablaufen zu lassen.",
+  "toolsTitle": "Auf dieser Website",
+  "t1": "Kalender für die Verlängerung",
+  "t1d": "Berechnet die Kontrolldaten und den Zeitpunkt für den Termin.",
+  "t2": "Gebrauchsanweisung für den Pen",
+  "t2d": "Hier finden Sie die offizielle Patienteninformation zu Ihrem Pen.",
+  "t3": "Was die Grundversicherung übernimmt",
+  "t3d": "Eine Zusammenfassung dessen, was die Grundversicherung bei Adipositas vergütet, und unter welchen Bedingungen.",
+  "whoTitle": "Wer hinter dieser Website steht",
+  "who1": "Zoe, Apotheker in FPH-Weiterbildung im Kanton Waadt. Privates Projekt, ohne Werbung und ohne Geld von Pharmaunternehmen oder Krankenkassen.",
+  "whoLink": "Mehr über diese Website",
+  "report": "Fehler melden",
+  "reportNote": "Das Formular öffnet sich auf einer anderen Website, tally.so. Geben Sie dort weder Ihren Namen noch Gesundheitsdaten an.",
+  "kicker": "Behandlung von Adipositas, Schweizer Grundversicherung",
+  "draft": "Entwurf. Vor der Veröffentlichung prüfen.",
+  "dataTitle": "Ihre Daten",
+  "data1": "Die Berechnungen erfolgen in Ihrem Browser. Ihre Eingaben werden weder gespeichert noch übermittelt. Die Website verwendet weder Cookies noch Besuchermessung.",
+  "f1": "Allgemeine Information, keine medizinische Beratung.",
+  "f2": "Stand: Dezember 2026."
+ },
+ "it": {
+  "h1": "Trattamento dell'obesità: rinnovare in tempo la garanzia di assunzione dei costi",
+  "intro": "Questo sito aiuta le persone in cura per l'obesità a capire che cosa rimborsa l'assicurazione di base e a non lasciar scadere la garanzia di assunzione dei costi.",
+  "toolsTitle": "Su questo sito",
+  "t1": "Calendario di rinnovo",
+  "t1d": "Calcola le date dei controlli e il momento in cui prendere appuntamento.",
+  "t2": "Istruzioni per l'uso della penna",
+  "t2d": "Per trovare il foglietto illustrativo ufficiale della sua penna.",
+  "t3": "Che cosa copre l'assicurazione di base",
+  "t3d": "Un riassunto di ciò che l'assicurazione di base rimborsa in caso di obesità, e a quali condizioni.",
+  "whoTitle": "Chi c'è dietro questo sito",
+  "who1": "Zoe, farmacista in formazione postgraduata FPH nel Canton Vaud. Progetto privato, senza pubblicità e senza finanziamenti da aziende farmaceutiche o da assicurazioni.",
+  "whoLink": "Saperne di più su questo sito",
+  "report": "Segnalare un errore",
+  "reportNote": "Il modulo si apre su un altro sito, tally.so. Non vi indichi né il suo nome né dati sulla salute.",
+  "kicker": "Presa in carico dell'obesità, assicurazione di base svizzera",
+  "draft": "Bozza. Da verificare prima della diffusione.",
+  "dataTitle": "I suoi dati",
+  "data1": "I calcoli avvengono nel suo browser. Ciò che inserisce non viene né registrato né inviato. Il sito non usa cookie né strumenti di misurazione delle visite.",
+  "f1": "Informazione generale, senza valore di consulenza medica.",
+  "f2": "Stato: dicembre 2026."
+ }
+};
+var LANGS=['de','fr','it','en'];
+/* Language: the #de, #fr, #it or #en part of the address if present, else the reader's browser language, else French. */
+function pickLang(){
+  var h=String(location.hash||'').slice(1).toLowerCase();
+  if(LANGS.indexOf(h)>=0) return h;
+  var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+  return 'fr';
+}
+var GROUP={fr:"Langue",en:"Language",de:"Sprache",it:"Lingua"};
+var FR={}, nodes=document.querySelectorAll('[data-k]'), cur='fr';
+nodes.forEach(function(n){ FR[n.getAttribute('data-k')]=n.textContent; });
+function setLang(l){
+  cur=l; document.documentElement.lang=l;
+  nodes.forEach(function(n){ var k=n.getAttribute('data-k'); n.textContent=(TR[l]&&TR[l][k])?TR[l][k]:FR[k]; });
+  LANGS.forEach(function(x){ document.getElementById('lang-'+x).setAttribute('aria-pressed',l===x); });
+  document.querySelector('.lang').setAttribute('aria-label',GROUP[l]);
+}
+LANGS.forEach(function(l){ document.getElementById('lang-'+l).addEventListener('click',function(){ setLang(l); try{location.hash=l;}catch(e){} }); });
+addEventListener('hashchange',function(){ var h=String(location.hash||'').slice(1).toLowerCase(); if(LANGS.indexOf(h)>=0&&h!==cur) setLang(h); });
+setLang(pickLang());
+})();
+</script>
+<script>
+(function(){
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, DRAFT={"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, HOST={"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."};
+function sync(){
+  var l=document.documentElement.lang; if(!NAME[l]) l='fr';
+  var nav=document.querySelector('nav.site');
+  if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
+  document.querySelectorAll('[data-site="draft"]').forEach(function(n){ n.textContent=DRAFT[l]; });
+  document.querySelectorAll('[data-site="host"]').forEach(function(n){ n.textContent=HOST[l]; });
+  document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
+  var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
+}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+</body>
+</html>

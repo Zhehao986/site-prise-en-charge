@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos du site Wegovy et Mounjaro</title>
+<meta name="claude:search" content="An about page for a small Swiss patient-information site on the reimbursement of obesity treatment. It says who the author is, why the site was built, what it does and does not do, how it stays independent, what happens to data and where the rules come from. A plain black-on-white page set like official paperwork, in French, German, Italian and English, marked as a draft. Also known as an imprint or about-the-author page.">
+<style>
+/* Layout idea: Swiss public-service paperwork. White stock, black ink, thin rules, no boxes; section names sit in a left margin
+   column on wide screens. Blue is for links and buttons only, red for what is due or stopped. The identity block is the one form-like element. */
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans Condensed";src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#595959;--hair:#C8C8C8;--blue:#1D3FAF;--red:#C8102E;
+--body:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;--display:"Fira Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}
+@media (prefers-contrast:more){:root{--grey:var(--ink);--hair:var(--ink)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto 0 clamp(0px,calc((100vw - 760px)*.35),160px);padding:10px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.4vw,3.25rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:1.375rem;line-height:1.15}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.card{border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.card>h2{margin-bottom:10px}
+.stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
+:lang(de) body{hyphens:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:780px){main>.card{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:32px;row-gap:10px}main>.card>h2{grid-column:1;grid-row:1;margin-bottom:0}main>.card>:not(h2){grid-column:2}main>footer{margin-left:222px}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.kicker{font-size:.9375rem;padding:10px 0}
+.lang{display:flex;margin-left:auto}
+.lang button{font:400 .9375rem var(--body);min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{margin-top:30px;max-width:13em}
+.intro{max-width:58ch;margin-top:14px}
+.draft{margin:6px 0}
+.state{font-size:.9375rem;color:var(--grey);margin-top:8px}
+</style>
+<header>
+  <div class="top">
+    <div class="kicker" data-k="kicker">Prise en charge de l'obésité, assurance de base suisse</div>
+    <div class="draft" data-k="draft">Projet. À relire avant diffusion.</div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" id="lang-de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-it" lang="it" aria-pressed="false">IT</button>
+      <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <h1 data-k="h1">Qui je suis et pourquoi ce site existe</h1>
+  <p class="intro" data-k="intro">Ce site est un projet personnel. Il aide les personnes traitées pour l'obésité à comprendre ce que l'assurance de base rembourse, et à ne pas laisser expirer leur garantie de prise en charge.</p>
+</header>
+
+<style>
+.id{margin:0;display:flex;flex-direction:column}
+.id div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--hair)}
+.id div:first-child{border-top:0;padding-top:0}
+.id dt{color:var(--grey);font-size:.9375rem}
+.id dd{margin:0;font-weight:600}
+.id .stamp{display:inline-block;font-weight:600}
+</style>
+<section class="card" aria-labelledby="who-title">
+  <h2 id="who-title" data-k="whoTitle">Qui je suis</h2>
+  <dl class="id">
+    <div><dt data-k="nameL">Nom</dt><dd>Zoe</dd></div>
+    <div><dt data-k="jobL">Profession</dt><dd data-k="jobV">Pharmacien, en formation postgrade FPH</dd></div>
+    <div><dt data-k="placeL">Canton</dt><dd data-k="placeV">Vaud</dd></div>
+  </dl>
+</section>
+
+<style>
+.card ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.card p,.card li{max-width:60ch}
+</style>
+<section class="card" aria-labelledby="why-title">
+  <h2 id="why-title" data-k="whyTitle">Pourquoi ce site</h2>
+  <p data-k="why1">Au comptoir de la pharmacie, je vois des patients interrompre leur traitement parce que la garantie de prise en charge de leur assurance a expiré avant que la nouvelle demande soit prête.</p>
+  <p data-k="why2">La règle est publique, mais elle est écrite pour des professionnels. Le patient reçoit une lettre avec une date de fin, sans calendrier.</p>
+  <p data-k="why3">J'ai construit les outils que j'aurais voulu pouvoir remettre au comptoir.</p>
+</section>
+
+<section class="card" aria-labelledby="here-title">
+  <h2 id="here-title" data-k="hereTitle">Ce que vous trouvez ici</h2>
+  <ul>
+    <li data-k="here1">Un calendrier de renouvellement, qui calcule les dates de contrôle et le moment de prendre rendez-vous.</li>
+    <li data-k="here2">Une page pour retrouver la notice officielle de son stylo d'injection.</li>
+    <li data-k="here3">Un résumé de ce que l'assurance de base rembourse en cas d'obésité.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="not-title">
+  <h2 id="not-title" data-k="notTitle">Ce que ce site ne fait pas</h2>
+  <ul>
+    <li data-k="not1">Il ne donne pas de conseil médical et ne remplace ni votre médecin ni votre pharmacie.</li>
+    <li data-k="not2">Il ne recommande aucun médicament.</li>
+    <li data-k="not3">Il ne décide pas à la place de votre assurance. Les dates calculées sont des estimations.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="ind-title">
+  <h2 id="ind-title" data-k="indTitle">Indépendance</h2>
+  <p data-k="ind1">Ce site est un projet privé, indépendant de mon employeur.</p>
+  <p data-k="ind2">Il ne reçoit aucun financement d'une entreprise pharmaceutique ou d'une assurance, et n'affiche aucune publicité.</p>
+</section>
+
+<section class="card" aria-labelledby="data-title">
+  <h2 id="data-title" data-k="dataTitle">Vos données</h2>
+  <p data-k="data1">Les calculs se font dans votre navigateur. Ce que vous saisissez n'est ni enregistré ni envoyé. Le site n'utilise ni cookies ni mesure d'audience.</p>
+  <p data-k="data2">Seule exception : le formulaire de signalement d'erreur. Il se trouve sur un autre site, Tally (tally.so), une entreprise établie en Belgique. Si vous y envoyez un message, Tally le conserve selon ses propres règles et je peux le lire. N'y indiquez ni votre nom ni aucune donnée de santé.</p>
+</section>
+
+<section class="card" aria-labelledby="src-title">
+  <h2 id="src-title" data-k="srcTitle">Sources et mises à jour</h2>
+  <p data-k="src1">Les règles viennent des textes officiels : la Liste des spécialités de l'Office fédéral de la santé publique et les notices approuvées par Swissmedic. Chaque page indique ses sources et la date de la dernière vérification.</p>
+  <p data-k="src2">Les règles changent. En cas de doute, la lettre de votre assurance et l'avis de votre médecin priment.</p>
+  <p data-k="src3">Les versions allemande, italienne et anglaise sont des traductions. En cas de différence, la version française fait foi.</p>
+</section>
+
+<section class="card" aria-labelledby="rep-title">
+  <h2 id="rep-title" data-k="repTitle">Signaler une erreur</h2>
+  <p data-k="rep1">Vous avez vu une erreur ou une information dépassée ? Dites-le-moi, je corrigerai.</p>
+  <p><a href="https://tally.so/r/e5EPZo" data-k="repLink">Ouvrir le formulaire pour signaler une erreur</a></p>
+  <p data-k="rep2">Le formulaire ne demande ni nom ni adresse e-mail. Je ne peux donc pas vous répondre.</p>
+</section>
+
+<style>
+[aria-labelledby="rep-title"] a{display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--grey);font-size:.875rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+</style>
+<footer>
+  <p data-k="f1">Information générale, sans valeur de conseil médical.</p>
+  <p data-k="f2">État : décembre 2026.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+/* French is the text in the page; the other three languages are held here. */
+var TR={
+en:{
+ kicker:"Obesity care, Swiss basic health insurance",
+ draft:"Draft. To be reviewed before release.",
+ h1:"Who I am and why this site exists",
+ intro:"This site is a personal project. It helps people treated for obesity understand what basic health insurance reimburses, and keep their cost approval from running out.",
+ whoTitle:"Who I am",
+ nameL:"Name",
+ jobL:"Profession",
+ jobV:"Pharmacist, in postgraduate FPH training",
+ placeL:"Canton",
+ placeV:"Vaud",
+ whyTitle:"Why this site",
+ why1:"At the pharmacy counter, I see patients interrupt their treatment because their insurer's cost approval ran out before the new request was ready.",
+ why2:"The rule is public, but it is written for professionals. The patient receives a letter with an end date, and no calendar.",
+ why3:"I built the tools I would have liked to hand over at the counter.",
+ hereTitle:"What you find here",
+ here1:"A renewal calendar that works out the check dates and when to book the appointment.",
+ here2:"A page to find the official leaflet for your injection pen.",
+ here3:"A summary of what basic insurance reimburses for obesity.",
+ notTitle:"What this site does not do",
+ not1:"It gives no medical advice and replaces neither your doctor nor your pharmacy.",
+ not2:"It recommends no medicine.",
+ not3:"It does not decide in place of your insurer. The calculated dates are estimates.",
+ indTitle:"Independence",
+ ind1:"This site is a private project, independent of my employer.",
+ ind2:"It receives no funding from any pharmaceutical company or insurer, and shows no advertising.",
+ dataTitle:"Your data",
+ data1:"The calculations run in your browser. What you enter is neither stored nor sent. The site uses no cookies and no audience measurement.",
+ srcTitle:"Sources and updates",
+ src1:"The rules come from official texts: the list of reimbursed medicines of the Federal Office of Public Health and the patient leaflets approved by Swissmedic. Each page gives its sources and the date of the last check.",
+ src2:"Rules change. If in doubt, your insurer's letter and your doctor's advice take precedence.",
+ src3:"The German, Italian and English versions are translations. If they differ, the French version prevails.",
+ f1:"General information, not medical advice.",
+ data2:"One exception: the error-report form. It sits on another site, Tally (tally.so), a company based in Belgium. If you send a message there, Tally keeps it under its own rules and I can read it. Do not give your name or any health details there.", repTitle:"Report an error", rep1:"Have you seen an error or outdated information? Tell me and I will correct it.", repLink:"Open the form to report an error", rep2:"The form asks for no name and no email address, so I cannot reply to you.",
+ f2:"As of December 2026."
+},
+de:{
+ kicker:"Behandlung von Adipositas, Schweizer Grundversicherung",
+ draft:"Entwurf. Vor der Veröffentlichung prüfen.",
+ h1:"Wer ich bin und warum es diese Website gibt",
+ intro:"Diese Website ist ein persönliches Projekt. Sie hilft Menschen, die wegen Adipositas behandelt werden, zu verstehen, was die Grundversicherung vergütet, und ihre Kostengutsprache nicht ablaufen zu lassen.",
+ whoTitle:"Wer ich bin",
+ nameL:"Name",
+ jobL:"Beruf",
+ jobV:"Apotheker, in FPH-Weiterbildung",
+ placeL:"Kanton",
+ placeV:"Waadt",
+ whyTitle:"Warum diese Website",
+ why1:"In der Apotheke erlebe ich, dass Patientinnen und Patienten ihre Behandlung unterbrechen, weil die Kostengutsprache ihrer Krankenkasse abgelaufen ist, bevor das neue Gesuch bereit war.",
+ why2:"Die Regel ist öffentlich, aber für Fachleute geschrieben. Die Patientin oder der Patient erhält einen Brief mit einem Enddatum, aber keinen Kalender.",
+ why3:"Ich habe die Hilfsmittel gebaut, die ich in der Apotheke gern abgegeben hätte.",
+ hereTitle:"Was Sie hier finden",
+ here1:"Einen Kalender für die Verlängerung, der die Kontrolldaten und den Zeitpunkt für den Termin berechnet.",
+ here2:"Eine Seite, auf der Sie die offizielle Patienteninformation zu Ihrem Pen finden.",
+ here3:"Eine Zusammenfassung dessen, was die Grundversicherung bei Adipositas vergütet.",
+ notTitle:"Was diese Website nicht tut",
+ not1:"Sie gibt keine medizinische Beratung und ersetzt weder Ihre Ärztin oder Ihren Arzt noch Ihre Apotheke.",
+ not2:"Sie empfiehlt kein Medikament.",
+ not3:"Sie entscheidet nicht anstelle Ihrer Krankenkasse. Die berechneten Daten sind Schätzungen.",
+ indTitle:"Unabhängigkeit",
+ ind1:"Diese Website ist ein privates Projekt, unabhängig von meinem Arbeitgeber.",
+ ind2:"Sie erhält kein Geld von Pharmaunternehmen oder Krankenkassen und zeigt keine Werbung.",
+ dataTitle:"Ihre Daten",
+ data1:"Die Berechnungen erfolgen in Ihrem Browser. Ihre Eingaben werden weder gespeichert noch übermittelt. Die Website verwendet weder Cookies noch Besuchermessung.",
+ srcTitle:"Quellen und Aktualisierung",
+ src1:"Die Regeln stammen aus den offiziellen Texten: der Spezialitätenliste des Bundesamts für Gesundheit und den von Swissmedic genehmigten Patienteninformationen. Jede Seite nennt ihre Quellen und das Datum der letzten Prüfung.",
+ src2:"Die Regeln ändern sich. Im Zweifel gelten der Brief Ihrer Krankenkasse und die Auskunft Ihrer Ärztin oder Ihres Arztes.",
+ src3:"Die deutsche, die italienische und die englische Fassung sind Übersetzungen. Bei Abweichungen gilt die französische Fassung.",
+ f1:"Allgemeine Information, keine medizinische Beratung.",
+ data2:"Einzige Ausnahme: das Formular zum Melden von Fehlern. Es liegt auf einer anderen Website, Tally (tally.so), einem Unternehmen mit Sitz in Belgien. Wenn Sie dort eine Nachricht senden, speichert Tally sie nach eigenen Regeln, und ich kann sie lesen. Geben Sie dort weder Ihren Namen noch Gesundheitsdaten an.", repTitle:"Fehler melden", rep1:"Haben Sie einen Fehler oder eine veraltete Angabe gesehen? Schreiben Sie mir, ich korrigiere es.", repLink:"Formular öffnen, um einen Fehler zu melden", rep2:"Das Formular fragt weder nach Namen noch nach E-Mail-Adresse. Ich kann Ihnen deshalb nicht antworten.",
+ f2:"Stand: Dezember 2026."
+},
+it:{
+ kicker:"Presa in carico dell'obesità, assicurazione di base svizzera",
+ draft:"Bozza. Da verificare prima della diffusione.",
+ h1:"Chi sono e perché esiste questo sito",
+ intro:"Questo sito è un progetto personale. Aiuta le persone in cura per l'obesità a capire che cosa rimborsa l'assicurazione di base e a non lasciar scadere la garanzia di assunzione dei costi.",
+ whoTitle:"Chi sono",
+ nameL:"Nome",
+ jobL:"Professione",
+ jobV:"Farmacista, in formazione postgraduata FPH",
+ placeL:"Cantone",
+ placeV:"Vaud",
+ whyTitle:"Perché questo sito",
+ why1:"Al banco della farmacia vedo pazienti interrompere il trattamento perché la garanzia di assunzione dei costi della cassa malati è scaduta prima che la nuova richiesta fosse pronta.",
+ why2:"La regola è pubblica, ma è scritta per i professionisti. Il paziente riceve una lettera con una data di scadenza, senza calendario.",
+ why3:"Ho costruito gli strumenti che avrei voluto poter consegnare al banco.",
+ hereTitle:"Che cosa trova qui",
+ here1:"Un calendario di rinnovo, che calcola le date dei controlli e il momento in cui prendere appuntamento.",
+ here2:"Una pagina per trovare il foglietto illustrativo ufficiale della propria penna.",
+ here3:"Un riassunto di ciò che l'assicurazione di base rimborsa in caso di obesità.",
+ notTitle:"Che cosa questo sito non fa",
+ not1:"Non dà consulenza medica e non sostituisce né il suo medico né la sua farmacia.",
+ not2:"Non raccomanda alcun medicamento.",
+ not3:"Non decide al posto della sua cassa malati. Le date calcolate sono stime.",
+ indTitle:"Indipendenza",
+ ind1:"Questo sito è un progetto privato, indipendente dal mio datore di lavoro.",
+ ind2:"Non riceve alcun finanziamento da aziende farmaceutiche o da assicurazioni e non mostra pubblicità.",
+ dataTitle:"I suoi dati",
+ data1:"I calcoli avvengono nel suo browser. Ciò che inserisce non viene né registrato né inviato. Il sito non usa cookie né strumenti di misurazione delle visite.",
+ srcTitle:"Fonti e aggiornamenti",
+ src1:"Le regole provengono dai testi ufficiali: l'Elenco delle specialità dell'Ufficio federale della sanità pubblica e i foglietti illustrativi approvati da Swissmedic. Ogni pagina indica le sue fonti e la data dell'ultima verifica.",
+ src2:"Le regole cambiano. In caso di dubbio fanno stato la lettera della sua cassa malati e il parere del suo medico.",
+ src3:"Le versioni tedesca, italiana e inglese sono traduzioni. In caso di differenze fa stato la versione francese.",
+ f1:"Informazione generale, senza valore di consulenza medica.",
+ data2:"Unica eccezione: il modulo per segnalare errori. Si trova su un altro sito, Tally (tally.so), un'azienda con sede in Belgio. Se vi invia un messaggio, Tally lo conserva secondo le proprie regole e io posso leggerlo. Non vi indichi né il suo nome né dati sulla salute.", repTitle:"Segnalare un errore", rep1:"Ha visto un errore o un'informazione superata? Me lo scriva, lo correggerò.", repLink:"Aprire il modulo per segnalare un errore", rep2:"Il modulo non chiede né nome né indirizzo e-mail. Non posso quindi risponderle.",
+ f2:"Stato: dicembre 2026."
+}
+};
+var LANGS=['de','fr','it','en'], LOC={de:'de-CH',fr:'fr-CH',it:'it-CH',en:'en-GB'};
+/* Language: the #de, #fr, #it or #en part of the address if present, else the reader's browser language, else French. */
+function pickLang(){
+  var h=String(location.hash||'').slice(1).toLowerCase();
+  if(LANGS.indexOf(h)>=0) return h;
+  var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+  return 'fr';
+}
+var GROUP={fr:"Langue",en:"Language",de:"Sprache",it:"Lingua"};
+var FR={}, nodes=document.querySelectorAll('[data-k]'), cur='fr';
+nodes.forEach(function(n){ FR[n.getAttribute('data-k')]=n.textContent; });
+function setLang(l){
+  cur=l; document.documentElement.lang=l;
+  nodes.forEach(function(n){ var k=n.getAttribute('data-k'); n.textContent=(TR[l]&&TR[l][k])?TR[l][k]:FR[k]; });
+  LANGS.forEach(function(x){ document.getElementById('lang-'+x).setAttribute('aria-pressed',l===x); });
+  document.querySelector('.lang').setAttribute('aria-label',GROUP[l]);
+}
+LANGS.forEach(function(l){ document.getElementById('lang-'+l).addEventListener('click',function(){ setLang(l); try{location.hash=l;}catch(e){} }); });
+addEventListener('hashchange',function(){ var h=String(location.hash||'').slice(1).toLowerCase(); if(LANGS.indexOf(h)>=0&&h!==cur) setLang(h); });
+setLang(pickLang());
+})();
+</script>
+</body>
+</html>

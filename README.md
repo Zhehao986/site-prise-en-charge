@@ -1,0 +1,35 @@
+# obesinfo.ch
+
+Source of the patient information site **obesinfo.ch**: what Swiss basic health insurance reimburses for
+obesity treatment, and how to renew the cost approval in time. The site is in French, German, Italian and English.
+
+The pages are plain HTML files. They store nothing, send nothing, and load nothing from other servers.
+
+## What is where
+
+| Path | What it is |
+| --- | --- |
+| `docs/` | The public site. GitHub Pages publishes this folder. **Generated: do not edit by hand.** |
+| `src/pages/` | The four working pages (calendar, pen instructions, coverage, about). Edit these. |
+| `src/build_site.py` | Builds `docs/` from the working pages: adds the menu, the home page, the draft stamp and the hosting notice. The home page texts and the menu labels are in this file. |
+| `src/check_site.py` | Opens every page in a browser in four languages and three screen widths and reports problems. |
+| `src/fonts/` | Fira Sans (SIL Open Font License, see the licence file in that folder). |
+
+## Changing the site
+
+1. Edit a page in `src/pages/`, or the texts in `src/build_site.py`.
+2. `python3 src/build_site.py`
+3. `python3 src/check_site.py` (needs Playwright for Python and Chrome)
+4. Commit `src/` and `docs/` together and push. GitHub publishes the change within a few minutes.
+
+## Settings in `src/build_site.py`
+
+- `DRAFT = True`: every page shows the draft stamp and asks search engines not to list it.
+  Set it to `False` only when the content has been checked; the stamps go and the pages may be listed.
+- `DOMAIN`: the site's own address. It is written to `docs/CNAME`.
+- `FORM`: the address of the "report an error" form.
+
+## Content
+
+General information, not medical advice. The medical and insurance content must be checked by the
+publisher before the draft stamp is removed.

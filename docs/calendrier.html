@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de renouvellement Wegovy et Mounjaro</title>
+<meta name="description" content="Calculez les dates de contrôle et le moment de demander le renouvellement de la garantie de prise en charge de votre traitement, selon les règles de l'assurance de base suisse.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+/* Layout idea: Swiss public-service paperwork. White stock, black ink, thin rules, no boxes; section names sit in a left margin
+   column on wide screens. Blue is for links and buttons only, red for what is due or stopped. The next-step sentence is the one loud element. */
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans Condensed";src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#595959;--hair:#C8C8C8;--blue:#1D3FAF;--red:#C8102E;
+--body:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;--display:"Fira Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}
+@media (prefers-contrast:more){:root{--grey:var(--ink);--hair:var(--ink)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto 0 clamp(0px,calc((100vw - 760px)*.35),160px);padding:10px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.4vw,3.25rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:1.375rem;line-height:1.15}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.card{border-top:1px solid var(--ink);padding-top:14px}
+.card>h2{margin-bottom:10px}
+.stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
+:lang(de) body{hyphens:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:780px){main>.card{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:32px}main>.card>h2{grid-column:1;grid-row:1;margin-bottom:0}main>.card>:not(h2){grid-column:2}main>footer{margin-left:222px}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.kicker{font-size:.9375rem;padding:10px 0}
+.lang{display:flex;margin-left:auto}
+.lang button{font:400 .9375rem var(--body);min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{margin-top:30px;max-width:13em}
+.intro{max-width:58ch;margin-top:14px}
+</style>
+<style>
+.draft{margin:6px 0}
+.site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
+.site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
+.site a:hover{text-decoration:underline}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+</style>
+<header>
+  <div class="top">
+    <div class="kicker" data-i18n="kicker">Wegovy et Mounjaro, assurance de base suisse</div>
+    <div class="draft" data-site="draft">Projet. À relire avant diffusion.</div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" id="lang-de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-it" lang="it" aria-pressed="false">IT</button>
+      <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="site" aria-label="Pages du site">
+    <a href="index.html" data-file="index.html">Accueil</a>
+    <a href="calendrier.html" data-file="calendrier.html" aria-current="page">Calendrier</a>
+    <a href="stylo.html" data-file="stylo.html">Mode d'emploi du stylo</a>
+    <a href="prise-en-charge.html" data-file="prise-en-charge.html">Prise en charge</a>
+    <a href="a-propos.html" data-file="a-propos.html">À propos</a>
+  </nav>
+  <h1 data-i18n="h1">Anticiper le renouvellement de ma prise en charge</h1>
+  <p class="intro" data-i18n="intro">Votre assurance rembourse ce traitement pour une durée limitée. Pour continuer sans interruption, le spécialiste doit envoyer une nouvelle demande avant la date de fin. Cet outil calcule vos dates clés.</p>
+</header>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-weight:600;font-size:.9375rem}
+.field small{color:var(--grey);font-size:.875rem;line-height:1.4}
+.field input,.field select{font:400 1.0625rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:9px 10px;min-height:44px;width:100%;font-variant-numeric:tabular-nums}
+.example{display:inline-block;justify-self:start;margin-bottom:16px}
+.example[hidden]{display:none}
+@media (max-width:460px){.form{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-labelledby="f-title">
+  <h2 id="f-title" data-i18n="formTitle" style="margin-bottom:12px">Mes données</h2>
+  <div class="example" id="example-badge" data-i18n="example">Exemple. Remplacez par vos données.</div>
+  <form class="form" id="plan-form" novalidate>
+    <div class="field">
+      <label for="start" data-i18n="lStart">Date de début du traitement</label>
+      <input type="date" id="start" name="start">
+    </div>
+    <div class="field">
+      <label for="approval-end" data-i18n="lEnd">Fin de la garantie actuelle</label>
+      <input type="date" id="approval-end" name="approval-end">
+      <small data-i18n="hEnd">Date indiquée sur la lettre de votre assurance. Facultatif.</small>
+    </div>
+    <div class="field">
+      <label for="weight" data-i18n="lWeight">Poids au début (kg)</label>
+      <input type="number" id="weight" name="weight" inputmode="decimal" min="30" max="400" step="0.1">
+    </div>
+    <div class="field">
+      <label for="height" data-i18n="lHeight">Taille (cm)</label>
+      <input type="number" id="height" name="height" inputmode="numeric" min="100" max="250" step="1">
+    </div>
+    <div class="field wide">
+      <label for="current" data-i18n="lCurrent">Mon poids actuel (kg)</label>
+      <input type="number" id="current" name="current" inputmode="decimal" min="30" max="400" step="0.1">
+      <small data-i18n="hCurrent">Facultatif. Sert à comparer votre poids d'aujourd'hui avec la règle.</small>
+    </div>
+    <div class="field wide">
+      <label for="lead" data-i18n="lLead">Délai pour s'organiser</label>
+      <select id="lead" name="lead">
+        <option value="4" data-i18n="w4">4 semaines</option>
+        <option value="6" data-i18n="w6">6 semaines</option>
+        <option value="8" selected data-i18n="w8">8 semaines</option>
+        <option value="12" data-i18n="w12">12 semaines</option>
+      </select>
+      <small data-i18n="hLead">Temps prévu pour obtenir le rendez-vous chez le spécialiste et la réponse de l'assurance.</small>
+    </div>
+    <div class="field">
+      <label for="model" data-i18n="lModel">Mon modèle d'assurance</label>
+      <select id="model" name="model">
+        <option value="" data-i18n="m0">Choisir…</option>
+        <option value="std" data-i18n="mStd">Standard, libre choix du médecin</option>
+        <option value="fam" data-i18n="mFam">Médecin de famille</option>
+        <option value="hmo" data-i18n="mHmo">HMO, cabinet de groupe</option>
+        <option value="tel" data-i18n="mTel">Télémédecine, appel d'abord</option>
+        <option value="oth" data-i18n="mOth">Autre modèle, ou je ne sais pas</option>
+      </select>
+      <small data-i18n="hModel">Le nom du modèle figure sur votre police d'assurance.</small>
+    </div>
+    <div class="field">
+      <label for="insurer" data-i18n="lInsurer">Mon assurance</label>
+      <input type="text" id="insurer" name="insurer" maxlength="40" autocomplete="off">
+      <small data-i18n="hInsurer">Facultatif. Sert seulement à personnaliser le texte.</small>
+    </div>
+  </form>
+</section>
+
+<style>
+.next{display:flex;flex-direction:column;gap:6px;border-top-width:4px}
+.next[data-state="due"],.next[data-state="expired"]{border-top-color:var(--red)}
+.pill{font:600 1.375rem/1.15 var(--display)}
+.next[data-state="due"] .pill,.next[data-state="expired"] .pill{color:var(--red)}
+.next-main{font:600 clamp(1.7rem,6.6vw,2.6rem)/1.05 var(--display);text-wrap:balance;max-width:17em}
+.next-sub{max-width:58ch;margin-top:4px}
+@media (min-width:780px){main>.next>.pill{grid-column:1;grid-row:1}}
+</style>
+<section class="card next" id="next" data-state="idle" aria-live="polite">
+  <span class="pill" id="next-pill" data-i18n="pillIdle">Prochaine étape</span>
+  <p class="next-main" id="next-main" data-i18n="idleMain">Indiquez la date de début du traitement.</p>
+  <p class="next-sub" id="next-sub"></p>
+</section>
+
+<style>
+.now{display:flex;flex-direction:column;gap:8px}
+.now[data-state="above"],.now[data-state="bmi25"],.now[data-state="over"]{border-top-color:var(--red)}
+.now-main{font-weight:600;font-size:1.1875rem;line-height:1.3;text-wrap:balance}
+.now-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.now-lines:empty{display:none}
+.now-lines strong{font-variant-numeric:tabular-nums}
+.now .note{margin-top:0}
+.now .note:empty{display:none}
+</style>
+<section class="card now" id="now" data-state="idle" aria-labelledby="now-title" aria-live="polite">
+  <h2 id="now-title" data-i18n="nowTitle">Où j'en suis aujourd'hui</h2>
+  <p class="now-main" id="now-main">Ajoutez votre poids actuel pour le comparer à la règle.</p>
+  <ul class="now-lines" id="now-lines"></ul>
+  <p class="note" id="now-advice"></p>
+  <p class="note" id="now-disc"></p>
+</section>
+
+<style>
+.first ol{margin:10px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.first ol:empty{display:none}
+.first .note:empty{display:none}
+.first .lead{max-width:60ch}
+</style>
+<section class="card first" aria-labelledby="first-title">
+  <h2 id="first-title" data-i18n="firstTitle">Qui contacter en premier</h2>
+  <p class="lead" id="first-lead">Choisissez votre modèle d'assurance pour savoir par qui commencer.</p>
+  <ol id="first-steps"></ol>
+  <p class="note" id="first-note"></p>
+</section>
+
+<style>
+.tl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:20px;padding:12px 0;border-top:1px solid var(--hair)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl .when{font:600 1.375rem/1.15 var(--display);font-variant-numeric:tabular-nums}
+.tl .when small{display:block;font:400 .875rem/1.3 var(--body);color:var(--grey);margin-top:3px}
+.tl .rail{display:none}
+.tl .what{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tl .what b{font-weight:600}
+.tl .line{font-size:.9375rem}
+.tl .line strong{font-variant-numeric:tabular-nums}
+.tag{align-self:flex-start;margin-top:2px;font-variant-numeric:tabular-nums}
+.tl li[data-status="past"] .when,.tl li[data-status="past"] .what{color:var(--grey)}
+.tl li[data-status="due"] .tag{color:var(--red)}
+.tl li[data-key="approval"]{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tl li[data-key="approval"]+li{border-top:0}
+.note{color:var(--grey);font-size:.9375rem;margin-top:10px;max-width:60ch}
+.warn{color:var(--red);font-weight:600;margin-top:8px}
+.warn[hidden]{display:none}
+@media (max-width:520px){.tl li{grid-template-columns:1fr;row-gap:4px}}
+</style>
+<section class="card" aria-labelledby="tl-title">
+  <h2 id="tl-title" data-i18n="tlTitle">Mon calendrier</h2>
+  <p class="note" id="bmi-note"></p>
+  <p class="warn" id="warn" hidden></p>
+  <ol class="tl" id="timeline"></ol>
+  <p class="note" data-i18n="tlNote">Les contrôles du poids ont lieu après 16 semaines, après 10 mois, puis en principe tous les 6 mois. Les dates sont calculées d'après la règle fédérale, à partir du début du traitement. Votre médecin fixe les dates exactes. Pour le renouvellement, la date qui compte est celle de votre lettre de garantie.</p>
+</section>
+
+<style>
+.stops{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:7px}
+.stops strong{font-variant-numeric:tabular-nums}
+</style>
+<section class="card" aria-labelledby="st-title">
+  <h2 id="st-title" data-i18n="stTitle">La prise en charge s'arrête si</h2>
+  <ul class="stops" id="stops">
+    <li id="stop-1" data-i18n="stop1">la perte de poids demandée n'est pas atteinte à un contrôle</li>
+    <li id="stop-2"></li>
+    <li id="stop-3"></li>
+    <li id="stop-4"></li>
+  </ul>
+  <p class="note" data-i18n="switchNote">Un traitement antérieur compte dans les 3 ans : Saxenda si vous prenez Wegovy, Saxenda ou Wegovy si vous prenez Mounjaro. Après un changement de médicament, demandez à votre spécialiste quelles dates de contrôle s'appliquent, et faites confirmer le changement par votre assurance avant de retirer le nouveau médicament.</p>
+</section>
+
+<style>
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.check li{border-top:1px solid var(--hair)}
+.check li:first-child{border-top:0}
+.check label{display:flex;gap:12px;align-items:center;min-height:44px;padding:9px 0;cursor:pointer}
+.check li:first-child label{padding-top:0}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}
+.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:7px}
+.copy{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.copy button{font:600 1.0625rem var(--body);min-height:46px;padding:0 18px;border:1.5px solid var(--blue);border-radius:2px;background:var(--paper);color:var(--blue);cursor:pointer}
+.copy textarea{width:100%;min-height:150px;font:400 .9375rem/1.4 var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:10px}
+.copy textarea[hidden]{display:none}
+</style>
+<section class="card" aria-labelledby="ck-title">
+  <h2 id="ck-title" data-i18n="ckTitle">À préparer avant le rendez-vous</h2>
+  <ul class="check">
+    <li><label for="ck-1"><input type="checkbox" id="ck-1"><span data-i18n="ck1">La lettre de garantie de votre assurance, avec sa date de fin</span></label></li>
+    <li><label for="ck-2"><input type="checkbox" id="ck-2"><span data-i18n="ck2">Vos pesées récentes, notées avec la date</span></label></li>
+    <li><label for="ck-3"><input type="checkbox" id="ck-3"><span data-i18n="ck3">Les attestations de vos consultations diététiques</span></label></li>
+    <li><label for="ck-4"><input type="checkbox" id="ck-4"><span data-i18n="ck4">Une trace de votre activité physique</span></label></li>
+    <li><label for="ck-5"><input type="checkbox" id="ck-5"><span data-i18n="ck5">Demander au spécialiste d'envoyer la demande de renouvellement avant la date de fin</span></label></li>
+    <li><label for="ck-6"><input type="checkbox" id="ck-6"><span id="ck-6-text">Demander à votre assurance combien de temps prend sa réponse</span></label></li>
+    <li id="ck-7-row" hidden><label for="ck-7"><input type="checkbox" id="ck-7"><span data-i18n="ck7">Vérifier que mon bon de délégation pour le spécialiste est encore valable</span></label></li>
+  </ul>
+  <div class="copy">
+    <button type="button" id="copy-btn" data-i18n="copy">Copier mes dates</button>
+    <textarea id="copy-out" readonly hidden aria-label="Dates"></textarea>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="how-title">
+  <h2 id="how-title" data-i18n="howTitle">Comment se passe la demande</h2>
+  <ol class="steps">
+    <li data-i18n="how1">Le spécialiste (endocrinologue, diabétologue ou centre de l'obésité reconnu) envoie la demande à votre assurance.</li>
+    <li data-i18n="how2">Le médecin-conseil de l'assurance examine la demande.</li>
+    <li data-i18n="how3">Vous recevez une lettre de garantie, avec une date de fin.</li>
+    <li data-i18n="how4">Pour continuer après cette date, il faut une nouvelle demande, avec votre poids documenté.</li>
+  </ol>
+</section>
+
+<style>
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--grey);font-size:.875rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<footer>
+  <p data-i18n="src">Calculs d'après les limitations de la Liste des spécialités chez l'adulte : Wegovy (version du 1er mai 2025, valable jusqu'au 28 février 2027) et Mounjaro (version du 1er janvier 2026, valable jusqu'au 31 décembre 2027). Les seuils et les délais calculés ici sont les mêmes pour les deux médicaments. Les règles peuvent changer.</p>
+  <p><a href="https://www.bag.admin.ch/dam/it/sd-web/zo5pElZKCzLb/WEGOVY%20Limitations%C3%A4nderung%2001.05.2025%20befristet.pdf" data-i18n="srcLinkW">Texte de l'Office fédéral de la santé publique pour Wegovy (en allemand)</a></p>
+  <p><a href="https://www.bag.admin.ch/dam/en/sd-web/JLvclwrSsBpm/MOUNJARO%20Limitations%C3%A4nderung%2001.01.2026%20befristet.pdf" data-i18n="srcLinkM">Texte de l'Office fédéral de la santé publique pour Mounjaro (en allemand)</a></p>
+  <p data-i18n="disc">Information générale, sans valeur de conseil médical. Votre médecin et votre assurance décident. Rien n'est enregistré ni envoyé : les calculs se font dans votre navigateur.</p>
+  <p><a href="https://tally.so/r/e5EPZo" data-i18n="report">Signaler une erreur</a></p>
+  <p data-i18n="reportNote">Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.</p>
+</footer>
+
+</main>
+
+<script id="logic">
+function parseDate(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return null;
+  var p=s.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]);
+  return (d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2])?d:null;
+}
+function isoDate(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function addDays(d,n){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n); }
+function addMonths(d,n){
+  var y=d.getFullYear(), m=d.getMonth()+n, last=new Date(y,m+1,0).getDate();
+  return new Date(y,m,Math.min(d.getDate(),last));
+}
+function daysBetween(a,b){
+  return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);
+}
+function floor1(x){ return Math.floor(x*10+1e-9)/10; }
+function ceil1(x){ return Math.ceil(x*10-1e-9)/10; }
+
+/* Rules: Wegovy adult limitation, version 1 May 2025.
+   BMI 28 to under 35: at least 5% after 16 weeks, 10% after 10 months.
+   BMI 35 or more: at least 7% after 16 weeks, 12% after 10 months.
+   Checks about every 6 months after that; 3 years at most; stop below BMI 25. */
+function buildPlan(inp,today){
+  var start=parseDate(inp.start);
+  if(!start) return {error:'start'};
+  var leadDays=(Number(inp.leadWeeks)||8)*7;
+  var w=Number(inp.weight), h=Number(inp.height);
+  var hasBody=w>=30&&w<=400&&h>=100&&h<=250;
+  var out={start:start,bmi:null,p16:null,p10:null,t16:null,t10:null,w25:null,lowBmi:false,warn:null};
+  if(hasBody){
+    var m=h/100; out.bmi=w/(m*m); out.w25=ceil1(25*m*m); out.w0=w; out.h=h;
+    if(out.bmi>=35){out.p16=7;out.p10=12;}
+    else if(out.bmi>=28){out.p16=5;out.p10=10;}
+    else out.lowBmi=true;
+    if(out.p16){ out.t16=floor1(w*(100-out.p16)/100); out.t10=floor1(w*(100-out.p10)/100); }
+  }
+  var ev=[];
+  ev.push({key:'start',date:start,rank:0});
+  ev.push({key:'c16',date:addDays(start,112),target:out.t16,pct:out.p16,act:true,rank:1});
+  ev.push({key:'c10',date:addMonths(start,10),target:out.t10,pct:out.p10,act:true,rank:2});
+  [16,22,28,34].forEach(function(mo){ ev.push({key:'fu',date:addMonths(start,mo),ceiling:out.t10,act:true,approx:true,rank:3}); });
+  out.end3=addMonths(start,36);
+  ev.push({key:'end3',date:out.end3,rank:5});
+  var appr=parseDate(inp.approvalEnd), apprEv=null;
+  if(appr){
+    if(daysBetween(start,appr)<0) out.warn='endBeforeStart';
+    else { apprEv={key:'approval',date:appr,act:true,rank:4}; ev.push(apprEv); if(daysBetween(out.end3,appr)>0) out.warn='endAfterMax'; }
+  }
+  ev.sort(function(a,b){ return (a.date-b.date)||(a.rank-b.rank); });
+  ev.forEach(function(e){
+    e.daysLeft=daysBetween(today,e.date);
+    if(e.act){ e.actBy=addDays(e.date,-leadDays); e.actIn=daysBetween(today,e.actBy); }
+    if(e.daysLeft<0) e.status='past';
+    else if(e.daysLeft===0) e.status='today';
+    else if(e.act&&e.actIn<=0) e.status='due';
+    else e.status='upcoming';
+  });
+  out.events=ev;
+  var next;
+  if(apprEv&&apprEv.daysLeft<0) next={kind:'expired',event:apprEv};
+  else {
+    var e=ev.filter(function(x){return x.act&&x.daysLeft>=0;})[0];
+    if(e) next={kind:e.status==='upcoming'?'ok':'due',event:e};
+    else if(daysBetween(today,out.end3)<0) next={kind:'over'};
+    else next={kind:'last',event:ev[ev.length-1]};
+  }
+  out.next=next;
+  return out;
+}
+
+/* Compares today's weight with the condition that applies now:
+   before the 16-week check, its target; before the 10-month check, its target;
+   afterwards, the month-10 target as a ceiling. BMI under 25 and the 3-year maximum end cover. */
+function evaluateNow(p,cur,today){
+  cur=Number(cur);
+  if(!p||p.error||!(cur>=30&&cur<=400)) return null;
+  if(p.t16==null||p.w0==null) return {kind:'na'};
+  var m=p.h/100, res={cur:cur,diffKg:cur-p.w0,pct:(cur-p.w0)/p.w0*100,bmi:cur/(m*m)};
+  var c16=null,c10=null;
+  p.events.forEach(function(e){ if(e.key==='c16')c16=e.date; if(e.key==='c10')c10=e.date; });
+  if(daysBetween(today,p.end3)<0){ res.kind='over'; return res; }
+  if(res.bmi<25){ res.kind='bmi25'; return res; }
+  if(daysBetween(today,c16)>=0){ res.target=p.t16; res.tpct=p.p16; res.date=c16; res.kind=cur<=p.t16?'ok':'notyet'; }
+  else if(daysBetween(today,c10)>=0){ res.target=p.t10; res.tpct=p.p10; res.date=c10; res.kind=cur<=p.t10?'ok':'notyet'; }
+  else { res.target=p.t10; res.kind=cur<=p.t10?'okkeep':'above'; }
+  return res;
+}
+</script>
+
+<script>
+(function(){
+/* Italian dates take l', dell', dall' before 8 and 11. */
+function itEl(d){return /^(8|11)\D/.test(d);}
+function itIl(d){return itEl(d)?"l'"+d:"il "+d;}
+function itDel(d){return itEl(d)?"dell'"+d:"del "+d;}
+function itDal(d){return itEl(d)?"dall'"+d:"dal "+d;}
+var T={
+fr:{
+ langLabel:"Langue",
+ kicker:"Wegovy et Mounjaro, assurance de base suisse",
+ h1:"Anticiper le renouvellement de ma prise en charge",
+ intro:"Votre assurance rembourse ce traitement pour une durée limitée. Pour continuer sans interruption, le spécialiste doit envoyer une nouvelle demande avant la date de fin. Cet outil calcule vos dates clés.",
+ formTitle:"Mes données", example:"Exemple. Remplacez par vos données.",
+ lStart:"Date de début du traitement", lEnd:"Fin de la garantie actuelle",
+ hEnd:"Date indiquée sur la lettre de votre assurance. Facultatif.",
+ lWeight:"Poids au début (kg)", lHeight:"Taille (cm)", lLead:"Délai pour s'organiser",
+ w4:"4 semaines", w6:"6 semaines", w8:"8 semaines", w12:"12 semaines",
+ hLead:"Temps prévu pour obtenir le rendez-vous chez le spécialiste et la réponse de l'assurance.",
+ pillIdle:"Prochaine étape", idleMain:"Indiquez la date de début du traitement.",
+ pillOk:"À prévoir", pillDue:"À faire maintenant", pillExpired:"Garantie échue", pillOver:"Durée maximale",
+ okMain:function(d){return "Prenez rendez-vous chez votre spécialiste avant le "+d+".";},
+ okSub:function(n,l,d){return "Il vous reste "+n+" "+(n===1?"jour":"jours")+". Échéance : "+l+", le "+d+".";},
+ dueMain:"Appelez votre spécialiste maintenant.",
+ dueSub:function(n,l,d){return l+" le "+d+(n===0?", aujourd'hui.":", dans "+n+" "+(n===1?"jour":"jours")+".");},
+ expMain:function(d){return "Votre garantie est échue depuis le "+d+".";},
+ expSub:"Contactez votre spécialiste et votre assurance pour savoir si une nouvelle demande est possible.",
+ overMain:"La durée maximale de 3 ans est dépassée.", overSub:"Parlez de la suite avec votre médecin.",
+ lastMain:function(d){return "La prise en charge se termine le "+d+".";}, lastSub:"Parlez de la suite avec votre médecin avant cette date.",
+ tlTitle:"Mon calendrier",
+ tlNote:"Les contrôles du poids ont lieu après 16 semaines, après 10 mois, puis en principe tous les 6 mois. Les dates sont calculées d'après la règle fédérale, à partir du début du traitement. Votre médecin fixe les dates exactes. Pour le renouvellement, la date qui compte est celle de votre lettre de garantie.",
+ ev:{start:"Début du traitement",c16:"Contrôle après 16 semaines",c10:"Contrôle après 10 mois",fu:"Contrôle de suivi",approval:"Fin de votre garantie actuelle",end3:"Fin de la durée maximale de 3 ans"},
+ approx:"date approximative",
+ target:function(w,p){return ["Poids à atteindre : ",w+" kg ou moins"," (−"+p+" %)"];},
+ ceiling:function(w){return ["Poids à ne pas dépasser : ",w+" kg",""];},
+ actBy:function(d){return "Rendez-vous à prendre avant le "+d;},
+ apprLine:"La nouvelle demande doit arriver à l'assurance avant cette date.",
+ end3Line:"Après cette date, l'assurance de base ne rembourse plus ce traitement.",
+ st:{past:"passé",today:"aujourd'hui",due:"à faire maintenant",upcoming:""},
+ bmi:function(b,p16,p10){return "IMC de départ : "+b+". La règle demande −"+p16+" % après 16 semaines et −"+p10+" % après 10 mois.";},
+ bmiLow:function(b){return "IMC de départ : "+b+". En dessous de 28, les conditions de prise en charge ne sont en principe pas remplies. Vérifiez vos données ou parlez-en à votre médecin.";},
+ bmiNone:"Ajoutez votre poids et votre taille pour voir les poids à atteindre.",
+ warnEndBeforeStart:"La date de fin de garantie est antérieure au début du traitement. Vérifiez les deux dates.",
+ warnEndAfterMax:"La date de fin de garantie dépasse la durée maximale de 3 ans. Vérifiez les dates.",
+ stTitle:"La prise en charge s'arrête si",
+ stop1:"la perte de poids demandée n'est pas atteinte à un contrôle",
+ stop2:function(w){return w?"le poids remonte au-dessus de "+w+" kg après le 10e mois":"le poids remonte au-dessus de l'objectif du 10e mois";},
+ stop3:function(w){return w?"l'IMC descend sous 25, soit moins de "+w+" kg pour votre taille":"l'IMC descend sous 25";},
+ stop4:function(d){return d?"le traitement a duré 3 ans au total, soit le "+d:"le traitement a duré 3 ans au total";},
+ ckTitle:"À préparer avant le rendez-vous",
+ ck1:"La lettre de garantie de votre assurance, avec sa date de fin",
+ ck2:"Vos pesées récentes, notées avec la date",
+ ck3:"Les attestations de vos consultations diététiques",
+ ck4:"Une trace de votre activité physique",
+ ck5:"Demander au spécialiste d'envoyer la demande de renouvellement avant la date de fin",
+ ck6:function(ins){return "Demander à "+(ins||"votre assurance")+" combien de temps prend sa réponse";},
+ ck7:"Vérifier que mon bon de délégation pour le spécialiste est encore valable",
+ lCurrent:"Mon poids actuel (kg)", hCurrent:"Facultatif. Sert à comparer votre poids d'aujourd'hui avec la règle.",
+ nowTitle:"Où j'en suis aujourd'hui",
+ nowNone:"Ajoutez votre poids actuel pour le comparer à la règle.",
+ nowNa:"La comparaison n'est pas possible avec ces données. Vérifiez la date de début, le poids de départ et la taille.",
+ nowMain:{ok:"Votre poids actuel remplit déjà la condition du prochain contrôle.",notyet:"La condition du prochain contrôle n'est pas encore remplie.",okkeep:"Votre poids actuel respecte la limite fixée après le 10e mois.",above:"Votre poids actuel dépasse la limite fixée après le 10e mois.",bmi25:"Votre IMC actuel est inférieur à 25.",over:"La durée maximale de 3 ans est dépassée."},
+ nowCur:function(w,pct,kg){return ["Poids actuel : ",w+" kg"," ("+pct+" % depuis le début, "+kg+" kg)"];},
+ nowCond:function(w,p,d){return ["Condition : ",w+" kg ou moins"," au contrôle du "+d+" (−"+p+" %)"];},
+ nowKeep:function(w){return ["Limite après le 10e mois : ",w+" kg",""];},
+ nowBmi:function(b){return ["IMC actuel : ",b,""];},
+ nowAdvice:{ok:"Continuez à noter vos pesées avec la date.",okkeep:"Continuez à noter vos pesées avec la date.",notyet:"Il reste du temps avant le contrôle. Parlez-en à votre spécialiste, et ne changez ni votre traitement ni votre alimentation sans avis médical.",above:"Selon la règle, la prise en charge peut s'arrêter. Parlez-en rapidement à votre spécialiste.",bmi25:"Selon la règle, la prise en charge s'arrête quand l'IMC descend sous 25. Parlez de la suite avec votre spécialiste.",over:"Parlez de la suite avec votre médecin."},
+ nowDisc:"Estimation d'après la règle fédérale. Seule la pesée chez le spécialiste compte, et c'est votre assurance qui décide.",
+ lModel:"Mon modèle d'assurance", m0:"Choisir…", mStd:"Standard, libre choix du médecin", mFam:"Médecin de famille", mHmo:"HMO, cabinet de groupe", mTel:"Télémédecine, appel d'abord", mOth:"Autre modèle, ou je ne sais pas",
+ hModel:"Le nom du modèle figure sur votre police d'assurance.",
+ lInsurer:"Mon assurance", hInsurer:"Facultatif. Sert seulement à personnaliser le texte.",
+ firstTitle:"Qui contacter en premier",
+ firstNone:"Choisissez votre modèle d'assurance pour savoir par qui commencer.",
+ firstStd:"Avec le modèle standard, vous pouvez prendre rendez-vous directement chez le spécialiste.",
+ firstLead:{fam:"Avec le modèle médecin de famille, commencez par votre médecin de famille, même si le spécialiste vous suit déjà.",hmo:"Avec le modèle HMO, commencez par votre cabinet HMO, même si le spécialiste vous suit déjà.",tel:"Avec un modèle de télémédecine, appelez d'abord le centre de télémédecine, même si le spécialiste vous suit déjà.",oth:"Certains modèles imposent un premier contact avant le spécialiste. Vérifiez le vôtre avant de prendre rendez-vous."},
+ who:{fam:"votre médecin de famille",hmo:"votre cabinet HMO",tel:"le centre de télémédecine",oth:"le premier contact prévu par votre police"},
+ step1:function(who,d){return d?"Contactez "+who+" avant le "+d+".":"Contactez "+who+" dès maintenant.";},
+ step2:"Annoncez le rendez-vous de renouvellement et demandez si votre bon de délégation est encore valable.",
+ step2tel:"Annoncez le rendez-vous de renouvellement et demandez s'il doit avoir lieu dans un délai précis.",
+ step3:function(d){return d?"Prenez ensuite rendez-vous chez le spécialiste avant le "+d+".":"Prenez ensuite rendez-vous chez le spécialiste.";},
+ firstNote:function(ins){return "Les règles changent d'un assureur et d'un produit à l'autre. Vérifiez vos conditions d'assurance ou appelez "+(ins||"votre assurance")+".";},
+ copy:"Copier mes dates", copied:"Copié", copyTitle:"Mon calendrier de prise en charge",
+ howTitle:"Comment se passe la demande",
+ how1:"Le spécialiste (endocrinologue, diabétologue ou centre de l'obésité reconnu) envoie la demande à votre assurance.",
+ how2:"Le médecin-conseil de l'assurance examine la demande.",
+ how3:"Vous recevez une lettre de garantie, avec une date de fin.",
+ how4:"Pour continuer après cette date, il faut une nouvelle demande, avec votre poids documenté.",
+ src:"Calculs d'après les limitations de la Liste des spécialités chez l'adulte : Wegovy (version du 1er mai 2025, valable jusqu'au 28 février 2027) et Mounjaro (version du 1er janvier 2026, valable jusqu'au 31 décembre 2027). Les seuils et les délais calculés ici sont les mêmes pour les deux médicaments. Les règles peuvent changer.",
+ switchNote:"Un traitement antérieur compte dans les 3 ans : Saxenda si vous prenez Wegovy, Saxenda ou Wegovy si vous prenez Mounjaro. Après un changement de médicament, demandez à votre spécialiste quelles dates de contrôle s'appliquent, et faites confirmer le changement par votre assurance avant de retirer le nouveau médicament.",
+ srcLinkW:"Texte de l'Office fédéral de la santé publique pour Wegovy (en allemand)", srcLinkM:"Texte de l'Office fédéral de la santé publique pour Mounjaro (en allemand)",
+ report:"Signaler une erreur", reportNote:"Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.",
+ disc:"Information générale, sans valeur de conseil médical. Votre médecin et votre assurance décident. Rien n'est enregistré ni envoyé : les calculs se font dans votre navigateur."
+},
+en:{
+ langLabel:"Language",
+ kicker:"Wegovy and Mounjaro, Swiss basic health insurance",
+ h1:"Plan ahead for my reimbursement renewal",
+ intro:"Your insurer covers this treatment for a limited time. To continue without a gap, the specialist has to send a new request before the end date. This tool works out your key dates.",
+ formTitle:"My details", example:"Example. Replace with your own details.",
+ lStart:"Treatment start date", lEnd:"End of current approval",
+ hEnd:"The date on your insurer's approval letter. Optional.",
+ lWeight:"Starting weight (kg)", lHeight:"Height (cm)", lLead:"Time needed to get organised",
+ w4:"4 weeks", w6:"6 weeks", w8:"8 weeks", w12:"12 weeks",
+ hLead:"Time allowed to get the specialist appointment and the insurer's answer.",
+ pillIdle:"Next step", idleMain:"Enter the treatment start date.",
+ pillOk:"Coming up", pillDue:"Do this now", pillExpired:"Approval expired", pillOver:"Maximum duration",
+ okMain:function(d){return "Book your specialist appointment before "+d+".";},
+ okSub:function(n,l,d){return "You have "+n+" "+(n===1?"day":"days")+" left. Deadline: "+l+", "+d+".";},
+ dueMain:"Call your specialist now.",
+ dueSub:function(n,l,d){return l+" on "+d+(n===0?", today.":", in "+n+" "+(n===1?"day":"days")+".");},
+ expMain:function(d){return "Your approval expired on "+d+".";},
+ expSub:"Contact your specialist and your insurer to find out whether a new request is possible.",
+ overMain:"The 3-year maximum has passed.", overSub:"Talk to your doctor about what comes next.",
+ lastMain:function(d){return "Cover ends on "+d+".";}, lastSub:"Talk to your doctor about what comes next before that date.",
+ tlTitle:"My timeline",
+ tlNote:"Weight checks take place after 16 weeks, after 10 months, then as a rule every 6 months. The dates are calculated from the federal rule, counting from the start of treatment. Your doctor sets the exact dates. For the renewal, the date that counts is the one on your approval letter.",
+ ev:{start:"Treatment starts",c16:"Check after 16 weeks",c10:"Check after 10 months",fu:"Follow-up check",approval:"End of your current approval",end3:"End of the 3-year maximum"},
+ approx:"approximate date",
+ target:function(w,p){return ["Weight to reach: ",w+" kg or less"," (−"+p+"%)"];},
+ ceiling:function(w){return ["Weight not to exceed: ",w+" kg",""];},
+ actBy:function(d){return "Book the appointment before "+d;},
+ apprLine:"The new request has to reach the insurer before this date.",
+ end3Line:"After this date, basic insurance no longer covers this treatment.",
+ st:{past:"past",today:"today",due:"do this now",upcoming:""},
+ bmi:function(b,p16,p10){return "Starting BMI: "+b+". The rule asks for −"+p16+"% after 16 weeks and −"+p10+"% after 10 months.";},
+ bmiLow:function(b){return "Starting BMI: "+b+". Below 28, the conditions for cover are generally not met. Check your details or ask your doctor.";},
+ bmiNone:"Add your weight and height to see the weights to reach.",
+ warnEndBeforeStart:"The approval end date is earlier than the treatment start. Check both dates.",
+ warnEndAfterMax:"The approval end date is later than the 3-year maximum. Check the dates.",
+ stTitle:"Cover stops if",
+ stop1:"the required weight loss is not reached at a check",
+ stop2:function(w){return w?"your weight rises above "+w+" kg after month 10":"your weight rises above the month-10 target";},
+ stop3:function(w){return w?"your BMI falls below 25, which is under "+w+" kg for your height":"your BMI falls below 25";},
+ stop4:function(d){return d?"treatment has lasted 3 years in total, on "+d:"treatment has lasted 3 years in total";},
+ ckTitle:"Prepare before the appointment",
+ ck1:"Your insurer's approval letter, with its end date",
+ ck2:"Your recent weigh-ins, written down with dates",
+ ck3:"Proof of your nutrition counselling sessions",
+ ck4:"A record of your physical activity",
+ ck5:"Ask the specialist to send the renewal request before the end date",
+ ck6:function(ins){return "Ask "+(ins||"your insurer")+" how long its answer takes";},
+ ck7:"Check that my referral to the specialist is still valid",
+ lCurrent:"My current weight (kg)", hCurrent:"Optional. Used to compare today's weight with the rule.",
+ nowTitle:"Where I stand today",
+ nowNone:"Add your current weight to compare it with the rule.",
+ nowNa:"The comparison is not possible with these details. Check the start date, starting weight and height.",
+ nowMain:{ok:"Your current weight already meets the condition of the next check.",notyet:"The condition of the next check is not met yet.",okkeep:"Your current weight is within the limit set after month 10.",above:"Your current weight is above the limit set after month 10.",bmi25:"Your current BMI is below 25.",over:"The 3-year maximum has passed."},
+ nowCur:function(w,pct,kg){return ["Current weight: ",w+" kg"," ("+pct+"% since the start, "+kg+" kg)"];},
+ nowCond:function(w,p,d){return ["Condition: ",w+" kg or less"," at the check on "+d+" (−"+p+"%)"];},
+ nowKeep:function(w){return ["Limit after month 10: ",w+" kg",""];},
+ nowBmi:function(b){return ["Current BMI: ",b,""];},
+ nowAdvice:{ok:"Keep writing down your weigh-ins with the date.",okkeep:"Keep writing down your weigh-ins with the date.",notyet:"There is still time before the check. Talk to your specialist, and do not change your treatment or your diet without medical advice.",above:"Under the rule, cover may stop. Talk to your specialist soon.",bmi25:"Under the rule, cover stops when BMI falls below 25. Talk to your specialist about what comes next.",over:"Talk to your doctor about what comes next."},
+ nowDisc:"An estimate based on the federal rule. Only the weigh-in at the specialist counts, and your insurer decides.",
+ lModel:"My insurance model", m0:"Choose…", mStd:"Standard, free choice of doctor", mFam:"Family doctor", mHmo:"HMO, group practice", mTel:"Telemedicine, call first", mOth:"Another model, or I don't know",
+ hModel:"The model name is on your insurance policy.",
+ lInsurer:"My insurer", hInsurer:"Optional. Only used to personalise the text.",
+ firstTitle:"Who to contact first",
+ firstNone:"Choose your insurance model to see where to start.",
+ firstStd:"With the standard model, you can book directly with the specialist.",
+ firstLead:{fam:"With the family-doctor model, start with your family doctor, even if the specialist already follows you.",hmo:"With the HMO model, start with your HMO practice, even if the specialist already follows you.",tel:"With a telemedicine model, call the telemedicine centre first, even if the specialist already follows you.",oth:"Some models require a first contact before the specialist. Check yours before booking."},
+ who:{fam:"your family doctor",hmo:"your HMO practice",tel:"the telemedicine centre",oth:"the first contact named in your policy"},
+ step1:function(who,d){return d?"Contact "+who+" before "+d+".":"Contact "+who+" now.";},
+ step2:"Tell them about the renewal appointment and ask whether your referral is still valid.",
+ step2tel:"Tell them about the renewal appointment and ask whether it must take place within a set period.",
+ step3:function(d){return d?"Then book the specialist appointment before "+d+".":"Then book the specialist appointment.";},
+ firstNote:function(ins){return "Rules differ from one insurer and product to another. Check your insurance conditions or call "+(ins||"your insurer")+".";},
+ copy:"Copy my dates", copied:"Copied", copyTitle:"My reimbursement timeline",
+ howTitle:"How the request works",
+ how1:"The specialist (endocrinologist, diabetologist or a recognised obesity centre) sends the request to your insurer.",
+ how2:"The insurer's medical adviser reviews it.",
+ how3:"You receive an approval letter with an end date.",
+ how4:"To continue after that date, a new request is needed, with your documented weight.",
+ src:"Calculated from the Spezialitätenliste limitations in adults: Wegovy (version of 1 May 2025, valid until 28 February 2027) and Mounjaro (version of 1 January 2026, valid until 31 December 2027). The thresholds and time points calculated here are the same for both medicines. The rules can change.",
+ switchNote:"Earlier treatment counts toward the 3 years: Saxenda if you take Wegovy, Saxenda or Wegovy if you take Mounjaro. After a change of medicine, ask your specialist which check dates apply, and have your insurer confirm the change before you collect the new medicine.",
+ srcLinkW:"Text from the Federal Office of Public Health for Wegovy (in German)", srcLinkM:"Text from the Federal Office of Public Health for Mounjaro (in German)",
+ report:"Report an error", reportNote:"The form opens on another site, tally.so. Do not give your name or any health details there.",
+ disc:"General information, not medical advice. Your doctor and your insurer decide. Nothing is saved or sent: the calculation runs in your browser."
+},
+de:{
+ langLabel:"Sprache",
+ kicker:"Wegovy und Mounjaro, Schweizer Grundversicherung",
+ h1:"Die Verlängerung meiner Kostengutsprache vorbereiten",
+ intro:"Ihre Krankenkasse vergütet diese Behandlung nur für eine begrenzte Zeit. Damit es keinen Unterbruch gibt, muss die Facharztpraxis vor dem Enddatum ein neues Gesuch einreichen. Dieses Hilfsmittel berechnet Ihre wichtigsten Daten.",
+ formTitle:"Meine Angaben", example:"Beispiel. Ersetzen Sie es durch Ihre Angaben.",
+ lStart:"Beginn der Behandlung", lEnd:"Ende der aktuellen Kostengutsprache",
+ hEnd:"Datum im Brief Ihrer Krankenkasse. Freiwillig.",
+ lWeight:"Gewicht zu Beginn (kg)", lHeight:"Grösse (cm)", lLead:"Zeit für die Organisation",
+ w4:"4 Wochen", w6:"6 Wochen", w8:"8 Wochen", w12:"12 Wochen",
+ hLead:"Zeit, die Sie für den Termin in der Facharztpraxis und die Antwort der Krankenkasse einplanen.",
+ pillIdle:"Nächster Schritt", idleMain:"Geben Sie den Beginn der Behandlung an.",
+ pillOk:"Einplanen", pillDue:"Jetzt erledigen", pillExpired:"Kostengutsprache abgelaufen", pillOver:"Höchstdauer",
+ okMain:function(d){return "Vereinbaren Sie vor dem "+d+" einen Termin in der Facharztpraxis.";},
+ okSub:function(n,l,d){return "Es "+(n===1?"bleibt 1 Tag":"bleiben "+n+" Tage")+". Frist: "+l+", am "+d+".";},
+ dueMain:"Rufen Sie jetzt in der Facharztpraxis an.",
+ dueSub:function(n,l,d){return l+" am "+d+(n===0?", heute.":", in "+n+" "+(n===1?"Tag":"Tagen")+".");},
+ expMain:function(d){return "Ihre Kostengutsprache ist seit dem "+d+" abgelaufen.";},
+ expSub:"Fragen Sie in der Facharztpraxis und bei Ihrer Krankenkasse nach, ob ein neues Gesuch möglich ist.",
+ overMain:"Die Höchstdauer von 3 Jahren ist überschritten.", overSub:"Besprechen Sie das weitere Vorgehen mit Ihrer Ärztin oder Ihrem Arzt.",
+ lastMain:function(d){return "Die Vergütung endet am "+d+".";}, lastSub:"Besprechen Sie das weitere Vorgehen vor diesem Datum mit Ihrer Ärztin oder Ihrem Arzt.",
+ tlTitle:"Mein Kalender",
+ tlNote:"Das Gewicht wird nach 16 Wochen, nach 10 Monaten und danach grundsätzlich alle 6 Monate kontrolliert. Die Daten sind nach der Regel des Bundes ab Behandlungsbeginn berechnet. Die genauen Termine legt Ihre Ärztin oder Ihr Arzt fest. Für die Verlängerung zählt das Datum im Brief Ihrer Krankenkasse.",
+ ev:{start:"Beginn der Behandlung",c16:"Kontrolle nach 16 Wochen",c10:"Kontrolle nach 10 Monaten",fu:"Verlaufskontrolle",approval:"Ende Ihrer aktuellen Kostengutsprache",end3:"Ende der Höchstdauer von 3 Jahren"},
+ approx:"ungefähres Datum",
+ target:function(w,p){return ["Zielgewicht: ",w+" kg oder weniger"," (−"+p+" %)"];},
+ ceiling:function(w){return ["Höchstgewicht: ",w+" kg",""];},
+ actBy:function(d){return "Termin vereinbaren vor dem "+d;},
+ apprLine:"Das neue Gesuch muss vor diesem Datum bei der Krankenkasse eintreffen.",
+ end3Line:"Nach diesem Datum vergütet die Grundversicherung diese Behandlung nicht mehr.",
+ st:{past:"vorbei",today:"heute",due:"jetzt erledigen",upcoming:""},
+ bmi:function(b,p16,p10){return "BMI zu Beginn: "+b+". Die Regel verlangt −"+p16+" % nach 16 Wochen und −"+p10+" % nach 10 Monaten.";},
+ bmiLow:function(b){return "BMI zu Beginn: "+b+". Unter 28 sind die Voraussetzungen für die Vergütung in der Regel nicht erfüllt. Prüfen Sie Ihre Angaben oder sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt.";},
+ bmiNone:"Geben Sie Gewicht und Grösse an, um die Zielgewichte zu sehen.",
+ warnEndBeforeStart:"Das Ende der Kostengutsprache liegt vor dem Beginn der Behandlung. Prüfen Sie beide Daten.",
+ warnEndAfterMax:"Das Ende der Kostengutsprache liegt nach der Höchstdauer von 3 Jahren. Prüfen Sie die Daten.",
+ stTitle:"Die Vergütung endet, wenn",
+ stop1:"der verlangte Gewichtsverlust bei einer Kontrolle nicht erreicht ist",
+ stop2:function(w){return w?"das Gewicht nach dem 10. Monat wieder über "+w+" kg steigt":"das Gewicht nach dem 10. Monat wieder über das Ziel des 10. Monats steigt";},
+ stop3:function(w){return w?"der BMI unter 25 sinkt, bei Ihrer Grösse also unter "+w+" kg":"der BMI unter 25 sinkt";},
+ stop4:function(d){return d?"die Behandlung insgesamt 3 Jahre gedauert hat, also am "+d:"die Behandlung insgesamt 3 Jahre gedauert hat";},
+ ckTitle:"Vor dem Termin vorbereiten",
+ ck1:"Den Brief Ihrer Krankenkasse mit der Kostengutsprache und dem Enddatum",
+ ck2:"Ihre letzten Gewichtsmessungen, mit Datum notiert",
+ ck3:"Die Bestätigungen Ihrer Ernährungsberatungen",
+ ck4:"Einen Nachweis Ihrer körperlichen Aktivität",
+ ck5:"Die Facharztpraxis bitten, das Verlängerungsgesuch vor dem Enddatum einzureichen",
+ ck6:function(ins){return "Bei "+(ins||"Ihrer Krankenkasse")+" nachfragen, wie lange die Antwort dauert";},
+ ck7:"Prüfen, ob meine Überweisung an die Facharztpraxis noch gültig ist",
+ lCurrent:"Mein aktuelles Gewicht (kg)", hCurrent:"Freiwillig. Damit vergleichen Sie Ihr heutiges Gewicht mit der Regel.",
+ nowTitle:"Wo ich heute stehe",
+ nowNone:"Geben Sie Ihr aktuelles Gewicht an, um es mit der Regel zu vergleichen.",
+ nowNa:"Mit diesen Angaben ist kein Vergleich möglich. Prüfen Sie Behandlungsbeginn, Gewicht zu Beginn und Grösse.",
+ nowMain:{ok:"Ihr aktuelles Gewicht erfüllt die Bedingung der nächsten Kontrolle bereits.",notyet:"Die Bedingung der nächsten Kontrolle ist noch nicht erfüllt.",okkeep:"Ihr aktuelles Gewicht liegt innerhalb der Grenze, die nach dem 10. Monat gilt.",above:"Ihr aktuelles Gewicht liegt über der Grenze, die nach dem 10. Monat gilt.",bmi25:"Ihr aktueller BMI liegt unter 25.",over:"Die Höchstdauer von 3 Jahren ist überschritten."},
+ nowCur:function(w,pct,kg){return ["Aktuelles Gewicht: ",w+" kg"," ("+pct+" % seit Beginn, "+kg+" kg)"];},
+ nowCond:function(w,p,d){return ["Bedingung: ",w+" kg oder weniger"," bei der Kontrolle vom "+d+" (−"+p+" %)"];},
+ nowKeep:function(w){return ["Grenze nach dem 10. Monat: ",w+" kg",""];},
+ nowBmi:function(b){return ["Aktueller BMI: ",b,""];},
+ nowAdvice:{ok:"Notieren Sie Ihre Gewichtsmessungen weiterhin mit Datum.",okkeep:"Notieren Sie Ihre Gewichtsmessungen weiterhin mit Datum.",notyet:"Bis zur Kontrolle bleibt noch Zeit. Sprechen Sie mit Ihrer Fachärztin oder Ihrem Facharzt, und ändern Sie weder Ihre Behandlung noch Ihre Ernährung ohne ärztlichen Rat.",above:"Nach der Regel kann die Vergütung enden. Sprechen Sie rasch mit Ihrer Fachärztin oder Ihrem Facharzt.",bmi25:"Nach der Regel endet die Vergütung, wenn der BMI unter 25 sinkt. Besprechen Sie das weitere Vorgehen mit Ihrer Fachärztin oder Ihrem Facharzt.",over:"Besprechen Sie das weitere Vorgehen mit Ihrer Ärztin oder Ihrem Arzt."},
+ nowDisc:"Schätzung nach der Regel des Bundes. Es zählt nur die Messung in der Facharztpraxis, und Ihre Krankenkasse entscheidet.",
+ lModel:"Mein Versicherungsmodell", m0:"Auswählen…", mStd:"Standard, freie Arztwahl", mFam:"Hausarztmodell", mHmo:"HMO, Gruppenpraxis", mTel:"Telmed, zuerst anrufen", mOth:"Anderes Modell, oder ich weiss es nicht",
+ hModel:"Der Name des Modells steht auf Ihrer Versicherungspolice.",
+ lInsurer:"Meine Krankenkasse", hInsurer:"Freiwillig. Dient nur dazu, den Text anzupassen.",
+ firstTitle:"Wen zuerst kontaktieren",
+ firstNone:"Wählen Sie Ihr Versicherungsmodell, um zu sehen, wo Sie beginnen.",
+ firstStd:"Im Standardmodell können Sie direkt einen Termin in der Facharztpraxis vereinbaren.",
+ firstLead:{fam:"Im Hausarztmodell wenden Sie sich zuerst an Ihre Hausarztpraxis, auch wenn die Facharztpraxis Sie bereits betreut.",hmo:"Im HMO-Modell wenden Sie sich zuerst an Ihre HMO-Praxis, auch wenn die Facharztpraxis Sie bereits betreut.",tel:"In einem Telmed-Modell rufen Sie zuerst das telemedizinische Zentrum an, auch wenn die Facharztpraxis Sie bereits betreut.",oth:"Manche Modelle verlangen einen ersten Kontakt vor der Facharztpraxis. Prüfen Sie Ihres, bevor Sie einen Termin vereinbaren."},
+ who:{fam:"Ihre Hausarztpraxis",hmo:"Ihre HMO-Praxis",tel:"das telemedizinische Zentrum",oth:"die erste Anlaufstelle gemäss Ihrer Police"},
+ step1:function(who,d){return d?"Kontaktieren Sie "+who+" vor dem "+d+".":"Kontaktieren Sie "+who+" jetzt.";},
+ step2:"Kündigen Sie den Termin für die Verlängerung an und fragen Sie, ob Ihre Überweisung noch gültig ist.",
+ step2tel:"Kündigen Sie den Termin für die Verlängerung an und fragen Sie, ob er innerhalb einer bestimmten Frist stattfinden muss.",
+ step3:function(d){return d?"Vereinbaren Sie danach vor dem "+d+" einen Termin in der Facharztpraxis.":"Vereinbaren Sie danach einen Termin in der Facharztpraxis.";},
+ firstNote:function(ins){return "Die Regeln unterscheiden sich je nach Versicherer und Produkt. Prüfen Sie Ihre Versicherungsbedingungen oder rufen Sie "+(ins?"bei "+ins:"bei Ihrer Krankenkasse")+" an.";},
+ copy:"Meine Termine kopieren", copied:"Kopiert", copyTitle:"Mein Kalender zur Kostengutsprache",
+ howTitle:"So läuft das Gesuch ab",
+ how1:"Die Facharztpraxis (Endokrinologie, Diabetologie oder anerkanntes Adipositaszentrum) schickt das Gesuch an Ihre Krankenkasse.",
+ how2:"Der vertrauensärztliche Dienst der Krankenkasse prüft das Gesuch.",
+ how3:"Sie erhalten einen Brief mit der Kostengutsprache und einem Enddatum.",
+ how4:"Für die Zeit danach braucht es ein neues Gesuch mit Ihrem dokumentierten Gewicht.",
+ src:"Berechnet nach den Limitationen der Spezialitätenliste für Erwachsene: Wegovy (Fassung vom 1. Mai 2025, gültig bis 28. Februar 2027) und Mounjaro (Fassung vom 1. Januar 2026, gültig bis 31. Dezember 2027). Die hier berechneten Schwellen und Fristen sind für beide Medikamente gleich. Die Regeln können sich ändern.",
+ switchNote:"Eine frühere Behandlung zählt zu den 3 Jahren: Saxenda, wenn Sie Wegovy anwenden; Saxenda oder Wegovy, wenn Sie Mounjaro anwenden. Fragen Sie nach einem Wechsel des Medikaments in der Facharztpraxis, welche Kontrolldaten gelten, und lassen Sie den Wechsel von Ihrer Krankenkasse bestätigen, bevor Sie das neue Medikament beziehen.",
+ srcLinkW:"Text des Bundesamts für Gesundheit zu Wegovy", srcLinkM:"Text des Bundesamts für Gesundheit zu Mounjaro",
+ report:"Fehler melden", reportNote:"Das Formular öffnet sich auf einer anderen Website, tally.so. Geben Sie dort weder Ihren Namen noch Gesundheitsdaten an.",
+ disc:"Allgemeine Information, keine medizinische Beratung. Ihre Ärztin oder Ihr Arzt und Ihre Krankenkasse entscheiden. Es wird nichts gespeichert oder übermittelt: Die Berechnung erfolgt in Ihrem Browser."
+},
+it:{
+ langLabel:"Lingua",
+ kicker:"Wegovy e Mounjaro, assicurazione di base svizzera",
+ h1:"Preparare per tempo il rinnovo della mia garanzia",
+ intro:"La sua cassa malati rimborsa questo trattamento per un periodo limitato. Per continuare senza interruzioni, lo specialista deve inviare una nuova richiesta di garanzia di assunzione dei costi prima della data di scadenza. Questo strumento calcola le sue date principali.",
+ formTitle:"I miei dati", example:"Esempio. Sostituisca con i suoi dati.",
+ lStart:"Data di inizio del trattamento", lEnd:"Scadenza della garanzia attuale",
+ hEnd:"Data indicata nella lettera della sua cassa malati. Facoltativo.",
+ lWeight:"Peso all'inizio (kg)", lHeight:"Statura (cm)", lLead:"Tempo per organizzarsi",
+ w4:"4 settimane", w6:"6 settimane", w8:"8 settimane", w12:"12 settimane",
+ hLead:"Tempo previsto per ottenere l'appuntamento dallo specialista e la risposta della cassa malati.",
+ pillIdle:"Prossimo passo", idleMain:"Indichi la data di inizio del trattamento.",
+ pillOk:"Da pianificare", pillDue:"Da fare ora", pillExpired:"Garanzia scaduta", pillOver:"Durata massima",
+ okMain:function(d){return "Prenda appuntamento dallo specialista prima "+itDel(d)+".";},
+ okSub:function(n,l,d){return (n===1?"Le resta 1 giorno":"Le restano "+n+" giorni")+". Scadenza: "+l+", "+itIl(d)+".";},
+ dueMain:"Chiami ora lo specialista.",
+ dueSub:function(n,l,d){return l+" "+itIl(d)+(n===0?", oggi.":", tra "+n+" "+(n===1?"giorno":"giorni")+".");},
+ expMain:function(d){return "La sua garanzia è scaduta "+itDal(d)+".";},
+ expSub:"Contatti lo specialista e la cassa malati per sapere se è possibile una nuova richiesta.",
+ overMain:"La durata massima di 3 anni è superata.", overSub:"Parli del seguito con il suo medico.",
+ lastMain:function(d){return "Il rimborso termina "+itIl(d)+".";}, lastSub:"Parli del seguito con il suo medico prima di questa data.",
+ tlTitle:"Il mio calendario",
+ tlNote:"I controlli del peso avvengono dopo 16 settimane, dopo 10 mesi, poi di regola ogni 6 mesi. Le date sono calcolate secondo la regola federale, a partire dall'inizio del trattamento. Il suo medico fissa le date esatte. Per il rinnovo conta la data indicata nella lettera di garanzia.",
+ ev:{start:"Inizio del trattamento",c16:"Controllo dopo 16 settimane",c10:"Controllo dopo 10 mesi",fu:"Controllo successivo",approval:"Scadenza della sua garanzia attuale",end3:"Fine della durata massima di 3 anni"},
+ approx:"data approssimativa",
+ target:function(w,p){return ["Peso da raggiungere: ",w+" kg o meno"," (−"+p+" %)"];},
+ ceiling:function(w){return ["Peso da non superare: ",w+" kg",""];},
+ actBy:function(d){return "Appuntamento da prendere prima "+itDel(d);},
+ apprLine:"La nuova richiesta deve arrivare alla cassa malati prima di questa data.",
+ end3Line:"Dopo questa data l'assicurazione di base non rimborsa più questo trattamento.",
+ st:{past:"passato",today:"oggi",due:"da fare ora",upcoming:""},
+ bmi:function(b,p16,p10){return "IMC iniziale: "+b+". La regola richiede −"+p16+" % dopo 16 settimane e −"+p10+" % dopo 10 mesi.";},
+ bmiLow:function(b){return "IMC iniziale: "+b+". Sotto 28 le condizioni per il rimborso di regola non sono soddisfatte. Verifichi i suoi dati o ne parli con il suo medico.";},
+ bmiNone:"Aggiunga peso e statura per vedere i pesi da raggiungere.",
+ warnEndBeforeStart:"La scadenza della garanzia è precedente all'inizio del trattamento. Verifichi le due date.",
+ warnEndAfterMax:"La scadenza della garanzia supera la durata massima di 3 anni. Verifichi le date.",
+ stTitle:"Il rimborso termina se",
+ stop1:"la perdita di peso richiesta non è raggiunta a un controllo",
+ stop2:function(w){return w?"il peso risale sopra "+w+" kg dopo il 10° mese":"il peso risale sopra l'obiettivo del 10° mese";},
+ stop3:function(w){return w?"l'IMC scende sotto 25, cioè meno di "+w+" kg per la sua statura":"l'IMC scende sotto 25";},
+ stop4:function(d){return d?"il trattamento è durato 3 anni in totale, cioè "+itIl(d):"il trattamento è durato 3 anni in totale";},
+ ckTitle:"Da preparare prima dell'appuntamento",
+ ck1:"La lettera di garanzia della cassa malati, con la data di scadenza",
+ ck2:"Le sue pesate recenti, annotate con la data",
+ ck3:"Gli attestati delle consulenze nutrizionali",
+ ck4:"Una traccia della sua attività fisica",
+ ck5:"Chiedere allo specialista di inviare la richiesta di rinnovo prima della scadenza",
+ ck6:function(ins){return "Chiedere "+(ins?"a "+ins:"alla cassa malati")+" quanto tempo richiede la risposta";},
+ ck7:"Verificare che la mia richiesta di invio allo specialista sia ancora valida",
+ lCurrent:"Il mio peso attuale (kg)", hCurrent:"Facoltativo. Serve a confrontare il suo peso di oggi con la regola.",
+ nowTitle:"A che punto sono oggi",
+ nowNone:"Aggiunga il suo peso attuale per confrontarlo con la regola.",
+ nowNa:"Con questi dati il confronto non è possibile. Verifichi la data di inizio, il peso iniziale e la statura.",
+ nowMain:{ok:"Il suo peso attuale soddisfa già la condizione del prossimo controllo.",notyet:"La condizione del prossimo controllo non è ancora soddisfatta.",okkeep:"Il suo peso attuale rispetta il limite fissato dopo il 10° mese.",above:"Il suo peso attuale supera il limite fissato dopo il 10° mese.",bmi25:"Il suo IMC attuale è inferiore a 25.",over:"La durata massima di 3 anni è superata."},
+ nowCur:function(w,pct,kg){return ["Peso attuale: ",w+" kg"," ("+pct+" % dall'inizio, "+kg+" kg)"];},
+ nowCond:function(w,p,d){return ["Condizione: ",w+" kg o meno"," al controllo "+itDel(d)+" (−"+p+" %)"];},
+ nowKeep:function(w){return ["Limite dopo il 10° mese: ",w+" kg",""];},
+ nowBmi:function(b){return ["IMC attuale: ",b,""];},
+ nowAdvice:{ok:"Continui ad annotare le pesate con la data.",okkeep:"Continui ad annotare le pesate con la data.",notyet:"C'è ancora tempo prima del controllo. Ne parli con lo specialista e non modifichi né il trattamento né l'alimentazione senza parere medico.",above:"Secondo la regola il rimborso può terminare. Ne parli presto con lo specialista.",bmi25:"Secondo la regola il rimborso termina quando l'IMC scende sotto 25. Parli del seguito con lo specialista.",over:"Parli del seguito con il suo medico."},
+ nowDisc:"Stima secondo la regola federale. Conta solo la pesata dallo specialista, ed è la cassa malati a decidere.",
+ lModel:"Il mio modello assicurativo", m0:"Scegliere…", mStd:"Standard, libera scelta del medico", mFam:"Medico di famiglia", mHmo:"HMO, studio medico associato", mTel:"Telemedicina, prima una chiamata", mOth:"Altro modello, o non lo so",
+ hModel:"Il nome del modello figura sulla sua polizza assicurativa.",
+ lInsurer:"La mia cassa malati", hInsurer:"Facoltativo. Serve solo a personalizzare il testo.",
+ firstTitle:"Chi contattare per primo",
+ firstNone:"Scelga il suo modello assicurativo per sapere da chi cominciare.",
+ firstStd:"Con il modello standard può prendere appuntamento direttamente dallo specialista.",
+ firstLead:{fam:"Con il modello medico di famiglia cominci dal suo medico di famiglia, anche se lo specialista la segue già.",hmo:"Con il modello HMO cominci dal suo studio HMO, anche se lo specialista la segue già.",tel:"Con un modello di telemedicina chiami prima il centro di telemedicina, anche se lo specialista la segue già.",oth:"Alcuni modelli impongono un primo contatto prima dello specialista. Verifichi il suo prima di prendere appuntamento."},
+ who:{fam:"il suo medico di famiglia",hmo:"il suo studio HMO",tel:"il centro di telemedicina",oth:"il primo contatto previsto dalla sua polizza"},
+ step1:function(who,d){return d?"Contatti "+who+" prima "+itDel(d)+".":"Contatti subito "+who+".";},
+ step2:"Annunci l'appuntamento per il rinnovo e chieda se la sua richiesta di invio allo specialista è ancora valida.",
+ step2tel:"Annunci l'appuntamento per il rinnovo e chieda se deve avvenire entro un termine preciso.",
+ step3:function(d){return d?"Prenda poi appuntamento dallo specialista prima "+itDel(d)+".":"Prenda poi appuntamento dallo specialista.";},
+ firstNote:function(ins){return "Le regole cambiano da un assicuratore e da un prodotto all'altro. Verifichi le sue condizioni assicurative o chiami "+(ins||"la sua cassa malati")+".";},
+ copy:"Copiare le mie date", copied:"Copiato", copyTitle:"Il mio calendario di rimborso",
+ howTitle:"Come si svolge la richiesta",
+ how1:"Lo specialista (endocrinologo, diabetologo o centro riconosciuto per l'obesità) invia la richiesta alla sua cassa malati.",
+ how2:"Il medico di fiducia della cassa malati esamina la richiesta.",
+ how3:"Lei riceve una lettera di garanzia, con una data di scadenza.",
+ how4:"Per continuare dopo questa data serve una nuova richiesta, con il suo peso documentato.",
+ src:"Calcoli secondo le limitazioni dell'Elenco delle specialità per gli adulti: Wegovy (versione del 1° maggio 2025, valida fino al 28 febbraio 2027) e Mounjaro (versione del 1° gennaio 2026, valida fino al 31 dicembre 2027). Le soglie e i termini calcolati qui sono gli stessi per i due medicamenti. Le regole possono cambiare.",
+ switchNote:"Un trattamento precedente conta nei 3 anni: Saxenda se usa Wegovy, Saxenda o Wegovy se usa Mounjaro. Dopo un cambio di medicamento chieda allo specialista quali date di controllo valgono, e faccia confermare il cambio dalla cassa malati prima di ritirare il nuovo medicamento.",
+ srcLinkW:"Testo dell'Ufficio federale della sanità pubblica per Wegovy (in tedesco)", srcLinkM:"Testo dell'Ufficio federale della sanità pubblica per Mounjaro (in tedesco)",
+ report:"Segnalare un errore", reportNote:"Il modulo si apre su un altro sito, tally.so. Non vi indichi né il suo nome né dati sulla salute.",
+ disc:"Informazione generale, senza valore di consulenza medica. Decidono il suo medico e la sua cassa malati. Nulla viene registrato o inviato: i calcoli avvengono nel suo browser."
+}
+};
+
+var LANGS=['de','fr','it','en'], LOC={de:'de-CH',fr:'fr-CH',it:'it-CH',en:'en-GB'};
+/* Language: the #de, #fr, #it or #en part of the address if present, else the reader's browser language, else French. */
+function pickLang(){
+  var h=String(location.hash||'').slice(1).toLowerCase();
+  if(LANGS.indexOf(h)>=0) return h;
+  var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+  return 'fr';
+}
+var lang=pickLang(), lastPlan=null, edited=false;
+function $(id){return document.getElementById(id);}
+function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function fmtDate(d){return new Intl.DateTimeFormat(LOC[lang],{day:'numeric',month:'long',year:'numeric'}).format(d);}
+function fmtKg(x){return x.toLocaleString(LOC[lang],{minimumFractionDigits:1,maximumFractionDigits:1});}
+function fmtBmi(x){ return fmtKg(floor1(x)); }
+function fmtSigned(x){ if(Math.abs(x)<0.05) return fmtKg(0); return (x<0?"−":"+")+fmtKg(Math.abs(x)); }
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+function applyStatic(){
+  var t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(n){var k=n.getAttribute('data-i18n');if(typeof t[k]==='string')n.textContent=t[k];});
+  LANGS.forEach(function(l){$('lang-'+l).setAttribute('aria-pressed',lang===l);});
+  document.querySelector('.lang').setAttribute('aria-label',t.langLabel);
+}
+
+function render(){
+  var t=T[lang];
+  var p=buildPlan({start:$('start').value,weight:$('weight').value,height:$('height').value,approvalEnd:$('approval-end').value,leadWeeks:$('lead').value},today());
+  lastPlan=p;
+  var box=$('next'), tl=$('timeline');
+  tl.textContent='';
+  $('copy-out').hidden=true;
+  if(p.error){
+    box.dataset.state='idle'; $('next-pill').textContent=t.pillIdle; $('next-main').textContent=t.idleMain; $('next-sub').textContent='';
+    $('bmi-note').textContent=''; $('warn').hidden=true;
+    $('stop-2').textContent=t.stop2(null); $('stop-3').textContent=t.stop3(null); $('stop-4').textContent=t.stop4(null);
+    renderModel(p);
+    return;
+  }
+  var n=p.next, e=n.event;
+  box.dataset.state=n.kind;
+  if(n.kind==='ok'){ $('next-pill').textContent=t.pillOk; $('next-main').textContent=t.okMain(fmtDate(e.actBy)); $('next-sub').textContent=t.okSub(e.actIn,t.ev[e.key],fmtDate(e.date)); }
+  else if(n.kind==='due'){ $('next-pill').textContent=t.pillDue; $('next-main').textContent=t.dueMain; $('next-sub').textContent=t.dueSub(e.daysLeft,t.ev[e.key],fmtDate(e.date)); }
+  else if(n.kind==='expired'){ $('next-pill').textContent=t.pillExpired; $('next-main').textContent=t.expMain(fmtDate(e.date)); $('next-sub').textContent=t.expSub; }
+  else if(n.kind==='over'){ $('next-pill').textContent=t.pillOver; $('next-main').textContent=t.overMain; $('next-sub').textContent=t.overSub; }
+  else { $('next-pill').textContent=t.pillIdle; $('next-main').textContent=t.lastMain(fmtDate(e.date)); $('next-sub').textContent=t.lastSub; }
+
+  if(p.bmi==null) $('bmi-note').textContent=t.bmiNone;
+  else if(p.lowBmi) $('bmi-note').textContent=t.bmiLow(fmtBmi(p.bmi));
+  else $('bmi-note').textContent=t.bmi(fmtBmi(p.bmi),p.p16,p.p10);
+  var w=$('warn');
+  if(p.warn){ w.hidden=false; w.textContent=p.warn==='endBeforeStart'?t.warnEndBeforeStart:t.warnEndAfterMax; } else w.hidden=true;
+
+  p.events.forEach(function(ev){
+    var li=el('li'); li.dataset.status=ev.status; li.dataset.key=ev.key;
+    var when=el('div','when',fmtDate(ev.date));
+    var tags=[]; if(ev.approx)tags.push(t.approx); if(t.st[ev.status])tags.push(t.st[ev.status]);
+    if(tags.length) when.appendChild(el('small',null,tags.join(', ')));
+    var rail=el('div','rail'); rail.appendChild(el('span','dot'));
+    var what=el('div','what'); what.appendChild(el('b',null,t.ev[ev.key]));
+    var parts=null;
+    if(ev.target!=null) parts=t.target(fmtKg(ev.target),ev.pct);
+    else if(ev.ceiling!=null) parts=t.ceiling(fmtKg(ev.ceiling));
+    if(parts){ var ln=el('div','line'); ln.appendChild(document.createTextNode(parts[0])); ln.appendChild(el('strong',null,parts[1])); ln.appendChild(document.createTextNode(parts[2])); what.appendChild(ln); }
+    if(ev.key==='approval') what.appendChild(el('div','line',t.apprLine));
+    if(ev.key==='end3') what.appendChild(el('div','line',t.end3Line));
+    if(ev.actBy&&ev.status!=='past') what.appendChild(el('span','tag',t.actBy(fmtDate(ev.actBy))));
+    li.appendChild(when); li.appendChild(rail); li.appendChild(what); tl.appendChild(li);
+  });
+
+  $('stop-2').textContent=t.stop2(p.t10!=null?fmtKg(p.t10):null);
+  $('stop-3').textContent=t.stop3(p.w25!=null?fmtKg(p.w25):null);
+  $('stop-4').textContent=t.stop4(fmtDate(p.end3));
+  renderModel(p);
+}
+
+function nowInfo(p){
+  var t=T[lang], raw=$('current').value, r=evaluateNow(p,raw,today()), out={state:'idle',main:t.nowNone,lines:[],advice:'',disc:''};
+  if(raw===''||r===null) return out;
+  if(r.kind==='na'){ out.main=t.nowNa; return out; }
+  out.state=r.kind; out.main=t.nowMain[r.kind];
+  out.lines.push(t.nowCur(fmtKg(r.cur),fmtSigned(r.pct),fmtSigned(r.diffKg)));
+  if(r.kind==='ok'||r.kind==='notyet') out.lines.push(t.nowCond(fmtKg(r.target),r.tpct,fmtDate(r.date)));
+  else if(r.kind==='okkeep'||r.kind==='above') out.lines.push(t.nowKeep(fmtKg(r.target)));
+  out.lines.push(t.nowBmi(fmtBmi(r.bmi)));
+  out.advice=t.nowAdvice[r.kind]; out.disc=t.nowDisc;
+  return out;
+}
+function renderNow(p){
+  var n=nowInfo(p), ul=$('now-lines');
+  $('now').dataset.state=n.state;
+  $('now-main').textContent=n.main;
+  ul.textContent='';
+  n.lines.forEach(function(parts){ var li=el('li'); li.appendChild(document.createTextNode(parts[0])); li.appendChild(el('strong',null,parts[1])); li.appendChild(document.createTextNode(parts[2])); ul.appendChild(li); });
+  $('now-advice').textContent=n.advice;
+  $('now-disc').textContent=n.disc;
+}
+function modelInfo(p){
+  var t=T[lang], model=$('model').value, ins=$('insurer').value.trim(), out={model:model,ins:ins,lead:'',steps:[],note:''};
+  if(!model){ out.lead=t.firstNone; return out; }
+  out.note=t.firstNote(ins);
+  if(model==='std'){ out.lead=t.firstStd; return out; }
+  out.lead=t.firstLead[model];
+  var ev=p&&!p.error&&p.next?p.next.event:null, t0=today();
+  var ab=(ev&&ev.actBy&&ev.daysLeft>=0)?ev.actBy:null, fb=ab?addDays(ab,-14):null;
+  out.steps.push(t.step1(t.who[model],(fb&&daysBetween(t0,fb)>0)?fmtDate(fb):null));
+  out.steps.push(model==='tel'?t.step2tel:t.step2);
+  out.steps.push(t.step3((ab&&daysBetween(t0,ab)>0)?fmtDate(ab):null));
+  return out;
+}
+function renderModel(p){
+  renderNow(p);
+  var t=T[lang], m=modelInfo(p), list=$('first-steps');
+  $('first-lead').textContent=m.lead;
+  list.textContent='';
+  m.steps.forEach(function(s){ list.appendChild(el('li',null,s)); });
+  $('first-note').textContent=m.note;
+  $('ck-7-row').hidden=!(m.model&&m.model!=='std');
+  $('ck-6-text').textContent=t.ck6(m.ins);
+}
+
+function summaryText(){
+  var t=T[lang], p=lastPlan, sep=lang==='fr'?' : ':': '; if(!p||p.error) return '';
+  var out=[t.copyTitle,''];
+  p.events.forEach(function(ev){
+    var s=fmtDate(ev.date)+sep+t.ev[ev.key];
+    if(ev.target!=null) s+=' ('+t.target(fmtKg(ev.target),ev.pct).join('')+')';
+    else if(ev.ceiling!=null) s+=' ('+t.ceiling(fmtKg(ev.ceiling)).join('')+')';
+    out.push(s);
+    if(ev.actBy&&ev.status!=='past') out.push('   '+t.actBy(fmtDate(ev.actBy)));
+  });
+  var nw=nowInfo(p);
+  if(nw.state!=='idle'){ out.push('',t.nowTitle+sep+nw.main); nw.lines.forEach(function(x){out.push('   '+x.join(''));}); }
+  var m=modelInfo(p);
+  if(m.model){ out.push('',t.firstTitle+sep+m.lead); m.steps.forEach(function(s,i){out.push('   '+(i+1)+'. '+s);}); }
+  out.push('',t.src);
+  return out.join('\n');
+}
+
+function setLang(l){ lang=l; applyStatic(); render(); }
+
+// Example values so the page opens in a working state; marked as an example until the first edit.
+var seedIds=['start','approval-end','weight','height','current'], seeds={};
+(function seed(){
+  var s=addDays(today(),-42);
+  $('start').value=isoDate(s);
+  $('approval-end').value=isoDate(addDays(s,126));
+  $('weight').value='104';
+  $('height').value='168';
+  $('current').value='99.5';
+  seedIds.forEach(function(id){seeds[id]=$(id).value;});
+})();
+
+['start','approval-end','weight','height','current','lead','model','insurer'].forEach(function(id){
+  ['input','change'].forEach(function(evName){
+    $(id).addEventListener(evName,function(){
+      if(!edited&&seedIds.some(function(k){return $(k).value!==seeds[k];})){
+        edited=true; $('example-badge').hidden=true;
+        seedIds.forEach(function(k){ if(k!==id&&$(k).value===seeds[k]) $(k).value=''; });
+      }
+      render();
+    });
+  });
+});
+$('plan-form').addEventListener('submit',function(e){e.preventDefault();});
+LANGS.forEach(function(l){$('lang-'+l).addEventListener('click',function(){setLang(l); try{location.hash=l;}catch(e){}});});
+addEventListener('hashchange',function(){var h=String(location.hash||'').slice(1).toLowerCase(); if(LANGS.indexOf(h)>=0&&h!==lang) setLang(h);});
+$('copy-btn').addEventListener('click',function(){
+  var txt=summaryText(), btn=$('copy-btn'), t=T[lang];
+  if(!txt) return;
+  function fallback(){ var ta=$('copy-out'); ta.value=txt; ta.hidden=false; ta.focus(); ta.select(); }
+  try{
+    navigator.clipboard.writeText(txt).then(function(){ btn.textContent=t.copied; setTimeout(function(){btn.textContent=T[lang].copy;},1800); },fallback);
+  }catch(err){ fallback(); }
+});
+applyStatic(); render();
+})();
+</script>
+<script>
+(function(){
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, DRAFT={"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, HOST={"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."};
+function sync(){
+  var l=document.documentElement.lang; if(!NAME[l]) l='fr';
+  var nav=document.querySelector('nav.site');
+  if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
+  document.querySelectorAll('[data-site="draft"]').forEach(function(n){ n.textContent=DRAFT[l]; });
+  document.querySelectorAll('[data-site="host"]').forEach(function(n){ n.textContent=HOST[l]; });
+  document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
+  var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
+}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+</body>
+</html>

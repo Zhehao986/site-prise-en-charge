@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique d'injection Wegovy et Mounjaro</title>
+<meta name="description" content="Retrouvez la notice officielle de votre stylo d'injection, approuvée par Swissmedic, d'après le nom et le dosage inscrits sur l'emballage.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+/* Layout idea: Swiss public-service paperwork. White stock, black ink, thin rules, no boxes; section names sit in a left margin
+   column on wide screens. Blue is for links and buttons only, red for what is due or stopped. The chosen product name is the one loud element. */
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans Condensed";src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#595959;--hair:#C8C8C8;--blue:#1D3FAF;--red:#C8102E;
+--body:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;--display:"Fira Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}
+@media (prefers-contrast:more){:root{--grey:var(--ink);--hair:var(--ink)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto 0 clamp(0px,calc((100vw - 760px)*.35),160px);padding:10px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.4vw,3.25rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:1.375rem;line-height:1.15}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.card{border-top:1px solid var(--ink);padding-top:14px}
+.card>h2{margin-bottom:10px}
+.stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
+.note{color:var(--grey);font-size:.9375rem}
+:lang(de) body{hyphens:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:780px){main>.card{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:32px}main>.card>h2{grid-column:1;grid-row:1;margin-bottom:0}main>.card>:not(h2){grid-column:2}main>footer{margin-left:222px}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.kicker{font-size:.9375rem;padding:10px 0}
+.lang{display:flex;margin-left:auto}
+.lang button{font:400 .9375rem var(--body);min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{margin-top:30px;max-width:13em}
+.intro{max-width:58ch;margin-top:14px}
+</style>
+<style>
+.draft{margin:6px 0}
+.site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
+.site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
+.site a:hover{text-decoration:underline}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+</style>
+<header>
+  <div class="top">
+    <div class="kicker" data-i18n="kicker">Wegovy et Mounjaro, stylos remis en Suisse</div>
+    <div class="draft" data-site="draft">Projet. À relire avant diffusion.</div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" id="lang-de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-it" lang="it" aria-pressed="false">IT</button>
+      <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="site" aria-label="Pages du site">
+    <a href="index.html" data-file="index.html">Accueil</a>
+    <a href="calendrier.html" data-file="calendrier.html">Calendrier</a>
+    <a href="stylo.html" data-file="stylo.html" aria-current="page">Mode d'emploi du stylo</a>
+    <a href="prise-en-charge.html" data-file="prise-en-charge.html">Prise en charge</a>
+    <a href="a-propos.html" data-file="a-propos.html">À propos</a>
+  </nav>
+  <h1 data-i18n="h1">Trouver le mode d'emploi de mon stylo</h1>
+  <p class="intro" data-i18n="intro">La notice de votre médicament, approuvée par Swissmedic, montre étape par étape comment utiliser votre stylo. Choisissez le nom et le dosage inscrits sur votre emballage.</p>
+</header>
+
+<style>
+.pens{display:flex;flex-direction:column;gap:26px;margin-top:16px}
+.pen{margin:0;padding:0;border:0;min-width:0}
+.pen legend{padding:0;font:600 1.375rem/1.15 var(--display)}
+.pen .sub{color:var(--grey);font-size:.9375rem;margin:2px 0 10px}
+.doses{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));padding:0 1px 1px 0}
+.dose{position:relative;display:block}
+.dose input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dose span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 8px;margin:0 -1px -1px 0;border:1px solid var(--ink);background:var(--paper);font:600 1.25rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dose input:checked+span{background:var(--ink);color:var(--paper)}
+.dose input:checked+span::before{content:"\2713\00a0"}
+.dose input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px;position:relative;z-index:1}
+</style>
+<section class="card" aria-labelledby="pick-title">
+  <h2 id="pick-title" data-i18n="pickTitle">Mon médicament</h2>
+  <p class="note" data-i18n="pickHint" style="margin-top:4px">Le nom et le dosage figurent sur la boîte et sur le stylo.</p>
+  <form class="pens" id="pick" novalidate>
+    <fieldset class="pen">
+      <legend>Wegovy Multi FixDose</legend>
+      <p class="sub" data-i18n="subW">sémaglutide, stylo prérempli</p>
+      <div class="doses">
+        <label class="dose" for="p-w025"><input type="radio" name="product" id="p-w025" value="w025"><span>0.25 mg</span></label>
+        <label class="dose" for="p-w05"><input type="radio" name="product" id="p-w05" value="w05"><span>0.5 mg</span></label>
+        <label class="dose" for="p-w1"><input type="radio" name="product" id="p-w1" value="w1"><span>1 mg</span></label>
+        <label class="dose" for="p-w17"><input type="radio" name="product" id="p-w17" value="w17"><span>1.7 mg</span></label>
+        <label class="dose" for="p-w24"><input type="radio" name="product" id="p-w24" value="w24"><span>2.4 mg</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pen">
+      <legend>Mounjaro KwikPen</legend>
+      <p class="sub" data-i18n="subM">tirzépatide, stylo prérempli, dosage pour 0.6 ml</p>
+      <div class="doses">
+        <label class="dose" for="p-m25"><input type="radio" name="product" id="p-m25" value="m25"><span>2.5 mg</span></label>
+        <label class="dose" for="p-m5"><input type="radio" name="product" id="p-m5" value="m5"><span>5 mg</span></label>
+        <label class="dose" for="p-m75"><input type="radio" name="product" id="p-m75" value="m75"><span>7.5 mg</span></label>
+        <label class="dose" for="p-m10"><input type="radio" name="product" id="p-m10" value="m10"><span>10 mg</span></label>
+        <label class="dose" for="p-m125"><input type="radio" name="product" id="p-m125" value="m125"><span>12.5 mg</span></label>
+        <label class="dose" for="p-m15"><input type="radio" name="product" id="p-m15" value="m15"><span>15 mg</span></label>
+      </div>
+    </fieldset>
+  </form>
+</section>
+
+<style>
+.res{display:flex;flex-direction:column;gap:10px;border-top-width:4px}
+.res .name{font:600 clamp(1.7rem,6.6vw,2.6rem)/1.05 var(--display);overflow-wrap:anywhere}
+.go{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;margin:6px 0;border-radius:2px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none;text-align:center}
+@media (min-width:521px){.go{align-self:flex-start;justify-self:start}}
+.res p{max-width:60ch}
+.res[data-state="idle"] .picked,.res[data-state="picked"] .idle{display:none}
+</style>
+<section class="card res" id="res" data-state="idle" aria-labelledby="res-title" aria-live="polite">
+  <h2 id="res-title" data-i18n="resTitle">Ma notice</h2>
+  <p class="idle" data-i18n="idle">Choisissez votre médicament et son dosage pour afficher le lien vers la notice.</p>
+  <p class="name picked" id="res-name"></p>
+  <a class="go picked" id="res-link" href="https://compendium.ch/fr/" data-i18n="open">Ouvrir la notice sur compendium.ch</a>
+  <p class="picked" id="res-where"></p>
+  <p class="picked" data-i18n="check">Vérifiez que le nom et le dosage affichés en haut de la notice sont bien ceux de votre emballage.</p>
+</section>
+
+<style>
+.tips{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:7px;max-width:62ch}
+</style>
+<section class="card" aria-labelledby="tips-title">
+  <h2 id="tips-title" data-i18n="tipsTitle">À savoir</h2>
+  <ul class="tips">
+    <li data-i18n="tip1">Pour une démonstration, adressez-vous à votre pharmacie ou à votre médecin.</li>
+    <li data-i18n="tip2">Les vidéos trouvées sur internet montrent parfois un stylo différent de celui remis en Suisse.</li>
+    <li data-i18n="tip3">Si le nom inscrit sur votre emballage ne figure pas dans cette liste, demandez la notice à votre pharmacie.</li>
+  </ul>
+</section>
+
+<style>
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--grey);font-size:.875rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<footer>
+  <p data-i18n="foot1">Médicaments en commerce et liens vérifiés le 24 décembre 2026 sur compendium.ch. La liste peut changer.</p>
+  <p data-i18n="foot2">Information générale, sans valeur de conseil médical. Suivez les indications de votre médecin et de votre pharmacie. Votre choix n'est ni enregistré ni envoyé.</p>
+  <p><a href="https://tally.so/r/e5EPZo" data-i18n="report">Signaler une erreur</a></p>
+  <p data-i18n="reportNote">Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+/* One entry per product in commerce on compendium.ch (checked 24 Dec 2026). path = the site's French product path, de = its German one; "/mpub" opens the patient information. */
+var PEN={
+ w:{name:"Wegovy Multi FixDose",sec:{fr:"Mode d\u2019emploi",de:"Gebrauchsanweisung"}},
+ m:{name:"Mounjaro KwikPen",sec:{fr:"Manuel d\u2019utilisation",de:"Bedienungsanleitung"}}
+};
+var P={
+ w025:{pen:"w",dose:"0.25 mg",path:"1519364-wegovy-multi-fixdose-sol-inj-0-25-mg",de:"1519364-wegovy-multi-fixdose-inj-los-0-25-mg"},
+ w05:{pen:"w",dose:"0.5 mg",path:"1650370-wegovy-multi-fixdose-sol-inj-0-5-mg",de:"1650370-wegovy-multi-fixdose-inj-los-0-5-mg"},
+ w1:{pen:"w",dose:"1 mg",path:"1519366-wegovy-multi-fixdose-sol-inj-1-mg",de:"1519366-wegovy-multi-fixdose-inj-los-1-mg"},
+ w17:{pen:"w",dose:"1.7 mg",path:"1519367-wegovy-multi-fixdose-sol-inj-1-7-mg",de:"1519367-wegovy-multi-fixdose-inj-los-1-7-mg"},
+ w24:{pen:"w",dose:"2.4 mg",path:"1519368-wegovy-multi-fixdose-sol-inj-2-4-mg",de:"1519368-wegovy-multi-fixdose-inj-los-2-4-mg"},
+ m25:{pen:"m",dose:"2.5 mg/0.6 ml",path:"1645797-mounjaro-kwikpen-sol-inj-2-5-mg-0-6ml-stylo-pre",de:"1645797-mounjaro-kwikpen-inj-los-2-5-mg-0-6ml-fertpen"},
+ m5:{pen:"m",dose:"5 mg/0.6 ml",path:"1645798-mounjaro-kwikpen-sol-inj-5-mg-0-6ml-stylo-pre",de:"1645798-mounjaro-kwikpen-inj-los-5-mg-0-6ml-fertpen"},
+ m75:{pen:"m",dose:"7.5 mg/0.6 ml",path:"1645799-mounjaro-kwikpen-sol-inj-7-5-mg-0-6ml-stylo-pre",de:"1645799-mounjaro-kwikpen-inj-los-7-5-mg-0-6ml-fertpen"},
+ m10:{pen:"m",dose:"10 mg/0.6 ml",path:"1645800-mounjaro-kwikpen-sol-inj-10-mg-0-6ml-stylo-pre",de:"1645800-mounjaro-kwikpen-inj-los-10-mg-0-6ml-fertpen"},
+ m125:{pen:"m",dose:"12.5 mg/0.6 ml",path:"1645801-mounjaro-kwikpen-sol-inj-12-5-mg-0-6ml-stylo-pre",de:"1645801-mounjaro-kwikpen-inj-los-12-5-mg-0-6ml-fertpen"},
+ m15:{pen:"m",dose:"15 mg/0.6 ml",path:"1645802-mounjaro-kwikpen-sol-inj-15-mg-0-6ml-stylo-pre",de:"1645802-mounjaro-kwikpen-inj-los-15-mg-0-6ml-fertpen"}
+};
+var BASE={fr:"https://compendium.ch/fr/product/",de:"https://compendium.ch/product/"};
+
+var T={fr:{
+ kicker:"Wegovy et Mounjaro, stylos remis en Suisse",
+ h1:"Trouver le mode d'emploi de mon stylo",
+ intro:"La notice de votre médicament, approuvée par Swissmedic, montre étape par étape comment utiliser votre stylo. Choisissez le nom et le dosage inscrits sur votre emballage.",
+ pickTitle:"Mon médicament",
+ pickHint:"Le nom et le dosage figurent sur la boîte et sur le stylo.",
+ subW:"sémaglutide, stylo prérempli",
+ subM:"tirzépatide, stylo prérempli, dosage pour 0.6 ml",
+ resTitle:"Ma notice",
+ idle:"Choisissez votre médicament et son dosage pour afficher le lien vers la notice.",
+ resLabel:"Votre choix",
+ open:"Ouvrir la notice sur compendium.ch",
+ where:function(sec){return "Dans la notice, les étapes se trouvent dans la rubrique « "+sec+" », la dernière de la page.";},
+ check:"Vérifiez que le nom et le dosage affichés en haut de la notice sont bien ceux de votre emballage.",
+ tipsTitle:"À savoir",
+ tip1:"Pour une démonstration, adressez-vous à votre pharmacie ou à votre médecin.",
+ tip2:"Les vidéos trouvées sur internet montrent parfois un stylo différent de celui remis en Suisse.",
+ tip3:"Si le nom inscrit sur votre emballage ne figure pas dans cette liste, demandez la notice à votre pharmacie.",
+ foot1:"Médicaments en commerce et liens vérifiés le 24 décembre 2026 sur compendium.ch. La liste peut changer.",
+ report:"Signaler une erreur", reportNote:"Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.",
+ foot2:"Information générale, sans valeur de conseil médical. Suivez les indications de votre médecin et de votre pharmacie. Votre choix n'est ni enregistré ni envoyé.",
+ langLabel:"Langue"
+},en:{
+ kicker:"Wegovy and Mounjaro, pens supplied in Switzerland",
+ h1:"Find the instructions for my pen",
+ intro:"The patient leaflet for your medicine, approved by Swissmedic, shows step by step how to use your pen. Choose the name and strength printed on your pack.",
+ pickTitle:"My medicine",
+ pickHint:"The name and strength are printed on the box and on the pen.",
+ subW:"semaglutide, pre-filled pen",
+ subM:"tirzepatide, pre-filled pen, strength per 0.6 ml",
+ resTitle:"My leaflet",
+ idle:"Choose your medicine and its strength to show the link to the leaflet.",
+ resLabel:"Your choice",
+ open:"Open the leaflet on compendium.ch",
+ where:function(sec){return "In the leaflet, the steps are in the section \""+sec+"\", the last one on the page. The leaflet opens in French; a German version is available on the same site.";},
+ check:"Check that the name and strength shown at the top of the leaflet match your pack.",
+ tipsTitle:"Good to know",
+ tip1:"For a demonstration, ask your pharmacy or your doctor.",
+ tip2:"Videos found online sometimes show a pen that differs from the one supplied in Switzerland.",
+ tip3:"If the name printed on your pack is not in this list, ask your pharmacy for the leaflet.",
+ foot1:"Medicines on the market and links checked on 24 December 2026 on compendium.ch. The list can change.",
+ report:"Report an error", reportNote:"The form opens on another site, tally.so. Do not give your name or any health details there.",
+ foot2:"General information, not medical advice. Follow the instructions of your doctor and your pharmacy. Your choice is neither stored nor sent.",
+ langLabel:"Language"
+},de:{
+ kicker:"Wegovy und Mounjaro, in der Schweiz abgegebene Pens",
+ h1:"Die Gebrauchsanweisung für meinen Pen finden",
+ intro:"Die von Swissmedic genehmigte Patienteninformation zu Ihrem Medikament zeigt Schritt für Schritt, wie Sie Ihren Pen anwenden. Wählen Sie den Namen und die Dosierung, die auf Ihrer Packung stehen.",
+ pickTitle:"Mein Medikament",
+ pickHint:"Name und Dosierung stehen auf der Schachtel und auf dem Pen.",
+ subW:"Semaglutid, Fertigpen",
+ subM:"Tirzepatid, Fertigpen, Dosierung pro 0.6 ml",
+ resTitle:"Meine Patienteninformation",
+ idle:"Wählen Sie Ihr Medikament und die Dosierung, um den Link zur Patienteninformation anzuzeigen.",
+ open:"Patienteninformation auf compendium.ch öffnen",
+ where:function(sec){return "In der Patienteninformation stehen die Schritte im Abschnitt «"+sec+"», dem letzten der Seite.";},
+ check:"Prüfen Sie, ob Name und Dosierung oben in der Patienteninformation mit Ihrer Packung übereinstimmen.",
+ tipsTitle:"Gut zu wissen",
+ tip1:"Für eine Vorführung wenden Sie sich an Ihre Apotheke oder Ihre Arztpraxis.",
+ tip2:"Videos aus dem Internet zeigen manchmal einen anderen Pen als den in der Schweiz abgegebenen.",
+ tip3:"Steht der Name auf Ihrer Packung nicht in dieser Liste, fragen Sie in Ihrer Apotheke nach der Patienteninformation.",
+ foot1:"Medikamente im Handel und Links am 24. Dezember 2026 auf compendium.ch geprüft. Die Liste kann sich ändern.",
+ report:"Fehler melden", reportNote:"Das Formular öffnet sich auf einer anderen Website, tally.so. Geben Sie dort weder Ihren Namen noch Gesundheitsdaten an.",
+ foot2:"Allgemeine Information, keine medizinische Beratung. Befolgen Sie die Anweisungen Ihrer Ärztin oder Ihres Arztes und Ihrer Apotheke. Ihre Auswahl wird weder gespeichert noch übermittelt.",
+ langLabel:"Sprache"
+},it:{
+ kicker:"Wegovy e Mounjaro, penne consegnate in Svizzera",
+ h1:"Trovare le istruzioni per l'uso della mia penna",
+ intro:"Il foglietto illustrativo del suo medicamento, approvato da Swissmedic, mostra passo per passo come usare la penna. Scelga il nome e il dosaggio indicati sulla confezione.",
+ pickTitle:"Il mio medicamento",
+ pickHint:"Il nome e il dosaggio figurano sulla scatola e sulla penna.",
+ subW:"semaglutide, penna preriempita",
+ subM:"tirzepatide, penna preriempita, dosaggio per 0.6 ml",
+ resTitle:"Il mio foglietto illustrativo",
+ idle:"Scelga il medicamento e il dosaggio per visualizzare il link al foglietto illustrativo.",
+ open:"Aprire il foglietto illustrativo su compendium.ch",
+ where:function(sec){return "Nel foglietto i passaggi si trovano nella rubrica «"+sec+"», l'ultima della pagina. Il foglietto si apre in francese; sullo stesso sito è disponibile anche in tedesco. Per una versione in italiano chieda alla sua farmacia.";},
+ check:"Verifichi che il nome e il dosaggio indicati in alto nel foglietto corrispondano a quelli della sua confezione.",
+ tipsTitle:"Da sapere",
+ tip1:"Per una dimostrazione si rivolga alla sua farmacia o al suo medico.",
+ tip2:"I video trovati su internet mostrano a volte una penna diversa da quella consegnata in Svizzera.",
+ tip3:"Se il nome indicato sulla confezione non figura in questa lista, chieda il foglietto illustrativo alla sua farmacia.",
+ foot1:"Medicamenti in commercio e link verificati il 24 dicembre 2026 su compendium.ch. La lista può cambiare.",
+ report:"Segnalare un errore", reportNote:"Il modulo si apre su un altro sito, tally.so. Non vi indichi né il suo nome né dati sulla salute.",
+ foot2:"Informazione generale, senza valore di consulenza medica. Segua le indicazioni del suo medico e della sua farmacia. La sua scelta non viene né registrata né inviata.",
+ langLabel:"Lingua"
+}};
+
+var LANGS=['de','fr','it','en'], LOC={de:'de-CH',fr:'fr-CH',it:'it-CH',en:'en-GB'};
+/* Language: the #de, #fr, #it or #en part of the address if present, else the reader's browser language, else French. */
+function pickLang(){
+  var h=String(location.hash||'').slice(1).toLowerCase();
+  if(LANGS.indexOf(h)>=0) return h;
+  var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+  return 'fr';
+}
+var lang=pickLang();
+function $(id){return document.getElementById(id);}
+function applyStatic(){
+  var t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(n){var k=n.getAttribute('data-i18n');if(typeof t[k]==='string')n.textContent=t[k];});
+  document.querySelector('.lang').setAttribute('aria-label',t.langLabel);
+  LANGS.forEach(function(l){$('lang-'+l).setAttribute('aria-pressed',lang===l);});
+}
+function picked(){
+  var r=document.querySelector('input[name="product"]:checked');
+  return r&&P[r.value]?P[r.value]:null;
+}
+function render(){
+  var t=T[lang], p=picked(), box=$('res');
+  if(!p){ box.setAttribute('data-state','idle'); return; }
+  var pen=PEN[p.pen];
+  $('res-name').textContent=pen.name+' '+p.dose;
+  var site=lang==='de'?'de':'fr';   /* compendium.ch publishes the leaflets in German and French only */
+  $('res-link').setAttribute('href',BASE[site]+(site==='de'?p.de:p.path)+'/mpub');
+  $('res-where').textContent=t.where(pen.sec[site]);
+  box.setAttribute('data-state','picked');
+}
+function setLang(l){ lang=l; applyStatic(); render(); }
+
+document.querySelectorAll('input[name="product"]').forEach(function(r){
+  ['input','change'].forEach(function(ev){ r.addEventListener(ev,render); });
+});
+$('pick').addEventListener('submit',function(e){e.preventDefault();});
+LANGS.forEach(function(l){$('lang-'+l).addEventListener('click',function(){setLang(l); try{location.hash=l;}catch(e){}});});
+addEventListener('hashchange',function(){var h=String(location.hash||'').slice(1).toLowerCase(); if(LANGS.indexOf(h)>=0&&h!==lang) setLang(h);});
+applyStatic(); render();
+})();
+</script>
+<script>
+(function(){
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, DRAFT={"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, HOST={"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."};
+function sync(){
+  var l=document.documentElement.lang; if(!NAME[l]) l='fr';
+  var nav=document.querySelector('nav.site');
+  if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
+  document.querySelectorAll('[data-site="draft"]').forEach(function(n){ n.textContent=DRAFT[l]; });
+  document.querySelectorAll('[data-site="host"]').forEach(function(n){ n.textContent=HOST[l]; });
+  document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
+  var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
+}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+</body>
+</html>

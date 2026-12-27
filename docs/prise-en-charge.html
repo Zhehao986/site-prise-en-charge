@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que prend en charge l'assurance de base en cas d'obésité ?</title>
+<meta name="description" content="Ce que l'assurance obligatoire des soins rembourse en cas d'obésité chez l'adulte en Suisse, et à quelles conditions.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+/* Layout idea: Swiss public-service paperwork. White stock, black ink, thin rules, no boxes; section names sit in a left margin
+   column on wide screens. Blue is for links and buttons only, red for what is due or stopped. The overview table is the one dense element. */
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans Condensed";src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#595959;--hair:#C8C8C8;--blue:#1D3FAF;--red:#C8102E;
+--body:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;--display:"Fira Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}
+@media (prefers-contrast:more){:root{--grey:var(--ink);--hair:var(--ink)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto 0 clamp(0px,calc((100vw - 760px)*.35),160px);padding:10px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.4vw,3.25rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:1.375rem;line-height:1.15}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.card{border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.card>h2{margin-bottom:10px}
+.stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
+:lang(de) body{hyphens:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:780px){main>.card{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:32px;row-gap:10px}main>.card>h2{grid-column:1;grid-row:1;margin-bottom:0}main>.card>:not(h2){grid-column:2}main>footer{margin-left:222px}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.kicker{font-size:.9375rem;padding:10px 0}
+.lang{display:flex;margin-left:auto}
+.lang button{font:400 .9375rem var(--body);min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{margin-top:30px;max-width:13em}
+.intro{max-width:58ch;margin-top:14px}
+.draft{margin:6px 0}
+.state{font-size:.9375rem;color:var(--grey);margin-top:8px}
+</style>
+<style>
+.draft{margin:6px 0}
+.site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
+.site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
+.site a:hover{text-decoration:underline}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+</style>
+<header>
+  <div class="top">
+    <div class="kicker" data-k="kicker">Assurance de base suisse, adultes</div>
+    <div class="draft" data-k="draft">Projet. À faire vérifier avant diffusion.</div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" id="lang-de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-it" lang="it" aria-pressed="false">IT</button>
+      <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="site" aria-label="Pages du site">
+    <a href="index.html" data-file="index.html">Accueil</a>
+    <a href="calendrier.html" data-file="calendrier.html">Calendrier</a>
+    <a href="stylo.html" data-file="stylo.html">Mode d'emploi du stylo</a>
+    <a href="prise-en-charge.html" data-file="prise-en-charge.html" aria-current="page">Prise en charge</a>
+    <a href="a-propos.html" data-file="a-propos.html">À propos</a>
+  </nav>
+  <h1 data-k="h1">Que prend en charge l'assurance de base en cas d'obésité ?</h1>
+  <p class="intro" data-k="intro">L'obésité est une maladie chronique. Sa prise en charge repose sur plusieurs mesures, décidées avec un médecin. Cette page résume ce que l'assurance obligatoire des soins rembourse, et à quelles conditions.</p>
+  <p class="state" data-k="state">État des informations : décembre 2026. Les règles peuvent changer.</p>
+</header>
+
+<style>
+.ledger{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:11rem minmax(0,1.4fr) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--hair)}
+.row.head{font-size:.875rem;font-weight:600;border-top:0;border-bottom:1px solid var(--ink);padding:0 0 6px}
+.row.head+.row{border-top:0}
+.row b{font-weight:600}
+.row span{font-size:.9375rem}
+.row.no{color:var(--grey)}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:2px}.row.head{display:none}.row.head+.row{padding-top:0}.row .who::before{content:attr(data-label);color:var(--grey)}}
+</style>
+<section class="card" aria-labelledby="ov-title">
+  <h2 id="ov-title" data-k="ovTitle">En bref</h2>
+  <div class="ledger">
+    <div class="row head"><div data-k="hWhat">Prestation</div><div data-k="hCond">Condition principale</div><div data-k="hWho">Qui décide</div></div>
+    <div class="row"><b data-k="r1a">Suivi médical</b><span data-k="r1b">Consultations chez le médecin</span><span class="who" data-label="Qui décide : " data-k="r1c">Vous et votre médecin</span></div>
+    <div class="row"><b data-k="r2a">Conseils nutritionnels</b><span data-k="r2b">Prescription médicale. IMC d'au moins 30, ou d'au moins 25 avec une maladie liée au poids</span><span class="who" data-label="Qui décide : " data-k="r2c">Votre médecin</span></div>
+    <div class="row"><b data-k="r3a">Psychothérapie</b><span data-k="r3b">Prescription médicale</span><span class="who" data-label="Qui décide : " data-k="r3c">Votre médecin</span></div>
+    <div class="row"><b data-k="r4a">Médicaments sur ordonnance</b><span data-k="r4b">Conditions strictes de la liste officielle, avec accord préalable de l'assurance</span><span class="who" data-label="Qui décide : " data-k="r4c">Le spécialiste, puis l'assurance</span></div>
+    <div class="row"><b data-k="r5a">Chirurgie de l'obésité</b><span data-k="r5b">IMC d'au moins 35, après un traitement non chirurgical insuffisant, dans un centre reconnu</span><span class="who" data-label="Qui décide : " data-k="r5c">Le centre spécialisé</span></div>
+    <div class="row no"><b data-k="r6a">Sport et fitness</b><span data-k="r6b">Non pris en charge par l'assurance de base</span><span class="who" data-label="" data-k="r6c">Assurance complémentaire, selon le contrat</span></div>
+  </div>
+</section>
+
+<style>
+.bmi-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.bmi-form .f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bmi-form label{font-weight:600;font-size:.9375rem}
+.bmi-form input{font:400 1.0625rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:9px 10px;min-height:44px;width:100%;font-variant-numeric:tabular-nums}
+.bmi-out{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;margin-top:6px}
+.bmi-num{font:600 3.5rem/1 var(--display);font-variant-numeric:tabular-nums}
+.bmi-cat{font-weight:600}
+.card .marks{list-style:none;padding:0;gap:0}
+.marks li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--hair)}
+.marks .st{font-weight:600}
+.marks li[data-on="0"] .st{font-weight:400;color:var(--grey)}
+@media (max-width:460px){.bmi-form{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-labelledby="bmi-title">
+  <h2 id="bmi-title" data-k="bmiTitle">Calculer mon IMC</h2>
+  <p data-k="bmiIntro">L'indice de masse corporelle (IMC) est le poids en kilos divisé par la taille en mètres au carré. Plusieurs conditions de cette page s'y réfèrent.</p>
+  <form class="bmi-form" id="bmi-form" novalidate>
+    <div class="f"><label for="bmi-weight" data-k="bmiW">Poids (kg)</label><input type="number" id="bmi-weight" name="bmi-weight" inputmode="decimal" min="30" max="400" step="0.1"></div>
+    <div class="f"><label for="bmi-height" data-k="bmiH">Taille (cm)</label><input type="number" id="bmi-height" name="bmi-height" inputmode="numeric" min="100" max="250" step="1"></div>
+  </form>
+  <div class="bmi-out" aria-live="polite"><span class="bmi-num" id="bmi-num">–</span><span class="bmi-cat" id="bmi-cat">Entrez votre poids et votre taille.</span></div>
+  <ul class="marks">
+    <li id="bmi-m25"><span class="st">–</span><span data-k="bmiM25">IMC de 25 ou plus : conseils nutritionnels, s'il existe une maladie liée au poids</span></li>
+    <li id="bmi-m30"><span class="st">–</span><span data-k="bmiM30">IMC de 30 ou plus : conseils nutritionnels</span></li>
+    <li id="bmi-m35"><span class="st">–</span><span data-k="bmiM35">IMC de 35 ou plus : chirurgie de l'obésité, parmi d'autres conditions</span></li>
+  </ul>
+  <p class="soft" data-k="bmiNote">Repère pour les adultes. L'IMC ne tient pas compte de la masse musculaire ni de la répartition des graisses. Le calcul se fait dans votre navigateur : rien n'est enregistré ni envoyé.</p>
+</section>
+
+<style>
+.conds{display:flex;flex-direction:column}
+.cond{padding:10px 0;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:3px}
+.cond:first-child{border-top:0;padding-top:0}
+.cond b{font-weight:600}
+.cond span{max-width:60ch}
+</style>
+<section class="card" aria-labelledby="co-title">
+  <h2 id="co-title" data-k="coTitle">Repères pour les maladies liées au poids</h2>
+  <p data-k="coIntro">Certaines conditions de prise en charge tiennent compte de maladies liées au poids. Voici les valeurs habituellement utilisées pour quatre d'entre elles. Seul un médecin pose le diagnostic, en général après plusieurs mesures.</p>
+  <div class="conds">
+    <div class="cond"><b data-k="co1a">Hypertension artérielle</b><span data-k="co1b">Tension de 140/90 mmHg ou plus, mesurée au cabinet médical. À domicile, le repère est une moyenne de 135/85 mmHg ou plus.</span></div>
+    <div class="cond"><b data-k="co2a">Prédiabète</b><span data-k="co2b">HbA1c de 5,7 à 6,4 %, ou glycémie à jeun de 5,6 à 6,9 mmol/l, ou glycémie de 7,8 à 11,0 mmol/l deux heures après un test de charge en glucose.</span></div>
+    <div class="cond"><b data-k="co3a">Diabète de type 2</b><span data-k="co3b">HbA1c de 6,5 % ou plus, ou glycémie à jeun de 7,0 mmol/l ou plus, ou glycémie de 11,1 mmol/l ou plus deux heures après un test de charge en glucose. Le résultat doit être confirmé par une deuxième mesure. Le médecin précise le type de diabète.</span></div>
+    <div class="cond"><b data-k="co4a">Dyslipidémie</b><span data-k="co4b">Il n'existe pas de seuil unique. On parle de dyslipidémie lorsque les graisses du sang sont anormales : par exemple un cholestérol LDL supérieur à 3 mmol/l, un cholestérol total supérieur à 5 mmol/l, des triglycérides de 1,7 mmol/l ou plus, ou un cholestérol HDL inférieur à 1,0 mmol/l. Les valeurs à viser dépendent de votre risque cardiovasculaire.</span></div>
+  </div>
+  <p class="soft" data-k="coNote">Si vous êtes déjà traité pour l'une de ces maladies, le diagnostic est posé, même si vos valeurs sont aujourd'hui normales grâce au traitement.</p>
+</section>
+
+<style>
+.card ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.card p,.card li{max-width:60ch}
+.soft{color:var(--grey);font-size:.9375rem}
+</style>
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1" data-k="s1">Commencer par votre médecin</h2>
+  <p data-k="s1p1">Le médecin de famille évalue votre situation, recherche les maladies liées au poids et propose un plan. Il peut vous adresser à un spécialiste ou à un centre de l'obésité.</p>
+  <p data-k="s1p2">Les consultations médicales sont prises en charge par l'assurance de base.</p>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <h2 id="s2" data-k="s2">Conseils nutritionnels</h2>
+  <p data-k="s2p1">Les consultations chez une diététicienne ou un diététicien reconnu sont remboursées sur prescription médicale dans deux situations :</p>
+  <ul>
+    <li data-k="s2l1">obésité, soit un indice de masse corporelle (IMC) d'au moins 30 ;</li>
+    <li data-k="s2l2">surpoids, soit un IMC d'au moins 25, avec une maladie sur laquelle une perte de poids peut avoir un effet favorable.</li>
+  </ul>
+  <p class="soft" data-k="s2p2">Le nombre de séances par prescription est limité. Votre médecin peut la renouveler si nécessaire.</p>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <h2 id="s3" data-k="s3">Activité physique</h2>
+  <p data-k="s3p1">Les abonnements de sport et de fitness ne sont pas pris en charge par l'assurance de base. Certaines assurances complémentaires y contribuent. Renseignez-vous auprès de la vôtre.</p>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <h2 id="s4" data-k="s4">Soutien psychologique</h2>
+  <p data-k="s4p1">Une psychothérapie prescrite par un médecin est prise en charge par l'assurance de base. Parlez-en à votre médecin si votre poids pèse sur votre moral ou sur votre rapport à l'alimentation.</p>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <h2 id="s5" data-k="s5">Médicaments sur ordonnance</h2>
+  <p data-k="s5p1">Certains médicaments délivrés uniquement sur ordonnance peuvent être remboursés pour la régulation du poids. Les conditions sont strictes et fixées par la Confédération dans la Liste des spécialités. Elles comprennent notamment :</p>
+  <ul>
+    <li data-k="s5l1">une prescription par un spécialiste ou un centre reconnu, avec des contrôles sur place ;</li>
+    <li data-k="s5l2">l'accord préalable de l'assurance, après avis de son médecin-conseil ;</li>
+    <li data-k="s5l3">une alimentation adaptée, des conseils nutritionnels et une activité physique, tous documentés ;</li>
+    <li data-k="s5l4">des contrôles du poids à dates fixes, dont dépend la suite du remboursement ;</li>
+    <li data-k="s5l5">une durée totale limitée.</li>
+  </ul>
+  <p data-k="s5p2">Seul un médecin peut dire si un tel traitement est indiqué pour vous. Comme tout médicament, ces traitements ont des effets indésirables et des contre-indications.</p>
+  <p class="soft" data-k="s5p3">Les conditions exactes et à jour figurent dans la liste officielle, indiquée dans les sources.</p>
+</section>
+
+<section class="card" aria-labelledby="s6">
+  <h2 id="s6" data-k="s6">Chirurgie de l'obésité</h2>
+  <p data-k="s6p1">Une opération peut être prise en charge lorsque plusieurs conditions sont réunies :</p>
+  <ul>
+    <li data-k="s6l1">un IMC d'au moins 35 ;</li>
+    <li data-k="s6l2">un traitement non chirurgical bien conduit, resté sans résultat suffisant ;</li>
+    <li data-k="s6l3">une prise en charge dans un centre reconnu, selon les directives de la société spécialisée (SMOB).</li>
+  </ul>
+  <p data-k="s6p2">Les consultations de préparation et le suivi après l'opération sont aussi remboursés. En cas de diabète de type 2, d'autres règles peuvent s'appliquer.</p>
+  <p class="soft" data-k="s6p3">Une opération est une décision importante, avec des risques et un suivi à vie. Elle se prend avec l'équipe du centre.</p>
+</section>
+
+<section class="card" aria-labelledby="s7">
+  <h2 id="s7" data-k="s7">Ce que vous payez vous-même</h2>
+  <p data-k="s7p1">Pour toutes ces prestations, vous payez d'abord votre franchise annuelle. Ensuite, vous payez 10 % des coûts, jusqu'à 700 francs par an pour un adulte.</p>
+  <p class="soft" data-k="s7p2">Le montant de la franchise dépend de votre contrat. Deux personnes peuvent donc payer des sommes très différentes pour le même traitement.</p>
+</section>
+
+<section class="card" aria-labelledby="s8">
+  <h2 id="s8" data-k="s8">Votre modèle d'assurance</h2>
+  <p data-k="s8p1">Avec un modèle médecin de famille, HMO ou télémédecine, vous devez en général passer par votre premier contact avant de consulter un spécialiste. Vérifiez vos conditions d'assurance, même si un spécialiste vous suit déjà.</p>
+</section>
+
+<section class="card" aria-labelledby="s9">
+  <h2 id="s9" data-k="s9">Si l'assurance refuse</h2>
+  <ul>
+    <li data-k="s9l1">Demandez une décision écrite et motivée.</li>
+    <li data-k="s9l2">Vous avez 30 jours pour faire opposition auprès de l'assurance.</li>
+    <li data-k="s9l3">L'Office de médiation de l'assurance-maladie conseille gratuitement, en français au 041 226 10 11.</li>
+  </ul>
+  <p class="soft" data-k="s9p1">Un refus tient souvent à un dossier incomplet. Demandez d'abord à votre médecin si un document manque.</p>
+</section>
+
+<style>
+.card .src{list-style:none;padding:0;gap:0}
+.src li{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:8px;border-top:1px solid var(--hair);max-width:none}
+.src li:first-child{border-top:0}
+.src a,.src li>span{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.src li:first-child a{min-height:0;padding-bottom:8px}
+.src small{color:var(--grey);font-size:.875rem}
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--grey);font-size:.875rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="card" aria-labelledby="s10">
+  <h2 id="s10" data-k="s10">Sources</h2>
+  <ul class="src">
+    <li><a href="https://www.bag.admin.ch/fr/medicaments" data-k="l1">Office fédéral de la santé publique, médicaments remboursés</a><small data-k="l1s">Explique la Liste des spécialités et les limitations</small></li>
+    <li><a href="https://www.listedesspecialites.ch" data-k="l2">Liste des spécialités</a><small data-k="l2s">Liste officielle des médicaments remboursés, avec leurs conditions</small></li>
+    <li><a href="https://www.smob.ch" data-k="l3">Swiss Society for the Study of Morbid Obesity and Metabolic Disorders (SMOB)</a><small data-k="l3s">Directives pour la chirurgie de l'obésité et centres reconnus</small></li>
+    <li><span data-k="l4">Ordonnance sur les prestations de l'assurance des soins (OPAS), article 9b</span><small data-k="l4s">Base légale des conseils nutritionnels</small></li>
+    <li><span data-k="l5">Recommandations des sociétés médicales suisses pour le diabète (SSED), l'hypertension (Société suisse d'hypertension) et les lipides (AGLA)</span><small data-k="l5s">Repères pour les maladies liées au poids</small></li>
+    <li><span data-k="l6">Organisation mondiale de la santé, classification de l'IMC chez l'adulte</span><small data-k="l6s">Catégories d'IMC</small></li>
+  </ul>
+</section>
+
+<footer>
+  <p data-k="f1">Information générale, sans valeur de conseil médical. Elle ne remplace pas l'avis de votre médecin ni la décision de votre assurance.</p>
+  <p data-k="f2">Cette page ne recommande aucun traitement ni aucun produit.</p>
+  <p data-k="f3">Éditeur : à compléter avant diffusion.</p>
+  <p><a href="https://tally.so/r/e5EPZo" data-k="report">Signaler une erreur</a></p>
+  <p data-k="reportNote">Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+var EN={
+ draft:"Draft. To be reviewed before any release.",
+ kicker:"Swiss basic health insurance, adults",
+ h1:"What does basic health insurance cover for obesity?",
+ intro:"Obesity is a chronic disease. Care rests on several measures, decided with a doctor. This page summarises what compulsory health insurance reimburses, and under which conditions.",
+ state:"Information as of December 2026. The rules can change.",
+ ovTitle:"At a glance", hWhat:"Service", hCond:"Main condition", hWho:"Who decides",
+ r1a:"Medical follow-up", r1b:"Consultations with the doctor", r1c:"You and your doctor",
+ r2a:"Nutrition counselling", r2b:"Medical prescription. BMI of at least 30, or at least 25 with a weight-related condition", r2c:"Your doctor",
+ r3a:"Psychotherapy", r3b:"Medical prescription", r3c:"Your doctor",
+ r4a:"Prescription medicines", r4b:"Strict conditions of the official list, with prior approval from the insurer", r4c:"The specialist, then the insurer",
+ r5a:"Obesity surgery", r5b:"BMI of at least 35, after non-surgical treatment that was not enough, in a recognised centre", r5c:"The specialised centre",
+ r6a:"Sport and fitness", r6b:"Not covered by basic insurance", r6c:"Supplementary insurance, depending on the contract",
+ s1:"Start with your doctor",
+ s1p1:"The family doctor assesses your situation, looks for weight-related conditions and proposes a plan. The doctor can refer you to a specialist or to an obesity centre.",
+ s1p2:"Medical consultations are covered by basic insurance.",
+ s2:"Nutrition counselling",
+ s2p1:"Consultations with a recognised dietitian are reimbursed on medical prescription in two situations:",
+ s2l1:"obesity, meaning a body mass index (BMI) of at least 30;",
+ s2l2:"overweight, meaning a BMI of at least 25, with a condition that weight loss can improve.",
+ s2p2:"The number of sessions per prescription is limited. Your doctor can renew it if needed.",
+ s3:"Physical activity",
+ s3p1:"Sport and fitness memberships are not covered by basic insurance. Some supplementary insurance plans contribute. Ask your own insurer.",
+ s4:"Psychological support",
+ s4p1:"Psychotherapy prescribed by a doctor is covered by basic insurance. Talk to your doctor if your weight affects your mood or your relationship with food.",
+ s5:"Prescription medicines",
+ s5p1:"Some prescription-only medicines can be reimbursed for weight management. The conditions are strict and set by the Confederation in the official list of reimbursed medicines. They include in particular:",
+ s5l1:"prescription by a specialist or a recognised centre, with on-site checks;",
+ s5l2:"prior approval from the insurer, after review by its medical adviser;",
+ s5l3:"an adapted diet, nutrition counselling and physical activity, all documented;",
+ s5l4:"weight checks at fixed dates, on which continued reimbursement depends;",
+ s5l5:"a limited total duration.",
+ s5p2:"Only a doctor can say whether such a treatment is indicated for you. Like any medicine, these treatments have side effects and contraindications.",
+ s5p3:"The exact and current conditions are in the official list, given in the sources.",
+ s6:"Obesity surgery",
+ s6p1:"An operation can be covered when several conditions are met:",
+ s6l1:"a BMI of at least 35;",
+ s6l2:"a properly conducted non-surgical treatment that did not bring a sufficient result;",
+ s6l3:"care in a recognised centre, following the guidelines of the specialist society (SMOB).",
+ s6p2:"Preparation consultations and follow-up after the operation are also reimbursed. With type 2 diabetes, other rules may apply.",
+ s6p3:"An operation is a major decision, with risks and lifelong follow-up. It is taken with the centre's team.",
+ s7:"What you pay yourself",
+ s7p1:"For all these services, you first pay your annual deductible. After that, you pay 10% of the costs, up to 700 francs a year for an adult.",
+ s7p2:"The deductible depends on your contract. Two people can therefore pay very different amounts for the same treatment.",
+ s8:"Your insurance model",
+ s8p1:"With a family-doctor, HMO or telemedicine model, you generally have to go through your first point of contact before seeing a specialist. Check your insurance conditions, even if a specialist already follows you.",
+ s9:"If the insurer refuses",
+ s9l1:"Ask for a written decision with reasons.",
+ s9l2:"You have 30 days to object to the insurer.",
+ s9l3:"The health insurance ombudsman gives free advice, in French on 041 226 10 11.",
+ s9p1:"A refusal often comes from an incomplete file. Ask your doctor first whether a document is missing.",
+ s10:"Sources",
+ bmiTitle:"Calculate my BMI",
+ bmiIntro:"The body mass index (BMI) is weight in kilograms divided by height in metres squared. Several conditions on this page refer to it.",
+ bmiW:"Weight (kg)", bmiH:"Height (cm)",
+ bmiM25:"BMI of 25 or more: nutrition counselling, if there is a weight-related condition",
+ bmiM30:"BMI of 30 or more: nutrition counselling",
+ bmiM35:"BMI of 35 or more: obesity surgery, among other conditions",
+ bmiNote:"A guide for adults. BMI does not account for muscle mass or fat distribution. The calculation runs in your browser: nothing is stored or sent.",
+ coTitle:"Reference values for weight-related conditions",
+ coIntro:"Some coverage conditions take weight-related conditions into account. These are the values usually used for four of them. Only a doctor makes the diagnosis, generally after several measurements.",
+ co1a:"High blood pressure (hypertension)", co1b:"Blood pressure of 140/90 mmHg or more, measured at the doctor's practice. At home, the reference is an average of 135/85 mmHg or more.",
+ co2a:"Prediabetes", co2b:"HbA1c of 5.7 to 6.4%, or fasting blood glucose of 5.6 to 6.9 mmol/l, or blood glucose of 7.8 to 11.0 mmol/l two hours after a glucose tolerance test.",
+ co3a:"Type 2 diabetes", co3b:"HbA1c of 6.5% or more, or fasting blood glucose of 7.0 mmol/l or more, or blood glucose of 11.1 mmol/l or more two hours after a glucose tolerance test. The result must be confirmed by a second measurement. The doctor determines the type of diabetes.",
+ co4a:"Dyslipidaemia", co4b:"There is no single threshold. Dyslipidaemia means abnormal blood fats: for example LDL cholesterol above 3 mmol/l, total cholesterol above 5 mmol/l, triglycerides of 1.7 mmol/l or more, or HDL cholesterol below 1.0 mmol/l. The values to aim for depend on your cardiovascular risk.",
+ coNote:"If you are already being treated for one of these conditions, the diagnosis has been made, even if your values are normal today thanks to treatment.",
+ l5:"Recommendations of the Swiss medical societies for diabetes (SGED/SSED), hypertension (Swiss Society of Hypertension) and lipids (AGLA)", l5s:"Reference values for the weight-related conditions",
+ l6:"World Health Organization, BMI classification for adults", l6s:"BMI categories",
+ l1:"Federal Office of Public Health, reimbursed medicines", l1s:"Explains the official list and its limitations",
+ l2:"List of reimbursed medicines (Liste des spécialités)", l2s:"Official list of reimbursed medicines, with their conditions",
+ l3:"Swiss Society for the Study of Morbid Obesity and Metabolic Disorders (SMOB)", l3s:"Guidelines for obesity surgery and recognised centres",
+ l4:"Ordinance on health insurance benefits (OPAS/KLV), article 9b", l4s:"Legal basis for nutrition counselling",
+ f1:"General information, not medical advice. It does not replace your doctor's opinion or your insurer's decision.",
+ f2:"This page does not recommend any treatment or product.",
+ report:"Report an error", reportNote:"The form opens on another site, tally.so. Do not give your name or any health details there.",
+ f3:"Publisher: to be completed before release."
+};
+var DE={
+ draft:"Entwurf. Vor der Veröffentlichung prüfen lassen.",
+ kicker:"Schweizer Grundversicherung, Erwachsene",
+ h1:"Was übernimmt die Grundversicherung bei Adipositas?",
+ intro:"Adipositas ist eine chronische Krankheit. Die Behandlung stützt sich auf mehrere Massnahmen, die mit einer Ärztin oder einem Arzt festgelegt werden. Diese Seite fasst zusammen, was die obligatorische Krankenpflegeversicherung vergütet und unter welchen Bedingungen.",
+ state:"Stand der Informationen: Dezember 2026. Die Regeln können sich ändern.",
+ ovTitle:"Kurz gefasst", hWhat:"Leistung", hCond:"Wichtigste Bedingung", hWho:"Wer entscheidet",
+ r1a:"Ärztliche Betreuung", r1b:"Konsultationen in der Arztpraxis", r1c:"Sie und Ihre Ärztin oder Ihr Arzt",
+ r2a:"Ernährungsberatung", r2b:"Ärztliche Verordnung. BMI von mindestens 30, oder von mindestens 25 mit einer gewichtsbedingten Erkrankung", r2c:"Ihre Ärztin oder Ihr Arzt",
+ r3a:"Psychotherapie", r3b:"Ärztliche Verordnung", r3c:"Ihre Ärztin oder Ihr Arzt",
+ r4a:"Verschreibungspflichtige Medikamente", r4b:"Strenge Bedingungen der offiziellen Liste, mit vorgängiger Kostengutsprache der Krankenkasse", r4c:"Die Fachärztin oder der Facharzt, dann die Krankenkasse",
+ r5a:"Adipositas-Chirurgie", r5b:"BMI von mindestens 35, nach ungenügender nicht chirurgischer Behandlung, in einem anerkannten Zentrum", r5c:"Das spezialisierte Zentrum",
+ r6a:"Sport und Fitness", r6b:"Von der Grundversicherung nicht übernommen", r6c:"Zusatzversicherung, je nach Vertrag",
+ s1:"Bei der Hausärztin oder beim Hausarzt beginnen",
+ s1p1:"Die Hausärztin oder der Hausarzt beurteilt Ihre Situation, sucht nach gewichtsbedingten Erkrankungen und schlägt ein Vorgehen vor. Sie können an eine Fachärztin, einen Facharzt oder an ein Adipositaszentrum überwiesen werden.",
+ s1p2:"Ärztliche Konsultationen werden von der Grundversicherung übernommen.",
+ s2:"Ernährungsberatung",
+ s2p1:"Beratungen bei einer anerkannten Ernährungsberaterin oder einem anerkannten Ernährungsberater werden auf ärztliche Verordnung in zwei Situationen vergütet:",
+ s2l1:"Adipositas, also ein Body-Mass-Index (BMI) von mindestens 30;",
+ s2l2:"Übergewicht, also ein BMI von mindestens 25, mit einer Erkrankung, die sich durch eine Gewichtsabnahme bessern kann.",
+ s2p2:"Die Zahl der Sitzungen pro Verordnung ist begrenzt. Ihre Ärztin oder Ihr Arzt kann sie bei Bedarf erneuern.",
+ s3:"Körperliche Aktivität",
+ s3p1:"Sport- und Fitnessabonnemente werden von der Grundversicherung nicht übernommen. Manche Zusatzversicherungen beteiligen sich daran. Fragen Sie bei Ihrer Krankenkasse nach.",
+ s4:"Psychologische Unterstützung",
+ s4p1:"Ärztlich verordnete Psychotherapie wird von der Grundversicherung übernommen. Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt, wenn Ihr Gewicht Ihre Stimmung oder Ihr Verhältnis zum Essen belastet.",
+ s5:"Verschreibungspflichtige Medikamente",
+ s5p1:"Bestimmte verschreibungspflichtige Medikamente können zur Gewichtskontrolle vergütet werden. Die Bedingungen sind streng und werden vom Bund in der offiziellen Liste der vergüteten Medikamente festgelegt. Dazu gehören insbesondere:",
+ s5l1:"die Verschreibung durch eine Fachärztin, einen Facharzt oder ein anerkanntes Zentrum, mit Kontrollen vor Ort;",
+ s5l2:"die vorgängige Kostengutsprache der Krankenkasse nach Prüfung durch den vertrauensärztlichen Dienst;",
+ s5l3:"eine angepasste Ernährung, Ernährungsberatung und körperliche Aktivität, alles dokumentiert;",
+ s5l4:"Gewichtskontrollen zu festen Terminen, von denen die weitere Vergütung abhängt;",
+ s5l5:"eine begrenzte Gesamtdauer.",
+ s5p2:"Nur eine Ärztin oder ein Arzt kann sagen, ob eine solche Behandlung für Sie angezeigt ist. Wie jedes Medikament haben diese Behandlungen Nebenwirkungen und Gegenanzeigen.",
+ s5p3:"Die genauen und aktuellen Bedingungen stehen in der offiziellen Liste, die in den Quellen angegeben ist.",
+ s6:"Adipositas-Chirurgie",
+ s6p1:"Eine Operation kann übernommen werden, wenn mehrere Bedingungen erfüllt sind:",
+ s6l1:"ein BMI von mindestens 35;",
+ s6l2:"eine korrekt durchgeführte nicht chirurgische Behandlung, die kein genügendes Ergebnis gebracht hat;",
+ s6l3:"die Behandlung in einem anerkannten Zentrum nach den Richtlinien der Fachgesellschaft (SMOB).",
+ s6p2:"Die Abklärungen vor der Operation und die Nachbetreuung werden ebenfalls vergütet. Bei Diabetes Typ 2 können andere Regeln gelten.",
+ s6p3:"Eine Operation ist ein grosser Entscheid, mit Risiken und lebenslanger Nachbetreuung. Er wird mit dem Team des Zentrums getroffen.",
+ s7:"Was Sie selbst bezahlen",
+ s7p1:"Für alle diese Leistungen bezahlen Sie zuerst Ihre Jahresfranchise. Danach bezahlen Sie 10 % der Kosten, höchstens 700 Franken pro Jahr für Erwachsene.",
+ s7p2:"Die Franchise hängt von Ihrem Vertrag ab. Zwei Personen können deshalb für dieselbe Behandlung sehr unterschiedliche Beträge bezahlen.",
+ s8:"Ihr Versicherungsmodell",
+ s8p1:"Im Hausarzt-, HMO- oder Telmed-Modell müssen Sie sich in der Regel zuerst an Ihre erste Anlaufstelle wenden, bevor Sie eine Fachärztin oder einen Facharzt aufsuchen. Prüfen Sie Ihre Versicherungsbedingungen, auch wenn Sie bereits in fachärztlicher Behandlung sind.",
+ s9:"Wenn die Krankenkasse ablehnt",
+ s9l1:"Verlangen Sie eine schriftliche, begründete Verfügung.",
+ s9l2:"Sie haben 30 Tage Zeit, um bei der Krankenkasse Einsprache zu erheben.",
+ s9l3:"Die Ombudsstelle Krankenversicherung berät kostenlos, auf Deutsch unter 041 226 10 10.",
+ s9p1:"Eine Ablehnung beruht oft auf einem unvollständigen Dossier. Fragen Sie zuerst Ihre Ärztin oder Ihren Arzt, ob ein Dokument fehlt.",
+ s10:"Quellen",
+ bmiTitle:"Meinen BMI berechnen",
+ bmiIntro:"Der Body-Mass-Index (BMI) ist das Gewicht in Kilogramm geteilt durch die Körpergrösse in Metern im Quadrat. Mehrere Bedingungen auf dieser Seite beziehen sich darauf.",
+ bmiW:"Gewicht (kg)", bmiH:"Grösse (cm)",
+ bmiM25:"BMI von 25 oder mehr: Ernährungsberatung, wenn eine gewichtsbedingte Erkrankung vorliegt",
+ bmiM30:"BMI von 30 oder mehr: Ernährungsberatung",
+ bmiM35:"BMI von 35 oder mehr: Adipositas-Chirurgie, neben weiteren Bedingungen",
+ bmiNote:"Richtwert für Erwachsene. Der BMI berücksichtigt weder die Muskelmasse noch die Fettverteilung. Die Berechnung erfolgt in Ihrem Browser: Es wird nichts gespeichert oder übermittelt.",
+ coTitle:"Richtwerte für gewichtsbedingte Erkrankungen",
+ coIntro:"Manche Bedingungen für die Vergütung berücksichtigen gewichtsbedingte Erkrankungen. Dies sind die üblichen Werte für vier davon. Die Diagnose stellt nur eine Ärztin oder ein Arzt, in der Regel nach mehreren Messungen.",
+ co1a:"Bluthochdruck (arterielle Hypertonie)", co1b:"Blutdruck von 140/90 mmHg oder mehr, in der Arztpraxis gemessen. Zu Hause gilt ein Durchschnitt von 135/85 mmHg oder mehr als Richtwert.",
+ co2a:"Prädiabetes", co2b:"HbA1c von 5.7 bis 6.4 %, oder Nüchternblutzucker von 5.6 bis 6.9 mmol/l, oder Blutzucker von 7.8 bis 11.0 mmol/l zwei Stunden nach einem Glukosebelastungstest.",
+ co3a:"Diabetes Typ 2", co3b:"HbA1c von 6.5 % oder mehr, oder Nüchternblutzucker von 7.0 mmol/l oder mehr, oder Blutzucker von 11.1 mmol/l oder mehr zwei Stunden nach einem Glukosebelastungstest. Das Ergebnis muss durch eine zweite Messung bestätigt werden. Die Ärztin oder der Arzt bestimmt den Diabetestyp.",
+ co4a:"Dyslipidämie", co4b:"Es gibt keinen einheitlichen Grenzwert. Von Dyslipidämie spricht man bei auffälligen Blutfettwerten: zum Beispiel LDL-Cholesterin über 3 mmol/l, Gesamtcholesterin über 5 mmol/l, Triglyceride von 1.7 mmol/l oder mehr, oder HDL-Cholesterin unter 1.0 mmol/l. Die Zielwerte hängen von Ihrem Herz-Kreislauf-Risiko ab.",
+ coNote:"Wenn Sie wegen einer dieser Erkrankungen bereits behandelt werden, ist die Diagnose gestellt, auch wenn Ihre Werte heute dank der Behandlung normal sind.",
+ l5:"Empfehlungen der Schweizer Fachgesellschaften für Diabetes (SGED), Hypertonie (Schweizerische Hypertonie-Gesellschaft) und Lipide (AGLA)", l5s:"Richtwerte für die gewichtsbedingten Erkrankungen",
+ l6:"Weltgesundheitsorganisation, BMI-Klassifikation für Erwachsene", l6s:"BMI-Kategorien",
+ l1:"Bundesamt für Gesundheit, vergütete Arzneimittel", l1s:"Erklärt die offizielle Liste und ihre Limitationen",
+ l2:"Spezialitätenliste (SL)", l2s:"Offizielle Liste der vergüteten Arzneimittel mit ihren Bedingungen",
+ l3:"Swiss Society for the Study of Morbid Obesity and Metabolic Disorders (SMOB)", l3s:"Richtlinien zur Adipositas-Chirurgie und anerkannte Zentren",
+ l4:"Krankenpflege-Leistungsverordnung (KLV), Artikel 9b", l4s:"Rechtsgrundlage der Ernährungsberatung",
+ f1:"Allgemeine Information, keine medizinische Beratung. Sie ersetzt weder die Beurteilung Ihrer Ärztin oder Ihres Arztes noch den Entscheid Ihrer Krankenkasse.",
+ f2:"Diese Seite empfiehlt keine Behandlung und kein Produkt.",
+ report:"Fehler melden", reportNote:"Das Formular öffnet sich auf einer anderen Website, tally.so. Geben Sie dort weder Ihren Namen noch Gesundheitsdaten an.",
+ f3:"Herausgeber: vor der Veröffentlichung zu ergänzen."
+};
+var IT={
+ draft:"Bozza. Da far verificare prima della diffusione.",
+ kicker:"Assicurazione di base svizzera, adulti",
+ h1:"Che cosa copre l'assicurazione di base in caso di obesità?",
+ intro:"L'obesità è una malattia cronica. La presa in carico si basa su più misure, decise con un medico. Questa pagina riassume ciò che l'assicurazione obbligatoria delle cure medico-sanitarie rimborsa, e a quali condizioni.",
+ state:"Stato delle informazioni: dicembre 2026. Le regole possono cambiare.",
+ ovTitle:"In breve", hWhat:"Prestazione", hCond:"Condizione principale", hWho:"Chi decide",
+ r1a:"Controlli medici", r1b:"Consultazioni dal medico", r1c:"Lei e il suo medico",
+ r2a:"Consulenza nutrizionale", r2b:"Prescrizione medica. IMC di almeno 30, o di almeno 25 con una malattia legata al peso", r2c:"Il suo medico",
+ r3a:"Psicoterapia", r3b:"Prescrizione medica", r3c:"Il suo medico",
+ r4a:"Medicamenti su prescrizione", r4b:"Condizioni severe dell'elenco ufficiale, con garanzia preventiva della cassa malati", r4c:"Lo specialista, poi la cassa malati",
+ r5a:"Chirurgia dell'obesità", r5b:"IMC di almeno 35, dopo un trattamento non chirurgico insufficiente, in un centro riconosciuto", r5c:"Il centro specializzato",
+ r6a:"Sport e fitness", r6b:"Non coperti dall'assicurazione di base", r6c:"Assicurazione complementare, secondo il contratto",
+ s1:"Cominciare dal proprio medico",
+ s1p1:"Il medico di famiglia valuta la sua situazione, cerca le malattie legate al peso e propone un piano. Può indirizzarla a uno specialista o a un centro per l'obesità.",
+ s1p2:"Le consultazioni mediche sono coperte dall'assicurazione di base.",
+ s2:"Consulenza nutrizionale",
+ s2p1:"Le consulenze presso un dietista riconosciuto sono rimborsate su prescrizione medica in due situazioni:",
+ s2l1:"obesità, cioè un indice di massa corporea (IMC) di almeno 30;",
+ s2l2:"sovrappeso, cioè un IMC di almeno 25, con una malattia che la perdita di peso può migliorare.",
+ s2p2:"Il numero di sedute per prescrizione è limitato. Il suo medico può rinnovarla se necessario.",
+ s3:"Attività fisica",
+ s3p1:"Gli abbonamenti a sport e fitness non sono coperti dall'assicurazione di base. Alcune assicurazioni complementari partecipano ai costi. Si informi presso la sua cassa malati.",
+ s4:"Sostegno psicologico",
+ s4p1:"La psicoterapia prescritta da un medico è coperta dall'assicurazione di base. Ne parli con il suo medico se il peso incide sul suo umore o sul suo rapporto con il cibo.",
+ s5:"Medicamenti su prescrizione",
+ s5p1:"Alcuni medicamenti soggetti a prescrizione possono essere rimborsati per il controllo del peso. Le condizioni sono severe e fissate dalla Confederazione nell'elenco ufficiale dei medicamenti rimborsati. Comprendono in particolare:",
+ s5l1:"la prescrizione da parte di uno specialista o di un centro riconosciuto, con controlli sul posto;",
+ s5l2:"la garanzia preventiva della cassa malati, dopo l'esame del suo medico di fiducia;",
+ s5l3:"un'alimentazione adattata, la consulenza nutrizionale e l'attività fisica, tutte documentate;",
+ s5l4:"controlli del peso a date fisse, dai quali dipende il proseguimento del rimborso;",
+ s5l5:"una durata totale limitata.",
+ s5p2:"Solo un medico può dire se un trattamento di questo tipo è indicato per lei. Come ogni medicamento, questi trattamenti hanno effetti collaterali e controindicazioni.",
+ s5p3:"Le condizioni esatte e aggiornate figurano nell'elenco ufficiale, indicato nelle fonti.",
+ s6:"Chirurgia dell'obesità",
+ s6p1:"Un'operazione può essere coperta quando sono soddisfatte più condizioni:",
+ s6l1:"un IMC di almeno 35;",
+ s6l2:"un trattamento non chirurgico condotto correttamente che non ha dato un risultato sufficiente;",
+ s6l3:"la presa in carico in un centro riconosciuto, secondo le direttive della società specialistica (SMOB).",
+ s6p2:"Anche le consultazioni di preparazione e i controlli dopo l'operazione sono rimborsati. In caso di diabete di tipo 2 possono valere altre regole.",
+ s6p3:"Un'operazione è una decisione importante, con rischi e controlli per tutta la vita. Si prende con l'équipe del centro.",
+ s7:"Che cosa paga lei",
+ s7p1:"Per tutte queste prestazioni paga dapprima la franchigia annua. In seguito paga il 10 % dei costi, al massimo 700 franchi all'anno per un adulto.",
+ s7p2:"La franchigia dipende dal suo contratto. Due persone possono quindi pagare importi molto diversi per lo stesso trattamento.",
+ s8:"Il suo modello assicurativo",
+ s8p1:"Con un modello medico di famiglia, HMO o telemedicina deve di regola passare dal suo primo contatto prima di consultare uno specialista. Verifichi le sue condizioni assicurative, anche se uno specialista la segue già.",
+ s9:"Se la cassa malati rifiuta",
+ s9l1:"Chieda una decisione scritta e motivata.",
+ s9l2:"Ha 30 giorni per fare opposizione presso la cassa malati.",
+ s9l3:"L'Ufficio di mediazione dell'assicurazione malattie consiglia gratuitamente, in italiano allo 041 226 10 12.",
+ s9p1:"Un rifiuto dipende spesso da un incarto incompleto. Chieda prima al suo medico se manca un documento.",
+ s10:"Fonti",
+ bmiTitle:"Calcolare il mio IMC",
+ bmiIntro:"L'indice di massa corporea (IMC) è il peso in chilogrammi diviso per la statura in metri al quadrato. Diverse condizioni di questa pagina vi fanno riferimento.",
+ bmiW:"Peso (kg)", bmiH:"Statura (cm)",
+ bmiM25:"IMC di 25 o più: consulenza nutrizionale, se esiste una malattia legata al peso",
+ bmiM30:"IMC di 30 o più: consulenza nutrizionale",
+ bmiM35:"IMC di 35 o più: chirurgia dell'obesità, tra altre condizioni",
+ bmiNote:"Riferimento per gli adulti. L'IMC non tiene conto della massa muscolare né della distribuzione del grasso. Il calcolo avviene nel suo browser: nulla viene registrato o inviato.",
+ coTitle:"Valori di riferimento per le malattie legate al peso",
+ coIntro:"Alcune condizioni di rimborso tengono conto di malattie legate al peso. Ecco i valori usati abitualmente per quattro di esse. Solo un medico pone la diagnosi, di regola dopo più misurazioni.",
+ co1a:"Ipertensione arteriosa", co1b:"Pressione di 140/90 mmHg o più, misurata nello studio medico. A domicilio il riferimento è una media di 135/85 mmHg o più.",
+ co2a:"Prediabete", co2b:"HbA1c da 5.7 a 6.4 %, o glicemia a digiuno da 5.6 a 6.9 mmol/l, o glicemia da 7.8 a 11.0 mmol/l due ore dopo un test da carico di glucosio.",
+ co3a:"Diabete di tipo 2", co3b:"HbA1c di 6.5 % o più, o glicemia a digiuno di 7.0 mmol/l o più, o glicemia di 11.1 mmol/l o più due ore dopo un test da carico di glucosio. Il risultato deve essere confermato da una seconda misurazione. Il medico precisa il tipo di diabete.",
+ co4a:"Dislipidemia", co4b:"Non esiste una soglia unica. Si parla di dislipidemia quando i grassi nel sangue sono anomali: per esempio colesterolo LDL superiore a 3 mmol/l, colesterolo totale superiore a 5 mmol/l, trigliceridi di 1.7 mmol/l o più, o colesterolo HDL inferiore a 1.0 mmol/l. I valori da raggiungere dipendono dal suo rischio cardiovascolare.",
+ coNote:"Se è già in cura per una di queste malattie, la diagnosi è posta, anche se oggi i suoi valori sono normali grazie al trattamento.",
+ l5:"Raccomandazioni delle società mediche svizzere per il diabete (SSED), l'ipertensione (Società svizzera d'ipertensione) e i lipidi (AGLA)", l5s:"Valori di riferimento per le malattie legate al peso",
+ l6:"Organizzazione mondiale della sanità, classificazione dell'IMC negli adulti", l6s:"Categorie di IMC",
+ l1:"Ufficio federale della sanità pubblica, medicamenti rimborsati", l1s:"Spiega l'elenco ufficiale e le sue limitazioni",
+ l2:"Elenco delle specialità (ES)", l2s:"Elenco ufficiale dei medicamenti rimborsati, con le loro condizioni",
+ l3:"Swiss Society for the Study of Morbid Obesity and Metabolic Disorders (SMOB)", l3s:"Direttive per la chirurgia dell'obesità e centri riconosciuti",
+ l4:"Ordinanza sulle prestazioni (OPre), articolo 9b", l4s:"Base legale della consulenza nutrizionale",
+ f1:"Informazione generale, senza valore di consulenza medica. Non sostituisce il parere del suo medico né la decisione della sua cassa malati.",
+ f2:"Questa pagina non raccomanda alcun trattamento né alcun prodotto.",
+ report:"Segnalare un errore", reportNote:"Il modulo si apre su un altro sito, tally.so. Non vi indichi né il suo nome né dati sulla salute.",
+ f3:"Editore: da completare prima della diffusione."
+};
+var LANGS=['de','fr','it','en'], LOC={de:'de-CH',fr:'fr-CH',it:'it-CH',en:'en-GB'};
+/* Language: the #de, #fr, #it or #en part of the address if present, else the reader's browser language, else French. */
+function pickLang(){
+  var h=String(location.hash||'').slice(1).toLowerCase();
+  if(LANGS.indexOf(h)>=0) return h;
+  var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+  return 'fr';
+}
+var TR={en:EN,de:DE,it:IT};
+var FR={}, nodes=document.querySelectorAll('[data-k]');
+nodes.forEach(function(n){ FR[n.getAttribute('data-k')]=n.textContent; });
+var WHO={fr:"Qui décide : ",en:"Who decides: ",de:"Wer entscheidet: ",it:"Chi decide: "};
+var GROUP={fr:"Langue",en:"Language",de:"Sprache",it:"Lingua"};
+function setLang(l){
+  document.documentElement.lang=l;
+  nodes.forEach(function(n){ var k=n.getAttribute('data-k'); n.textContent=(TR[l]&&TR[l][k])?TR[l][k]:FR[k]; });
+  document.querySelectorAll('.who[data-label]').forEach(function(n){ if(n.getAttribute('data-label')!=='') n.setAttribute('data-label',WHO[l]); });
+  LANGS.forEach(function(x){ document.getElementById('lang-'+x).setAttribute('aria-pressed',l===x); });
+  document.querySelector('.lang').setAttribute('aria-label',GROUP[l]);
+  cur=l; renderBmi();
+}
+
+/* BMI calculator: adults, WHO categories. Shown truncated to one decimal so that 29.96 never reads as 30. */
+var cur='fr';
+var DYN={
+ fr:{loc:'fr-CH',none:"Entrez votre poids et votre taille.",on:"Atteint",off:"Non atteint",
+  cats:["Insuffisance pondérale (IMC inférieur à 18,5)","Poids normal (IMC de 18,5 à 24,9)","Surpoids (IMC de 25 à 29,9)","Obésité de classe I (IMC de 30 à 34,9)","Obésité de classe II (IMC de 35 à 39,9)","Obésité de classe III (IMC de 40 ou plus)"]},
+ de:{loc:'de-CH',none:"Geben Sie Gewicht und Grösse ein.",on:"Erreicht",off:"Nicht erreicht",
+  cats:["Untergewicht (BMI unter 18.5)","Normalgewicht (BMI 18.5 bis 24.9)","Übergewicht (BMI 25 bis 29.9)","Adipositas Grad I (BMI 30 bis 34.9)","Adipositas Grad II (BMI 35 bis 39.9)","Adipositas Grad III (BMI 40 oder mehr)"]},
+ it:{loc:'it-CH',none:"Inserisca peso e statura.",on:"Raggiunto",off:"Non raggiunto",
+  cats:["Sottopeso (IMC inferiore a 18.5)","Peso normale (IMC da 18.5 a 24.9)","Sovrappeso (IMC da 25 a 29.9)","Obesità di classe I (IMC da 30 a 34.9)","Obesità di classe II (IMC da 35 a 39.9)","Obesità di classe III (IMC di 40 o più)"]},
+ en:{loc:'en-GB',none:"Enter your weight and height.",on:"Reached",off:"Not reached",
+  cats:["Underweight (BMI below 18.5)","Normal weight (BMI 18.5 to 24.9)","Overweight (BMI 25 to 29.9)","Obesity class I (BMI 30 to 34.9)","Obesity class II (BMI 35 to 39.9)","Obesity class III (BMI 40 or more)"]}
+};
+function bmiOf(w,h){ w=Number(w); h=Number(h); if(!(w>=30&&w<=400&&h>=100&&h<=250)) return null; var m=h/100; return w/(m*m); }
+function bmiCat(b){ return b<18.5?0:b<25?1:b<30?2:b<35?3:b<40?4:5; }
+function renderBmi(){
+  var d=DYN[cur], b=bmiOf(document.getElementById('bmi-weight').value,document.getElementById('bmi-height').value);
+  document.getElementById('bmi-num').textContent=b===null?'–':(Math.floor(b*10+1e-9)/10).toLocaleString(d.loc,{minimumFractionDigits:1,maximumFractionDigits:1});
+  document.getElementById('bmi-cat').textContent=b===null?d.none:d.cats[bmiCat(b)];
+  [[25,'bmi-m25'],[30,'bmi-m30'],[35,'bmi-m35']].forEach(function(x){
+    var li=document.getElementById(x[1]), on=b!==null&&b>=x[0];
+    li.setAttribute('data-on',b===null?'':(on?'1':'0'));
+    li.querySelector('.st').textContent=b===null?'–':(on?d.on:d.off);
+  });
+}
+['bmi-weight','bmi-height'].forEach(function(id){ ['input','change'].forEach(function(ev){ document.getElementById(id).addEventListener(ev,renderBmi); }); });
+document.getElementById('bmi-form').addEventListener('submit',function(e){e.preventDefault();});
+LANGS.forEach(function(l){ document.getElementById('lang-'+l).addEventListener('click',function(){ setLang(l); try{location.hash=l;}catch(e){} }); });
+addEventListener('hashchange',function(){ var h=String(location.hash||'').slice(1).toLowerCase(); if(LANGS.indexOf(h)>=0&&h!==cur) setLang(h); });
+setLang(pickLang());
+})();
+</script>
+<script>
+(function(){
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, DRAFT={"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, HOST={"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."};
+function sync(){
+  var l=document.documentElement.lang; if(!NAME[l]) l='fr';
+  var nav=document.querySelector('nav.site');
+  if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
+  document.querySelectorAll('[data-site="draft"]').forEach(function(n){ n.textContent=DRAFT[l]; });
+  document.querySelectorAll('[data-site="host"]').forEach(function(n){ n.textContent=HOST[l]; });
+  document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
+  var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
+}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+</body>
+</html>
