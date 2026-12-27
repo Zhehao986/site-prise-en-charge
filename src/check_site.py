@@ -32,8 +32,15 @@ PROBE = """() => ({
   small: Array.from(document.querySelectorAll('nav.site a, footer a, .index a, .more')).filter(a => a.getBoundingClientRect().height < 44).length,
   robots: (document.querySelector('meta[name=robots]') || {}).content || '',
   draft: Array.from(document.querySelectorAll('.draft')).map(n => n.textContent.trim()),
-  host: Array.from(document.querySelectorAll('[data-site="host"]')).map(n => n.textContent.trim())
+  host: Array.from(document.querySelectorAll('[data-site="host"]')).map(n => n.textContent.trim()),
+  pics: [document.querySelectorAll('svg.pic').length, document.querySelectorAll('.ruler').length, document.querySelectorAll('.dots i').length,
+         document.querySelectorAll('.dots i.o').length, document.querySelectorAll('.dots i.w').length, document.querySelectorAll('.span').length],
+  flat: Array.from(document.querySelectorAll('svg.pic, .ruler-band, .dots, .span-line')).filter(n => { const r = n.getBoundingClientRect(); return r.width < 20 || r.height < 8; }).length
 })"""
+
+# The pictures each page must carry: line drawings, BMI rulers, dots (all, obesity, overweight), time lines.
+PICS = {'index.html': [4, 0, 0, 0, 0, 1], 'calendrier.html': [4, 0, 0, 0, 0, 0], 'stylo.html': [1, 0, 0, 0, 0, 0],
+        'prise-en-charge.html': [0, 1, 0, 0, 0, 0], 'obesite.html': [1, 1, 100, 12, 31, 0], 'a-propos.html': [0, 0, 0, 0, 0, 0]}
 
 
 def serve(directory):
@@ -67,7 +74,8 @@ async def run(base, live):
                     want_host = 1 if f in ('index.html', 'a-propos.html') else 0
                     ok = (i['lang'] == lang and i['title'] == i['h1'] and len(i['nav']) == len(FILES) and len(cur) == 1 and cur[0][1].startswith(f)
                           and all(n[1].endswith('#' + lang) for n in i['nav']) and i['over'] <= 0 and i['empty'] == 0 and i['form'] == [FORM]
-                          and not errs and not outside and not failed and i['fonts'] >= 2 and i['small'] == 0 and len(i['host']) == want_host)
+                          and not errs and not outside and not failed and i['fonts'] >= 2 and i['small'] == 0 and len(i['host']) == want_host
+                          and i['pics'] == PICS[f] and i['flat'] == 0)
                     if not ok:
                         bad += 1
                         print('PROBLEM', f, lang, w, i, errs, outside, failed)
@@ -93,6 +101,19 @@ async def run(base, live):
         href = await pg.get_attribute('#res-link', 'href')
         if href != 'https://compendium.ch/product/1645799-mounjaro-kwikpen-inj-los-7-5-mg-0-6ml-fertpen/mpub':
             bad += 1; print('PROBLEM pen page link', href)
+        # the pointer on the BMI ruler of the coverage page follows the result
+        await pg.goto(base + 'prise-en-charge.html#fr', wait_until='load'); await pg.wait_for_timeout(200)
+        where = """() => { const m = document.getElementById('bmi-mark'), r = document.getElementById('bmi-ruler').getBoundingClientRect(), b = m.getBoundingClientRect();
+                         return m.hidden ? null : (b.left + b.width / 2 - r.left) / r.width; }"""
+        at0 = await pg.evaluate(where)
+        await pg.fill('#bmi-weight', '95'); await pg.fill('#bmi-height', '170'); await pg.wait_for_timeout(150)
+        at1 = await pg.evaluate(where)
+        await pg.fill('#bmi-weight', '200'); await pg.wait_for_timeout(150)
+        at2 = await pg.evaluate(where)
+        await pg.fill('#bmi-weight', ''); await pg.wait_for_timeout(150)
+        at3 = await pg.evaluate(where)
+        if at0 is not None or at3 is not None or at1 is None or abs(at1 - (95 / 1.7 ** 2 - 15) / 30) > 0.01 or at2 is None or abs(at2 - 1) > 0.01:
+            bad += 1; print('PROBLEM BMI ruler pointer', at0, at1, at2, at3)
         await pg.close()
         await b.close()
     for lang in ('fr', 'de', 'it', 'en'):

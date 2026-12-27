@@ -109,6 +109,19 @@ h1{margin-top:30px;max-width:13em}
 .bmi-form .f{display:flex;flex-direction:column;gap:5px;min-width:0}
 .bmi-form label{font-weight:600;font-size:.9375rem}
 .bmi-form input{font:400 1.0625rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:9px 10px;min-height:44px;width:100%;font-variant-numeric:tabular-nums}
+/* BMI ruler from 15 to 45. Grey marks overweight, ink marks obesity; the pointer sits at --bmi. */
+.ruler{position:relative;max-width:26rem;padding-top:30px;margin:4px 0 2px}
+.ruler-band{display:flex;height:10px}
+.ruler-band i{flex:5;background:var(--ink);border-left:2px solid var(--paper)}
+.ruler-band i:first-child{flex:10;background:none;border:1px solid var(--hair)}
+.ruler-band i:nth-child(2){background:var(--grey)}
+.ruler-nums{position:relative;height:1.5em;margin-top:3px;font:400 .875rem/1.5 var(--body);font-variant-numeric:tabular-nums;color:var(--grey)}
+.ruler-nums span{position:absolute;transform:translateX(-50%)}
+.ruler-mark{position:absolute;top:0;left:calc((var(--bmi) - 15) / 30 * 100%);height:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:600 1rem/1 var(--display);white-space:nowrap}
+.ruler-mark::after{content:"";margin-top:3px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.ruler-mark[hidden]{display:none}
+@media (prefers-contrast:more),(forced-colors:active){.ruler-band i:nth-child(2){background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}}
+@media (forced-colors:active){.ruler{forced-color-adjust:none;--ink:CanvasText;--paper:Canvas;--grey:GrayText;--hair:GrayText}}
 .bmi-out{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;margin-top:6px}
 .bmi-num{font:600 3.5rem/1 var(--display);font-variant-numeric:tabular-nums}
 .bmi-cat{font-weight:600}
@@ -126,6 +139,7 @@ h1{margin-top:30px;max-width:13em}
     <div class="f"><label for="bmi-height" data-k="bmiH">Taille (cm)</label><input type="number" id="bmi-height" name="bmi-height" inputmode="numeric" min="100" max="250" step="1"></div>
   </form>
   <div class="bmi-out" aria-live="polite"><span class="bmi-num" id="bmi-num">–</span><span class="bmi-cat" id="bmi-cat">Entrez votre poids et votre taille.</span></div>
+  <div class="ruler" aria-hidden="true" id="bmi-ruler"><span class="ruler-mark" id="bmi-mark" hidden></span><div class="ruler-band"><i></i><i></i><i></i><i></i><i></i></div><div class="ruler-nums"><span style="left:33.333%">25</span><span style="left:50%">30</span><span style="left:66.667%">35</span><span style="left:83.333%">40</span></div></div>
   <ul class="marks">
     <li id="bmi-m25"><span class="st">–</span><span data-k="bmiM25">IMC de 25 ou plus : conseils nutritionnels, s'il existe une maladie liée au poids</span></li>
     <li id="bmi-m30"><span class="st">–</span><span data-k="bmiM30">IMC de 30 ou plus : conseils nutritionnels</span></li>
@@ -534,6 +548,9 @@ function renderBmi(){
   var d=DYN[cur], b=bmiOf(document.getElementById('bmi-weight').value,document.getElementById('bmi-height').value);
   document.getElementById('bmi-num').textContent=b===null?'–':(Math.floor(b*10+1e-9)/10).toLocaleString(d.loc,{minimumFractionDigits:1,maximumFractionDigits:1});
   document.getElementById('bmi-cat').textContent=b===null?d.none:d.cats[bmiCat(b)];
+  /* The pointer on the ruler follows the result; outside 15 to 45 it stops at the end of the ruler. */
+  var mk=document.getElementById('bmi-mark'); mk.hidden=b===null;
+  if(b!==null) document.getElementById('bmi-ruler').style.setProperty('--bmi',Math.min(45,Math.max(15,b)).toFixed(2));
   [[25,'bmi-m25'],[30,'bmi-m30'],[35,'bmi-m35']].forEach(function(x){
     var li=document.getElementById(x[1]), on=b!==null&&b>=x[0];
     li.setAttribute('data-on',b===null?'':(on?'1':'0'));

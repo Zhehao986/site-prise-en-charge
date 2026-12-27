@@ -31,6 +31,15 @@ a{color:var(--blue);text-underline-offset:3px}
 .card>h2{margin-bottom:10px}
 .stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
 .note{color:var(--grey);font-size:.9375rem}
+/* Pictures: line drawings in the page's ink. Thin strokes, no colour, nothing decorative inside. */
+.pic{display:block;flex:none;max-width:100%;height:auto;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .f{fill:currentColor;stroke:none}
+.pic .p{fill:var(--paper)}
+.pic .h{stroke:var(--grey);stroke-width:1}
+.pic .b{stroke-width:4;stroke-linecap:butt}
+.pic text{fill:currentColor;stroke:none;font:600 10px var(--display);text-anchor:middle}
+@media (forced-colors:active){.pic .p{fill:Canvas}.pic .h{stroke:currentColor}}
+.box-pen{margin:16px 0 6px}
 :lang(de) body{hyphens:auto}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -95,6 +104,7 @@ h1{margin-top:30px;max-width:13em}
 <section class="card" aria-labelledby="pick-title">
   <h2 id="pick-title" data-i18n="pickTitle">Mon médicament</h2>
   <p class="note" data-i18n="pickHint" style="margin-top:4px">Le nom et le dosage figurent sur la boîte et sur le stylo.</p>
+  <svg class="pic box-pen" width="320" height="104" viewBox="0 0 320 104" aria-hidden="true" focusable="false"><path d="M10.5 32.5h120v62h-120zM10.5 32.5l16-14h120l-16 14M146.5 18.5v62l-16 14"/><path class="b" d="M22 48h46"/><rect x="22.5" y="57.5" width="40" height="19" rx="2"/><text x="42.5" y="70.6">mg</text><path class="h" d="M72 62.5h44M72 70.5h30M22 86.5h56"/><rect x="166.5" y="47.5" width="38" height="26" rx="5"/><rect x="204.5" y="49.5" width="92" height="22" rx="2"/><rect x="296.5" y="53.5" width="12" height="14" rx="2"/><path class="h" d="M172 54.5h26"/><path class="b" d="M212 57h28" style="stroke-width:3.5"/><path class="h" d="M212 64.5h20"/><rect x="248.5" y="53.5" width="38" height="14" rx="2"/><text x="267.5" y="64.1">mg</text></svg>
   <form class="pens" id="pick" novalidate>
     <fieldset class="pen">
       <legend>Wegovy Multi FixDose</legend>

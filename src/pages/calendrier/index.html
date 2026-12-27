@@ -224,7 +224,18 @@ h1{margin-top:30px;max-width:13em}
 .check label{display:flex;gap:12px;align-items:center;min-height:44px;padding:9px 0;cursor:pointer}
 .check li:first-child label{padding-top:0}
 .check input{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}
-.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:7px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:step}
+.steps li{display:grid;grid-template-columns:1.2em 44px minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--hair);counter-increment:step}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li::before{content:counter(step) ".";font-variant-numeric:tabular-nums}
+/* Pictures: line drawings in the page's ink. Thin strokes, no colour, nothing decorative inside. */
+.pic{display:block;flex:none;max-width:100%;height:auto;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .f{fill:currentColor;stroke:none}
+.pic .p{fill:var(--paper)}
+.pic .h{stroke:var(--grey);stroke-width:1}
+.pic .b{stroke-width:4;stroke-linecap:butt}
+.pic text{fill:currentColor;stroke:none;font:600 10px var(--display);text-anchor:middle}
+@media (forced-colors:active){.pic .p{fill:Canvas}.pic .h{stroke:currentColor}}
 .copy{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .copy button{font:600 1.0625rem var(--body);min-height:46px;padding:0 18px;border:1.5px solid var(--blue);border-radius:2px;background:var(--paper);color:var(--blue);cursor:pointer}
 .copy textarea{width:100%;min-height:150px;font:400 .9375rem/1.4 var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:10px}
@@ -249,11 +260,11 @@ h1{margin-top:30px;max-width:13em}
 
 <section class="card" aria-labelledby="how-title">
   <h2 id="how-title" data-i18n="howTitle">Comment se passe la demande</h2>
-  <ol class="steps">
-    <li data-i18n="how1">Le spécialiste (endocrinologue, diabétologue ou centre de l'obésité reconnu) envoie la demande à votre assurance.</li>
-    <li data-i18n="how2">Le médecin-conseil de l'assurance examine la demande.</li>
-    <li data-i18n="how3">Vous recevez une lettre de garantie, avec une date de fin.</li>
-    <li data-i18n="how4">Pour continuer après cette date, il faut une nouvelle demande, avec votre poids documenté.</li>
+  <ol class="steps" role="list">
+    <li><svg class="pic" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6.5 7.5h14l7 7v26h-21z"/><path d="M20.5 7.5v7h7"/><path class="h" d="M11 22.5h11M11 28.5h11M11 34.5h6"/><path d="M31 27.5h12M38.5 22.5l5 5-5 5"/></svg><span data-i18n="how1">Le spécialiste (endocrinologue, diabétologue ou centre de l'obésité reconnu) envoie la demande à votre assurance.</span></li>
+    <li><svg class="pic" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6.5 7.5h14l7 7v26h-21z"/><path d="M20.5 7.5v7h7"/><path class="h" d="M11 22.5h11M11 28.5h11M11 34.5h6"/><circle class="p" cx="32" cy="30" r="7"/><path d="M37 35l6.5 6.5"/></svg><span data-i18n="how2">Le médecin-conseil de l'assurance examine la demande.</span></li>
+    <li><svg class="pic" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5.5" y="11.5" width="37" height="25" rx="2"/><path d="M6.5 13.5l17.5 13 17.5-13"/></svg><span data-i18n="how3">Vous recevez une lettre de garantie, avec une date de fin.</span></li>
+    <li><svg class="pic" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6.5 7.5h14l7 7v26h-21z"/><path d="M20.5 7.5v7h7"/><path class="h" d="M11 22.5h11M11 28.5h11M11 34.5h6"/><circle class="p" cx="33" cy="33" r="9.5" stroke="none"/><path d="M38.5 29.6a6.5 6.5 0 1 0 .5 6"/><path d="M38.5 24.4v5.2h-5.2"/></svg><span data-i18n="how4">Pour continuer après cette date, il faut une nouvelle demande, avec votre poids documenté.</span></li>
   </ol>
 </section>
 

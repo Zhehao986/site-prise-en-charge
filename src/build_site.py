@@ -89,6 +89,7 @@ HOME = {
     'fr': dict(
         h1="Traitement de l'ob\u00e9sit\u00e9\u00a0: renouveler \u00e0 temps sa prise en charge",
         intro="Ce site aide les personnes trait\u00e9es pour l'ob\u00e9sit\u00e9 \u00e0 comprendre ce que l'assurance de base rembourse, et \u00e0 ne pas laisser expirer leur garantie de prise en charge.",
+        tlA="D\u00e9but du traitement", tlB="Demande de renouvellement", tlC="Fin de la garantie",
         toolsTitle="Sur ce site",
         t1="Calendrier de renouvellement", t1d="Calcule les dates de contr\u00f4le et le moment de prendre rendez-vous.",
         t2="Mode d'emploi du stylo d'injection", t2d="Pour retrouver la notice officielle de votre stylo.",
@@ -100,6 +101,7 @@ HOME = {
     'de': dict(
         h1="Adipositas-Behandlung: die Kostengutsprache rechtzeitig erneuern",
         intro="Diese Website hilft Menschen, die wegen Adipositas behandelt werden, zu verstehen, was die Grundversicherung verg\u00fctet, und ihre Kostengutsprache nicht ablaufen zu lassen.",
+        tlA="Beginn der Behandlung", tlB="Verl\u00e4ngerungsgesuch", tlC="Ende der Kostengutsprache",
         toolsTitle="Auf dieser Website",
         t1="Kalender f\u00fcr die Verl\u00e4ngerung", t1d="Berechnet die Kontrolldaten und den Zeitpunkt f\u00fcr den Termin.",
         t2="Gebrauchsanweisung f\u00fcr den Pen", t2d="Hier finden Sie die offizielle Patienteninformation zu Ihrem Pen.",
@@ -111,6 +113,7 @@ HOME = {
     'it': dict(
         h1="Trattamento dell'obesit\u00e0: rinnovare in tempo la garanzia di assunzione dei costi",
         intro="Questo sito aiuta le persone in cura per l'obesit\u00e0 a capire che cosa rimborsa l'assicurazione di base e a non lasciar scadere la garanzia di assunzione dei costi.",
+        tlA="Inizio del trattamento", tlB="Richiesta di rinnovo", tlC="Scadenza della garanzia",
         toolsTitle="Su questo sito",
         t1="Calendario di rinnovo", t1d="Calcola le date dei controlli e il momento in cui prendere appuntamento.",
         t2="Istruzioni per l'uso della penna", t2d="Per trovare il foglietto illustrativo ufficiale della sua penna.",
@@ -122,6 +125,7 @@ HOME = {
     'en': dict(
         h1="Obesity treatment: renewing your cost approval in time",
         intro="This site helps people treated for obesity understand what basic health insurance reimburses, and keep their cost approval from running out.",
+        tlA="Start of treatment", tlB="Renewal request", tlC="End of the approval",
         toolsTitle="On this site",
         t1="Renewal calendar", t1d="Works out the check dates and when to book the appointment.",
         t2="Instructions for the injection pen", t2d="Find the official leaflet for your pen.",
@@ -131,6 +135,42 @@ HOME = {
         who1="Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no funding from any pharmaceutical company or insurer.",
         whoLink="More about this site"),
 }
+# Pictures of the home page: a time line under the headline and a line drawing beside each entry.
+HOME_PIC_CSS = '''/* Pictures: line drawings in the page's ink. Thin strokes, no colour, nothing decorative inside. */
+.pic{display:block;flex:none;max-width:100%;height:auto;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .f{fill:currentColor;stroke:none}
+.pic .p{fill:var(--paper)}
+.pic .h{stroke:var(--grey);stroke-width:1}
+.pic .b{stroke-width:4;stroke-linecap:butt}
+.pic text{fill:currentColor;stroke:none;font:600 10px var(--display);text-anchor:middle}
+@media (forced-colors:active){.pic .p{fill:Canvas}.pic .h{stroke:currentColor}}
+/* From the start of treatment to the end of the approval: the thick stretch is when to ask for the renewal. */
+.span{display:grid;grid-template-columns:minmax(0,1fr) auto 10%;column-gap:12px;row-gap:7px;max-width:34rem;margin-top:28px;font-size:.9375rem;line-height:1.3;hyphens:manual}
+.span-line{grid-column:1/-1;grid-row:2;display:flex;align-items:center;height:26px}
+.span-line i{height:2px;background:var(--ink)}
+.span-line .a{flex:none;width:11px;height:11px;border-radius:50%}
+.span-line .b{flex:1}
+.span-line .c{flex:0 0 22%;height:10px}
+.span-line .d{flex:none;width:2px;height:26px}
+.span-line .e{flex:0 0 calc(10% + 12px);height:0;background:none;border-top:2px dashed var(--grey)}
+.span .tA{grid-column:1;grid-row:3;max-width:7em}
+.span .tB{grid-column:2;grid-row:3;justify-self:end;text-align:right;max-width:10.5em;font-weight:600}
+.span .tC{grid-column:1/3;grid-row:1;justify-self:end;text-align:right}
+@media (forced-colors:active){.span-line{forced-color-adjust:none;--ink:CanvasText;--grey:GrayText}}
+.index li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:18px}
+.index li .pic{grid-row:1/3;margin-top:-2px}
+.index li a{justify-self:start;padding:5px 0}
+'''
+
+HOME_SPAN_LINE = '<div class="span-line" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>'
+
+HOME_PICTO = {
+    'calendrier.html': '<svg class="pic" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="7.5" y="10.5" width="33" height="30" rx="2"/><path d="M7.5 18.5h33M16 6.5v7M32 6.5v7"/><path class="h" d="M14 25.5h4M22 25.5h4M30 25.5h4M14 33.5h4M22 33.5h4"/><circle cx="32" cy="33.5" r="4.5"/></svg>',
+    'stylo.html': '<svg class="pic" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(-38 24 24)"><rect x="5" y="19" width="30" height="10" rx="2"/><path d="M13 19v10"/><rect class="h" x="18.5" y="22" width="10" height="4" rx="1"/><path d="M35 21.5h5v5h-5M40 24h5M5 21.5H2.5v5H5"/></g></svg>',
+    'prise-en-charge.html': '<svg class="pic" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10.5 5.5h18l9 9v28h-27z"/><path d="M28.5 5.5v9h9"/><path class="h" d="M15.5 21.5h13M15.5 27.5h13M15.5 33.5h7"/><circle class="p" cx="33" cy="35" r="7.5"/><path d="M29.4 35.2l2.6 2.6 4.8-5.4"/></svg>',
+    'obesite.html': '<svg class="pic" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="4.5" y="22.5" width="39" height="13" rx="1.5"/><path d="M11 22.5v6M17.5 22.5v3.5M24 22.5v6M30.5 22.5v3.5M37 22.5v6"/><path class="f" d="M30.5 18.5l-4-7h8z"/></svg>',
+}
+
 SHARED_WITH_ABOUT = ('kicker', 'dataTitle', 'data1', 'f1', 'f2')
 
 MENU_CSS = '''<style>
@@ -280,6 +320,7 @@ def build_home(about, js):
   </div>
 %(menu)s  <h1 data-k="h1">%(h1)s</h1>
   <p class="intro" data-k="intro">%(intro)s</p>
+  <div class="span"><span class="tA" data-k="tlA">%(tlA)s</span><span class="tB" data-k="tlB">%(tlB)s</span><span class="tC" data-k="tlC">%(tlC)s</span>%(span_line)s</div>
 </header>
 
 <style>
@@ -289,14 +330,14 @@ def build_home(about, js):
 .index li:first-child{border-top:0;padding-top:0}
 .index a{display:inline-flex;align-items:center;min-height:44px;font:600 1.375rem/1.15 var(--display)}
 .index p,.card>p{max-width:60ch}
-</style>
+%(pic_css)s</style>
 <section class="card" aria-labelledby="tools-title">
   <h2 id="tools-title" data-k="toolsTitle">%(toolsTitle)s</h2>
   <ul class="index">
-    <li><a href="calendrier.html" data-file="calendrier.html" data-k="t1">%(t1)s</a><p data-k="t1d">%(t1d)s</p></li>
-    <li><a href="stylo.html" data-file="stylo.html" data-k="t2">%(t2)s</a><p data-k="t2d">%(t2d)s</p></li>
-    <li><a href="prise-en-charge.html" data-file="prise-en-charge.html" data-k="t3">%(t3)s</a><p data-k="t3d">%(t3d)s</p></li>
-    <li><a href="obesite.html" data-file="obesite.html" data-k="t4">%(t4)s</a><p data-k="t4d">%(t4d)s</p></li>
+    <li>%(pic_calendrier)s<a href="calendrier.html" data-file="calendrier.html" data-k="t1">%(t1)s</a><p data-k="t1d">%(t1d)s</p></li>
+    <li>%(pic_stylo)s<a href="stylo.html" data-file="stylo.html" data-k="t2">%(t2)s</a><p data-k="t2d">%(t2d)s</p></li>
+    <li>%(pic_prise_en_charge)s<a href="prise-en-charge.html" data-file="prise-en-charge.html" data-k="t3">%(t3)s</a><p data-k="t3d">%(t3d)s</p></li>
+    <li>%(pic_obesite)s<a href="obesite.html" data-file="obesite.html" data-k="t4">%(t4)s</a><p data-k="t4d">%(t4d)s</p></li>
   </ul>
 </section>
 
@@ -332,7 +373,8 @@ var LANGS=['de','fr','it','en'];
 %(site_js)s</body>
 </html>
 ''' % dict(fr, meta=head_meta(HOME_DESC), head_css=head_css, top_css=top_css, menu_css=MENU_CSS, menu=menu_html('index.html'),
-           draft_div=draft, host_p=host_p(), foot_rule=foot_rule, form=FORM,
+           draft_div=draft, host_p=host_p(), foot_rule=foot_rule, form=FORM, pic_css=HOME_PIC_CSS, span_line=HOME_SPAN_LINE,
+           **{'pic_' + f.split('.')[0].replace('-', '_'): v for f, v in HOME_PICTO.items()},
            tr=json.dumps({l: texts[l] for l in ('en', 'de', 'it')}, ensure_ascii=False, indent=1), lang_js=lang_js, site_js=js)
 
 

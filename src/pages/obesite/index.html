@@ -77,6 +77,47 @@ h1{margin-top:30px;max-width:13em}
 .refs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:10px;font-size:.9375rem;max-width:66ch}
 .refs li{max-width:none}
 .refs a{display:inline-block;padding:4px 0}
+/* Pictures: line drawings in the page's ink. Thin strokes, no colour, nothing decorative inside. */
+.pic{display:block;flex:none;max-width:100%;height:auto;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .f{fill:currentColor;stroke:none}
+.pic .p{fill:var(--paper)}
+.pic .h{stroke:var(--grey);stroke-width:1}
+.pic .b{stroke-width:4;stroke-linecap:butt}
+.pic text{fill:currentColor;stroke:none;font:600 10px var(--display);text-anchor:middle}
+@media (forced-colors:active){.pic .p{fill:Canvas}.pic .h{stroke:currentColor}}
+/* BMI ruler from 15 to 45. Grey marks overweight, ink marks obesity; the pointer sits at --bmi. */
+.ruler{position:relative;max-width:26rem;padding-top:30px;margin:4px 0 2px}
+.ruler-band{display:flex;height:10px}
+.ruler-band i{flex:5;background:var(--ink);border-left:2px solid var(--paper)}
+.ruler-band i:first-child{flex:10;background:none;border:1px solid var(--hair)}
+.ruler-band i:nth-child(2){background:var(--grey)}
+.ruler-nums{position:relative;height:1.5em;margin-top:3px;font:400 .875rem/1.5 var(--body);font-variant-numeric:tabular-nums;color:var(--grey)}
+.ruler-nums span{position:absolute;transform:translateX(-50%)}
+.ruler-mark{position:absolute;top:0;left:calc((var(--bmi) - 15) / 30 * 100%);height:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:600 1rem/1 var(--display);white-space:nowrap}
+.ruler-mark::after{content:"";margin-top:3px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.ruler-mark[hidden]{display:none}
+@media (prefers-contrast:more),(forced-colors:active){.ruler-band i:nth-child(2){background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}}
+@media (forced-colors:active){.ruler{forced-color-adjust:none;--ink:CanvasText;--paper:Canvas;--grey:GrayText;--hair:GrayText}}
+/* One hundred people as dots: ink for obesity, grey for overweight, hollow for everyone else. */
+.hundred{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin:4px 0 2px}
+.dots{display:grid;grid-template-columns:repeat(10,12px);gap:6px;flex:none}
+.dots i,.key i{width:12px;height:12px;border-radius:50%;border:1px solid var(--hair)}
+.dots .o,.key .o{background:var(--ink);border-color:var(--ink)}
+.dots .w,.key .w{background:var(--grey);border-color:var(--grey)}
+.card .key{list-style:none;padding:0;gap:8px}
+.key li{display:flex;align-items:baseline;gap:10px}
+.key i{flex:none;align-self:center}
+.key b{font:600 1.375rem/1 var(--display);min-width:1.4em;font-variant-numeric:tabular-nums}
+@media (prefers-contrast:more),(forced-colors:active){.dots .w,.key .w{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 4px);border-color:var(--ink)}}
+@media (forced-colors:active){.hundred{forced-color-adjust:none;--ink:CanvasText;--paper:Canvas;--grey:GrayText;--hair:GrayText}}
+/* A small drawing beside the paragraph it belongs to; above it on a narrow screen. */
+.aside{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 26px;align-items:center;max-width:60ch}
+@media (max-width:520px){.aside{grid-template-columns:minmax(0,1fr)}}
+/* The same grey and ink as on the ruler, beside the name of each class. */
+.id dd::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;background:var(--ink)}
+.id div:first-child dd::before{background:var(--grey)}
+@media (prefers-contrast:more),(forced-colors:active){.id div:first-child dd::before{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 4px)}}
+@media (forced-colors:active){.id dd::before{forced-color-adjust:none;--ink:CanvasText}}
 /* A two-line section name in the margin must not push the first paragraph down. */
 @media (min-width:780px){main>.card{position:relative}main>.card>h2{position:absolute;left:0;top:14px;width:190px}}
 </style>
@@ -91,6 +132,7 @@ h1{margin-top:30px;max-width:13em}
   <h2 id="s2-title" data-k="s2">Comment on la reconnaît</h2>
   <p><span data-k="b1">Le premier repère est l'indice de masse corporelle (IMC)&nbsp;: le poids en kilos, divisé par la taille en mètres multipliée par elle-même.</span><sup class="ref">1</sup></p>
   <p class="eg"><span data-k="b1x">Exemple&nbsp;: 95 kg pour 1,70 m donnent 95 ÷ (1,70 × 1,70) = 32,9.</span></p>
+  <div class="ruler" aria-hidden="true" style="--bmi:32.9"><span class="ruler-mark" data-k="rulerEx">32,9</span><div class="ruler-band"><i></i><i></i><i></i><i></i><i></i></div><div class="ruler-nums"><span style="left:33.333%">25</span><span style="left:50%">30</span><span style="left:66.667%">35</span><span style="left:83.333%">40</span></div></div>
   <dl class="id">
     <div><dt data-k="k1">IMC de 25 à 29,9</dt><dd data-k="v1">Surpoids</dd></div>
     <div><dt data-k="k2">IMC de 30 à 34,9</dt><dd data-k="v2">Obésité, degré 1</dd></div>
@@ -100,7 +142,7 @@ h1{margin-top:30px;max-width:13em}
   <p class="eg"><span data-k="bnote">Seuils pour les adultes.</span><sup class="ref">1, 5</sup></p>
   <p><span data-k="b2">L'IMC est un repère, pas un diagnostic à lui seul. Il ne fait pas la différence entre la graisse et le muscle.</span><sup class="ref">4</sup></p>
   <p><span data-k="b3">C'est pourquoi un groupe international d'experts recommande de le compléter par une autre mesure, par exemple le tour de taille.</span><sup class="ref">7</sup></p>
-  <p><span data-k="b4">Le tour de taille renseigne sur la graisse du ventre, qui est directement liée à certaines maladies, notamment le diabète et l'hypertension. En Suisse, le risque est considéré comme élevé au-dessus de 88 cm chez la femme et de 102 cm chez l'homme.</span><sup class="ref">3, 5</sup></p>
+  <div class="aside"><svg class="pic" width="124" height="58" viewBox="0 0 124 58" aria-hidden="true" focusable="false"><ellipse cx="54" cy="21" rx="46" ry="15"/><path d="M8 21v11a46 15 0 0 0 92 0v-11"/><path d="M11.2 26.5a46 15 0 0 1 85.6 0"/><path d="M18 30.3v6M36 34.8v6M54 36v6M72 34.8v6"/><path class="h" d="M27 33.1v3.5M45 35.7v3.5M63 35.7v3.5"/><path class="p" d="M82 32.6l36-11.4v11l-36 11.4z"/><path d="M94 28.8v6M106 25v6"/></svg><p><span data-k="b4">Le tour de taille renseigne sur la graisse du ventre, qui est directement liée à certaines maladies, notamment le diabète et l'hypertension. En Suisse, le risque est considéré comme élevé au-dessus de 88 cm chez la femme et de 102 cm chez l'homme.</span><sup class="ref">3, 5</sup></p></div>
   <!--site:link-bmi-->
 </section>
 
@@ -139,6 +181,8 @@ h1{margin-top:30px;max-width:13em}
 <section class="card" aria-labelledby="s5-title">
   <h2 id="s5-title" data-k="s5">Une maladie fréquente</h2>
   <p><span data-k="e1">En Suisse, en 2022, 12&nbsp;% des personnes de 15 ans et plus avaient une obésité, et 31&nbsp;% un surpoids. En 1992, l'obésité touchait 5&nbsp;% de la population.</span><sup class="ref">4</sup></p>
+  <p class="eg"><span data-k="hCap">Sur 100 personnes de 15 ans et plus en Suisse, en 2022&nbsp;:</span><sup class="ref">4</sup></p>
+  <div class="hundred"><div class="dots" aria-hidden="true"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul class="key"><li><i class="o"></i><b>12</b><span data-k="hO">avaient une obésité</span></li><li><i class="w"></i><b>31</b><span data-k="hW">avaient un surpoids</span></li></ul></div>
   <p><span data-k="e2">Ces chiffres viennent d'une enquête où chacun indique lui-même son poids et sa taille. Les chiffres réels sont probablement un peu plus élevés.</span><sup class="ref">4</sup></p>
   <p><span data-k="e3">Dans le monde, environ une personne sur sept vit avec une obésité.</span><sup class="ref">1</sup></p>
 </section>
@@ -242,6 +286,10 @@ var TR={
   "d11": "Even a modest weight loss, from 5% of body weight, can already improve some of these diseases.",
   "s5": "A common disease",
   "e1": "In Switzerland in 2022, 12% of people aged 15 and over had obesity, and 31% were overweight. In 1992, obesity affected 5% of the population.",
+  "rulerEx": "32.9",
+  "hCap": "Out of 100 people aged 15 and over in Switzerland in 2022:",
+  "hO": "had obesity",
+  "hW": "were overweight",
   "e2": "These figures come from a survey in which people report their own weight and height. The real figures are probably somewhat higher.",
   "e3": "Worldwide, about one person in seven lives with obesity.",
   "s6": "How it is treated",
@@ -318,6 +366,10 @@ var TR={
   "d11": "Schon eine bescheidene Gewichtsabnahme, ab 5 % des Körpergewichts, kann einige dieser Krankheiten verbessern.",
   "s5": "Eine häufige Krankheit",
   "e1": "In der Schweiz hatten 2022 12 % der Personen ab 15 Jahren Adipositas und 31 % Übergewicht. 1992 waren 5 % der Bevölkerung von Adipositas betroffen.",
+  "rulerEx": "32,9",
+  "hCap": "Von 100 Personen ab 15 Jahren in der Schweiz, 2022:",
+  "hO": "hatten Adipositas",
+  "hW": "hatten Übergewicht",
   "e2": "Diese Zahlen stammen aus einer Befragung, in der die Personen Gewicht und Grösse selbst angeben. Die tatsächlichen Zahlen liegen vermutlich etwas höher.",
   "e3": "Weltweit lebt etwa jeder siebte Mensch mit Adipositas.",
   "s6": "Wie sie behandelt wird",
@@ -394,6 +446,10 @@ var TR={
   "d11": "Anche una perdita di peso modesta, a partire dal 5 % del peso, può già migliorare alcune di queste malattie.",
   "s5": "Una malattia frequente",
   "e1": "In Svizzera, nel 2022, il 12 % delle persone dai 15 anni in su aveva un'obesità e il 31 % era in sovrappeso. Nel 1992 l'obesità riguardava il 5 % della popolazione.",
+  "rulerEx": "32,9",
+  "hCap": "Su 100 persone dai 15 anni in su in Svizzera, nel 2022:",
+  "hO": "avevano un'obesità",
+  "hW": "erano in sovrappeso",
   "e2": "Queste cifre provengono da un'indagine in cui ognuno indica da sé peso e altezza. Le cifre reali sono probabilmente un po' più alte.",
   "e3": "Nel mondo, circa una persona su sette vive con l'obesità.",
   "s6": "Come si cura",
