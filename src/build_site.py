@@ -23,7 +23,8 @@ OUT = os.path.join(os.path.dirname(HERE), 'docs')
 
 # ---- settings ---------------------------------------------------------------------------------
 DOMAIN = 'obesinfo.ch'     # written to docs/CNAME; '' while the site has no domain of its own
-DRAFT = True               # test version: every page carries the draft stamp and asks search engines not to list it
+DRAFT = False              # True puts the draft stamp back on every page
+INDEXABLE = False          # False asks search engines not to list the pages; set True when the site may be found
 FORM = 'https://tally.so/r/e5EPZo'     # "report an error" form
 LANGS = ('fr', 'de', 'it', 'en')       # French is the text written in the pages
 
@@ -79,7 +80,11 @@ FOOT = {
     'it': ("Segnalare un errore", "Il modulo si apre su un altro sito, tally.so. Non vi indichi n\u00e9 il suo nome n\u00e9 dati sulla salute."),
 }
 
-# Home page texts. kicker, draft, dataTitle, data1, f1 and f2 are taken from the About page (see below).
+# The draft stamp, used when DRAFT is True.
+DRAFT_TEXT = {'fr': "Projet. \u00c0 relire avant diffusion.", 'de': "Entwurf. Vor der Ver\u00f6ffentlichung pr\u00fcfen.",
+              'it': "Bozza. Da verificare prima della diffusione.", 'en': "Draft. To be reviewed before release."}
+
+# Home page texts. kicker, dataTitle, data1, f1 and f2 are taken from the About page (see below).
 HOME = {
     'fr': dict(
         h1="Traitement de l'ob\u00e9sit\u00e9\u00a0: renouveler \u00e0 temps sa prise en charge",
@@ -126,7 +131,7 @@ HOME = {
         who1="Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no funding from any pharmaceutical company or insurer.",
         whoLink="More about this site"),
 }
-SHARED_WITH_ABOUT = ('kicker', 'draft', 'dataTitle', 'data1', 'f1', 'f2')
+SHARED_WITH_ABOUT = ('kicker', 'dataTitle', 'data1', 'f1', 'f2')
 
 MENU_CSS = '''<style>
 .draft{margin:6px 0}
@@ -200,11 +205,11 @@ sync();
 </script>
 ''' % (json.dumps({l: [lab[l] for _, lab in MENU] for l in LANGS}, ensure_ascii=False),
        json.dumps(MENU_NAME, ensure_ascii=False),
-       json.dumps(dict(LINKS, draft={l: about[l]['draft'] for l in LANGS}, host=HOST), ensure_ascii=False))
+       json.dumps(dict(LINKS, draft=DRAFT_TEXT, host=HOST), ensure_ascii=False))
 
 
 def head_meta(desc):
-    robots = '<meta name="robots" content="noindex">\n' if DRAFT else ''
+    robots = '' if INDEXABLE else '<meta name="robots" content="noindex">\n'
     return '<meta name="description" content="%s">\n%s<link rel="icon" href="data:,">' % (esc(desc), robots)
 
 
@@ -227,7 +232,7 @@ def convert(name, fname, desc, about, js):
     assert 'claude' not in s.lower(), 'Claude-only code left in ' + name
     if DRAFT and 'class="draft"' not in s:
         k = s.index('<div class="kicker"'); k = s.index('</div>\n', k) + len('</div>\n')
-        s = s[:k] + '    <div class="draft" data-site="draft">%s</div>\n' % esc(about['fr']['draft']) + s[k:]
+        s = s[:k] + '    <div class="draft" data-site="draft">%s</div>\n' % esc(DRAFT_TEXT['fr']) + s[k:]
     if not DRAFT:
         s = re.sub(r'\s*<div class="draft"[^>]*>[^<]*</div>', '', s)
     if name == 'a-propos':      # the hosting notice goes at the end of "Vos donn\u00e9es"
@@ -249,7 +254,7 @@ def build_home(about, js):
     i = a.index('/* Language: the #de'); lang_js = a[i:a.index('</script>', i)]
     texts = {l: dict(HOME[l], report=FOOT[l][0], reportNote=FOOT[l][1], **{k: about[l][k] for k in SHARED_WITH_ABOUT}) for l in LANGS}
     fr = {k: esc(v) for k, v in texts['fr'].items()}
-    draft = '    <div class="draft" data-k="draft">%s</div>\n' % fr['draft'] if DRAFT else ''
+    draft = '    <div class="draft" data-site="draft">%s</div>\n' % esc(DRAFT_TEXT['fr']) if DRAFT else ''
     return '''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -347,7 +352,8 @@ def main():
         write(os.path.join(OUT, 'CNAME'), DOMAIN + '\n')
     total = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(OUT) for f in fs)
     print('built', OUT, '|', sorted(os.listdir(OUT)), '|', round(total / 1024), 'KB',
-          '| draft' if DRAFT else '| final', '| domain:', DOMAIN or 'none')
+          '| draft stamp' if DRAFT else '| no stamp', '| listed by search engines' if INDEXABLE else '| not listed',
+          '| domain:', DOMAIN or 'none')
 
 
 if __name__ == '__main__':

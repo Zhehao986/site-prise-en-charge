@@ -27,12 +27,12 @@ rests on; the numbered source list is at the foot of that page. When a sentence 
 
 ## Settings in `src/build_site.py`
 
-- `DRAFT = True`: every page shows the draft stamp and asks search engines not to list it.
-  Set it to `False` only when the content has been checked; the stamps go and the pages may be listed.
+- `DRAFT`: `True` puts a draft stamp on every page.
+- `INDEXABLE`: `False` asks search engines not to list the pages. Set it to `True` when the site may be found.
 - `DOMAIN`: the site's own address. It is written to `docs/CNAME`.
 - `FORM`: the address of the "report an error" form.
 
 ## Content
 
-General information, not medical advice. The medical and insurance content must be checked by the
-publisher before the draft stamp is removed.
+General information, not medical advice. The publisher is responsible for checking the medical and
+insurance content.
