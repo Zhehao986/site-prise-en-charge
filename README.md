@@ -5,12 +5,15 @@ obesity treatment, and how to renew the cost approval in time. The site is in Fr
 
 The pages are plain HTML files. They store nothing, send nothing, and load nothing from other servers.
 
+The page `obesite` explains obesity as a disease in plain words. Each sentence carries the numbers of the sources it
+rests on; the numbered source list is at the foot of that page. When a sentence changes, check it against its sources.
+
 ## What is where
 
 | Path | What it is |
 | --- | --- |
 | `docs/` | The public site. GitHub Pages publishes this folder. **Generated: do not edit by hand.** |
-| `src/pages/` | The four working pages (calendar, pen instructions, coverage, about). Edit these. |
+| `src/pages/` | The five working pages (calendar, pen instructions, coverage, understanding obesity, about). Edit these. |
 | `src/build_site.py` | Builds `docs/` from the working pages: adds the menu, the home page, the draft stamp and the hosting notice. The home page texts and the menu labels are in this file. |
 | `src/check_site.py` | Opens every page in a browser in four languages and three screen widths and reports problems. |
 | `src/fonts/` | Fira Sans (SIL Open Font License, see the licence file in that folder). |

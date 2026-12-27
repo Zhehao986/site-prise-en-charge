@@ -55,6 +55,7 @@ h1{margin-top:30px;max-width:13em}
 .site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
 .site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
 .site a:hover{text-decoration:underline}
+.more{display:inline-flex;align-items:center;min-height:44px}
 .site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 </style>
 <header>
@@ -73,6 +74,7 @@ h1{margin-top:30px;max-width:13em}
     <a href="calendrier.html" data-file="calendrier.html">Calendrier</a>
     <a href="stylo.html" data-file="stylo.html">Mode d'emploi du stylo</a>
     <a href="prise-en-charge.html" data-file="prise-en-charge.html">Prise en charge</a>
+    <a href="obesite.html" data-file="obesite.html">L'obésité</a>
     <a href="a-propos.html" data-file="a-propos.html">À propos</a>
   </nav>
   <h1 data-k="h1">Traitement de l'obésité&nbsp;: renouveler à temps sa prise en charge</h1>
@@ -80,13 +82,12 @@ h1{margin-top:30px;max-width:13em}
 </header>
 
 <style>
-/* The home page is an index of the site's three documents: one row each, the title is the link. */
+/* The home page is an index of the site's documents: one row each, the title is the link. */
 .index{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .index li{padding:12px 0 16px;border-top:1px solid var(--hair)}
 .index li:first-child{border-top:0;padding-top:0}
 .index a{display:inline-flex;align-items:center;min-height:44px;font:600 1.375rem/1.15 var(--display)}
 .index p,.card>p{max-width:60ch}
-.more{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section class="card" aria-labelledby="tools-title">
   <h2 id="tools-title" data-k="toolsTitle">Sur ce site</h2>
@@ -94,6 +95,7 @@ h1{margin-top:30px;max-width:13em}
     <li><a href="calendrier.html" data-file="calendrier.html" data-k="t1">Calendrier de renouvellement</a><p data-k="t1d">Calcule les dates de contrôle et le moment de prendre rendez-vous.</p></li>
     <li><a href="stylo.html" data-file="stylo.html" data-k="t2">Mode d'emploi du stylo d'injection</a><p data-k="t2d">Pour retrouver la notice officielle de votre stylo.</p></li>
     <li><a href="prise-en-charge.html" data-file="prise-en-charge.html" data-k="t3">Ce que l'assurance de base prend en charge</a><p data-k="t3d">Un résumé de ce que l'assurance de base rembourse en cas d'obésité, et à quelles conditions.</p></li>
+    <li><a href="obesite.html" data-file="obesite.html" data-k="t4">Comprendre l'obésité</a><p data-k="t4d">L'obésité expliquée simplement : ce qu'elle est, ses causes, ses risques et ses traitements, avec les sources.</p></li>
   </ul>
 </section>
 
@@ -135,6 +137,8 @@ var TR={
   "t2d": "Find the official leaflet for your pen.",
   "t3": "What basic insurance covers",
   "t3d": "A summary of what basic insurance reimburses for obesity, and under which conditions.",
+  "t4": "Understanding obesity",
+  "t4d": "Obesity explained simply: what it is, its causes, its risks and its treatments, with sources.",
   "whoTitle": "Who is behind this site",
   "who1": "Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no funding from any pharmaceutical company or insurer.",
   "whoLink": "More about this site",
@@ -157,6 +161,8 @@ var TR={
   "t2d": "Hier finden Sie die offizielle Patienteninformation zu Ihrem Pen.",
   "t3": "Was die Grundversicherung übernimmt",
   "t3d": "Eine Zusammenfassung dessen, was die Grundversicherung bei Adipositas vergütet, und unter welchen Bedingungen.",
+  "t4": "Adipositas verstehen",
+  "t4d": "Adipositas einfach erklärt: was sie ist, ihre Ursachen, ihre Risiken und ihre Behandlung, mit Quellen.",
   "whoTitle": "Wer hinter dieser Website steht",
   "who1": "Zoe, Apotheker in FPH-Weiterbildung im Kanton Waadt. Privates Projekt, ohne Geld von Pharmaunternehmen oder Krankenkassen.",
   "whoLink": "Mehr über diese Website",
@@ -179,6 +185,8 @@ var TR={
   "t2d": "Per trovare il foglietto illustrativo ufficiale della sua penna.",
   "t3": "Che cosa copre l'assicurazione di base",
   "t3d": "Un riassunto di ciò che l'assicurazione di base rimborsa in caso di obesità, e a quali condizioni.",
+  "t4": "Capire l'obesità",
+  "t4d": "L'obesità spiegata in modo semplice: che cos'è, le cause, i rischi e le cure, con le fonti.",
   "whoTitle": "Chi c'è dietro questo sito",
   "who1": "Zoe, farmacista in formazione postgraduata FPH nel Canton Vaud. Progetto privato, senza finanziamenti da aziende farmaceutiche o da assicurazioni.",
   "whoLink": "Saperne di più su questo sito",
@@ -217,13 +225,12 @@ setLang(pickLang());
 </script>
 <script>
 (function(){
-var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, DRAFT={"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, HOST={"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."};
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "L'obésité", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Adipositas", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "L'obesità", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "Obesity", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, TEXT={"linkBmi": {"fr": "Calculer mon IMC sur la page « Prise en charge »", "de": "Meinen BMI auf der Seite «Kostenübernahme» berechnen", "it": "Calcolare il mio IMC nella pagina «Copertura»", "en": "Calculate my BMI on the Coverage page"}, "linkCov": {"fr": "Voir ce que l'assurance de base prend en charge", "de": "Was die Grundversicherung übernimmt", "it": "Che cosa copre l'assicurazione di base", "en": "See what basic insurance covers"}, "draft": {"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, "host": {"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."}};
 function sync(){
   var l=document.documentElement.lang; if(!NAME[l]) l='fr';
   var nav=document.querySelector('nav.site');
   if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
-  document.querySelectorAll('[data-site="draft"]').forEach(function(n){ n.textContent=DRAFT[l]; });
-  document.querySelectorAll('[data-site="host"]').forEach(function(n){ n.textContent=HOST[l]; });
+  document.querySelectorAll('[data-site]').forEach(function(n){ var t=TEXT[n.getAttribute('data-site')]; if(t) n.textContent=t[l]; });
   document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
   var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
 }

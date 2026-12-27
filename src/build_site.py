@@ -35,6 +35,8 @@ PAGES = [
      "Retrouvez la notice officielle de votre stylo d'injection, approuv\u00e9e par Swissmedic, d'apr\u00e8s le nom et le dosage inscrits sur l'emballage."),
     ('prise-en-charge', 'prise-en-charge.html',
      "Ce que l'assurance obligatoire des soins rembourse en cas d'ob\u00e9sit\u00e9 chez l'adulte en Suisse, et \u00e0 quelles conditions."),
+    ('obesite', 'obesite.html',
+     "L'ob\u00e9sit\u00e9 expliqu\u00e9e avec des mots simples : ce qu'elle est, comment on la reconna\u00eet, ses causes, ses risques pour la sant\u00e9 et ses traitements, avec les sources."),
     ('a-propos', 'a-propos.html',
      "Qui est l'auteur de ce site, pourquoi il existe, ce qu'il fait et ne fait pas, et ce qu'il advient de vos donn\u00e9es."),
 ]
@@ -47,6 +49,7 @@ MENU = [
     ('calendrier.html',      {'fr': "Calendrier",             'de': "Kalender",              'it': "Calendario",             'en': "Calendar"}),
     ('stylo.html',           {'fr': "Mode d'emploi du stylo", 'de': "Pen-Anleitung",         'it': "Istruzioni della penna", 'en': "Pen instructions"}),
     ('prise-en-charge.html', {'fr': "Prise en charge",        'de': "Kosten\u00fcbernahme",  'it': "Copertura",              'en': "Coverage"}),
+    ('obesite.html',         {'fr': "L'ob\u00e9sit\u00e9",           'de': "Adipositas",            'it': "L'obesit\u00e0",             'en': "Obesity"}),
     ('a-propos.html',        {'fr': "\u00c0 propos",          'de': "\u00dcber die Website", 'it': "Chi sono",               'en': "About"}),
 ]
 MENU_NAME = {'fr': "Pages du site", 'de': "Seiten der Website", 'it': "Pagine del sito", 'en': "Site pages"}
@@ -58,6 +61,15 @@ HOST = {
     'it': "Questo sito \u00e8 ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub pu\u00f2 registrare dati tecnici di connessione, per esempio il suo indirizzo IP.",
     'en': "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address.",
 }
+
+# Links from the obesity page to the coverage page. They exist only on the site: the working page marks their place.
+LINKS = {
+    'linkBmi': {'fr': "Calculer mon IMC sur la page \u00ab\u00a0Prise en charge\u00a0\u00bb", 'de': "Meinen BMI auf der Seite \u00abKosten\u00fcbernahme\u00bb berechnen",
+                'it': "Calcolare il mio IMC nella pagina \u00abCopertura\u00bb", 'en': "Calculate my BMI on the Coverage page"},
+    'linkCov': {'fr': "Voir ce que l'assurance de base prend en charge", 'de': "Was die Grundversicherung \u00fcbernimmt",
+                'it': "Che cosa copre l'assicurazione di base", 'en': "See what basic insurance covers"},
+}
+LINK_MARKS = {'<!--site:link-bmi-->': 'linkBmi', '<!--site:link-cov-->': 'linkCov'}
 
 # "report an error" line in the home page footer (the other pages carry their own copy)
 FOOT = {
@@ -76,6 +88,7 @@ HOME = {
         t1="Calendrier de renouvellement", t1d="Calcule les dates de contr\u00f4le et le moment de prendre rendez-vous.",
         t2="Mode d'emploi du stylo d'injection", t2d="Pour retrouver la notice officielle de votre stylo.",
         t3="Ce que l'assurance de base prend en charge", t3d="Un r\u00e9sum\u00e9 de ce que l'assurance de base rembourse en cas d'ob\u00e9sit\u00e9, et \u00e0 quelles conditions.",
+        t4="Comprendre l'ob\u00e9sit\u00e9", t4d="L'ob\u00e9sit\u00e9 expliqu\u00e9e simplement : ce qu'elle est, ses causes, ses risques et ses traitements, avec les sources.",
         whoTitle="Qui est derri\u00e8re ce site",
         who1="Zoe, pharmacien en formation postgrade FPH dans le canton de Vaud. Projet priv\u00e9, sans financement d'une entreprise pharmaceutique ou d'une assurance.",
         whoLink="En savoir plus sur ce site"),
@@ -86,6 +99,7 @@ HOME = {
         t1="Kalender f\u00fcr die Verl\u00e4ngerung", t1d="Berechnet die Kontrolldaten und den Zeitpunkt f\u00fcr den Termin.",
         t2="Gebrauchsanweisung f\u00fcr den Pen", t2d="Hier finden Sie die offizielle Patienteninformation zu Ihrem Pen.",
         t3="Was die Grundversicherung \u00fcbernimmt", t3d="Eine Zusammenfassung dessen, was die Grundversicherung bei Adipositas verg\u00fctet, und unter welchen Bedingungen.",
+        t4="Adipositas verstehen", t4d="Adipositas einfach erkl\u00e4rt: was sie ist, ihre Ursachen, ihre Risiken und ihre Behandlung, mit Quellen.",
         whoTitle="Wer hinter dieser Website steht",
         who1="Zoe, Apotheker in FPH-Weiterbildung im Kanton Waadt. Privates Projekt, ohne Geld von Pharmaunternehmen oder Krankenkassen.",
         whoLink="Mehr \u00fcber diese Website"),
@@ -96,6 +110,7 @@ HOME = {
         t1="Calendario di rinnovo", t1d="Calcola le date dei controlli e il momento in cui prendere appuntamento.",
         t2="Istruzioni per l'uso della penna", t2d="Per trovare il foglietto illustrativo ufficiale della sua penna.",
         t3="Che cosa copre l'assicurazione di base", t3d="Un riassunto di ci\u00f2 che l'assicurazione di base rimborsa in caso di obesit\u00e0, e a quali condizioni.",
+        t4="Capire l'obesit\u00e0", t4d="L'obesit\u00e0 spiegata in modo semplice: che cos'\u00e8, le cause, i rischi e le cure, con le fonti.",
         whoTitle="Chi c'\u00e8 dietro questo sito",
         who1="Zoe, farmacista in formazione postgraduata FPH nel Canton Vaud. Progetto privato, senza finanziamenti da aziende farmaceutiche o da assicurazioni.",
         whoLink="Saperne di pi\u00f9 su questo sito"),
@@ -106,6 +121,7 @@ HOME = {
         t1="Renewal calendar", t1d="Works out the check dates and when to book the appointment.",
         t2="Instructions for the injection pen", t2d="Find the official leaflet for your pen.",
         t3="What basic insurance covers", t3d="A summary of what basic insurance reimburses for obesity, and under which conditions.",
+        t4="Understanding obesity", t4d="Obesity explained simply: what it is, its causes, its risks and its treatments, with sources.",
         whoTitle="Who is behind this site",
         who1="Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no funding from any pharmaceutical company or insurer.",
         whoLink="More about this site"),
@@ -117,6 +133,7 @@ MENU_CSS = '''<style>
 .site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
 .site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
 .site a:hover{text-decoration:underline}
+.more{display:inline-flex;align-items:center;min-height:44px}
 .site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 </style>
 '''
@@ -163,17 +180,17 @@ def menu_html(current):
 
 
 def site_js(about):
-    """Runs after each page's own language code. When the page language changes it relabels the menu, the draft
-    stamp and the hosting notice, makes every link to another page carry the language, and sets the tab title."""
+    """Runs after each page's own language code. When the page language changes it relabels the menu and the texts the
+    site adds (draft stamp, hosting notice, links between pages), makes every link to another page carry the language,
+    and sets the tab title."""
     return '''<script>
 (function(){
-var LABELS=%s, NAME=%s, DRAFT=%s, HOST=%s;
+var LABELS=%s, NAME=%s, TEXT=%s;
 function sync(){
   var l=document.documentElement.lang; if(!NAME[l]) l='fr';
   var nav=document.querySelector('nav.site');
   if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
-  document.querySelectorAll('[data-site="draft"]').forEach(function(n){ n.textContent=DRAFT[l]; });
-  document.querySelectorAll('[data-site="host"]').forEach(function(n){ n.textContent=HOST[l]; });
+  document.querySelectorAll('[data-site]').forEach(function(n){ var t=TEXT[n.getAttribute('data-site')]; if(t) n.textContent=t[l]; });
   document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
   var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
 }
@@ -183,8 +200,7 @@ sync();
 </script>
 ''' % (json.dumps({l: [lab[l] for _, lab in MENU] for l in LANGS}, ensure_ascii=False),
        json.dumps(MENU_NAME, ensure_ascii=False),
-       json.dumps({l: about[l]['draft'] for l in LANGS}, ensure_ascii=False),
-       json.dumps(HOST, ensure_ascii=False))
+       json.dumps(dict(LINKS, draft={l: about[l]['draft'] for l in LANGS}, host=HOST), ensure_ascii=False))
 
 
 def head_meta(desc):
@@ -217,6 +233,9 @@ def convert(name, fname, desc, about, js):
     if name == 'a-propos':      # the hosting notice goes at the end of "Vos donn\u00e9es"
         k = s.index('<p data-k="data2">'); k = s.index('</p>\n', k) + len('</p>\n')
         s = s[:k] + host_p() + s[k:]
+    for mark, key in LINK_MARKS.items():
+        s = s.replace(mark, '<p><a class="more" href="prise-en-charge.html" data-file="prise-en-charge.html" data-site="%s">%s</a></p>' % (key, esc(LINKS[key]['fr'])))
+    assert '<!--site:' not in s, 'unknown site mark in ' + name
     i = s.index('<header>'); j = s.index('  <h1', i)
     s = s[:i] + MENU_CSS + s[i:j] + menu_html(fname) + s[j:]
     return one(s, r'</body>', js + '</body>')
@@ -259,13 +278,12 @@ def build_home(about, js):
 </header>
 
 <style>
-/* The home page is an index of the site's three documents: one row each, the title is the link. */
+/* The home page is an index of the site's documents: one row each, the title is the link. */
 .index{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .index li{padding:12px 0 16px;border-top:1px solid var(--hair)}
 .index li:first-child{border-top:0;padding-top:0}
 .index a{display:inline-flex;align-items:center;min-height:44px;font:600 1.375rem/1.15 var(--display)}
 .index p,.card>p{max-width:60ch}
-.more{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section class="card" aria-labelledby="tools-title">
   <h2 id="tools-title" data-k="toolsTitle">%(toolsTitle)s</h2>
@@ -273,6 +291,7 @@ def build_home(about, js):
     <li><a href="calendrier.html" data-file="calendrier.html" data-k="t1">%(t1)s</a><p data-k="t1d">%(t1d)s</p></li>
     <li><a href="stylo.html" data-file="stylo.html" data-k="t2">%(t2)s</a><p data-k="t2d">%(t2d)s</p></li>
     <li><a href="prise-en-charge.html" data-file="prise-en-charge.html" data-k="t3">%(t3)s</a><p data-k="t3d">%(t3d)s</p></li>
+    <li><a href="obesite.html" data-file="obesite.html" data-k="t4">%(t4)s</a><p data-k="t4d">%(t4d)s</p></li>
   </ul>
 </section>
 

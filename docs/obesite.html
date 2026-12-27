@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprendre l'obésité</title>
+<meta name="description" content="L'obésité expliquée avec des mots simples : ce qu'elle est, comment on la reconnaît, ses causes, ses risques pour la santé et ses traitements, avec les sources.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+/* Layout idea: Swiss public-service paperwork. White stock, black ink, thin rules, no boxes; section names sit in a left margin
+   column on wide screens. Blue is for links and buttons only, red for what is due or stopped. Small raised numbers point to the numbered sources at the foot of the page. */
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans Condensed";src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#595959;--hair:#C8C8C8;--blue:#1D3FAF;--red:#C8102E;
+--body:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;--display:"Fira Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121212;--ink:#F2F2F2;--grey:#A8A8A8;--hair:#3D3D3D;--blue:#A8B8FF;--red:#FF8A80}
+@media (prefers-contrast:more){:root{--grey:var(--ink);--hair:var(--ink)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto 0 clamp(0px,calc((100vw - 760px)*.35),160px);padding:10px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.4vw,3.25rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:1.375rem;line-height:1.15}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.card{border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.card>h2{margin-bottom:10px}
+.stamp,.example,.tag,.draft{font:600 .9375rem/1.25 var(--display);letter-spacing:.01em;border:1.5px solid currentColor;border-radius:3px;padding:3px 8px}
+:lang(de) body{hyphens:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:780px){main>.card{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:32px;row-gap:10px}main>.card>h2{grid-column:1;grid-row:1;margin-bottom:0}main>.card>:not(h2){grid-column:2}main>footer{margin-left:222px}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.kicker{font-size:.9375rem;padding:10px 0}
+.lang{display:flex;margin-left:auto}
+.lang button{font:400 .9375rem var(--body);min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{margin-top:30px;max-width:13em}
+.intro{max-width:58ch;margin-top:14px}
+.draft{margin:6px 0}
+.state{font-size:.9375rem;color:var(--grey);margin-top:8px}
+</style>
+<style>
+.draft{margin:6px 0}
+.site{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--hair)}
+.site a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;text-decoration:none}
+.site a:hover{text-decoration:underline}
+.more{display:inline-flex;align-items:center;min-height:44px}
+.site a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+</style>
+<header>
+  <div class="top">
+    <div class="kicker" data-k="kicker">L'obésité expliquée simplement</div>
+    <div class="draft" data-k="draft">Projet. À relire avant diffusion.</div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" id="lang-de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-it" lang="it" aria-pressed="false">IT</button>
+      <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="site" aria-label="Pages du site">
+    <a href="index.html" data-file="index.html">Accueil</a>
+    <a href="calendrier.html" data-file="calendrier.html">Calendrier</a>
+    <a href="stylo.html" data-file="stylo.html">Mode d'emploi du stylo</a>
+    <a href="prise-en-charge.html" data-file="prise-en-charge.html">Prise en charge</a>
+    <a href="obesite.html" data-file="obesite.html" aria-current="page">L'obésité</a>
+    <a href="a-propos.html" data-file="a-propos.html">À propos</a>
+  </nav>
+  <h1 data-k="h1">Comprendre l'obésité</h1>
+  <p class="intro" data-k="intro">L'obésité est une maladie, pas un défaut de caractère. Cette page explique avec des mots simples ce qu'elle est, d'où elle vient, quels sont ses risques et comment elle se soigne.</p>
+</header>
+
+<style>
+/* Running text with small source numbers; the BMI classes sit in the same ruled label/value block as the identity block on the About page. */
+.card ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.card p,.card li{max-width:60ch}
+.ref{font-size:.6875rem;line-height:0;vertical-align:super;color:var(--grey);margin-left:3px;font-weight:400;white-space:nowrap}
+.eg{color:var(--grey);font-size:.9375rem}
+.id{margin:0;display:flex;flex-direction:column;max-width:60ch}
+.id div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--hair)}
+.id div:first-child{border-top:1px solid var(--ink)}
+.id div:last-child{border-bottom:1px solid var(--hair)}
+.id dt{font-variant-numeric:tabular-nums}
+.id dd{margin:0;font-weight:600}
+.refs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:10px;font-size:.9375rem;max-width:66ch}
+.refs li{max-width:none}
+.refs a{display:inline-block;padding:4px 0}
+/* A two-line section name in the margin must not push the first paragraph down. */
+@media (min-width:780px){main>.card{position:relative}main>.card>h2{position:absolute;left:0;top:14px;width:190px}}
+</style>
+<section class="card" aria-labelledby="s1-title">
+  <h2 id="s1-title" data-k="s1">Une maladie</h2>
+  <p><span data-k="a1">L'obésité est un excès de graisse dans le corps qui peut nuire à la santé. L'Organisation mondiale de la santé (OMS) la décrit comme une maladie chronique complexe&nbsp;: elle dure longtemps et elle a plusieurs causes.</span><sup class="ref">1</sup></p>
+  <p><span data-k="a2">Ce n'est ni un choix personnel ni un manque de volonté.</span><sup class="ref">6</sup></p>
+  <p><span data-k="a3">Les personnes concernées sont pourtant souvent jugées&nbsp;: on leur reproche de trop manger et de ne pas assez bouger. L'Office fédéral de la santé publique (OFSP) rappelle que l'obésité est une maladie chronique et qu'elle doit être soignée comme telle.</span><sup class="ref">2</sup></p>
+</section>
+
+<section class="card" aria-labelledby="s2-title">
+  <h2 id="s2-title" data-k="s2">Comment on la reconnaît</h2>
+  <p><span data-k="b1">Le premier repère est l'indice de masse corporelle (IMC)&nbsp;: le poids en kilos, divisé par la taille en mètres multipliée par elle-même.</span><sup class="ref">1</sup></p>
+  <p class="eg"><span data-k="b1x">Exemple&nbsp;: 95 kg pour 1,70 m donnent 95 ÷ (1,70 × 1,70) = 32,9.</span></p>
+  <dl class="id">
+    <div><dt data-k="k1">IMC de 25 à 29,9</dt><dd data-k="v1">Surpoids</dd></div>
+    <div><dt data-k="k2">IMC de 30 à 34,9</dt><dd data-k="v2">Obésité, degré 1</dd></div>
+    <div><dt data-k="k3">IMC de 35 à 39,9</dt><dd data-k="v3">Obésité, degré 2</dd></div>
+    <div><dt data-k="k4">IMC de 40 ou plus</dt><dd data-k="v4">Obésité, degré 3</dd></div>
+  </dl>
+  <p class="eg"><span data-k="bnote">Seuils pour les adultes.</span><sup class="ref">1, 5</sup></p>
+  <p><span data-k="b2">L'IMC est un repère, pas un diagnostic à lui seul. Il ne fait pas la différence entre la graisse et le muscle.</span><sup class="ref">4</sup></p>
+  <p><span data-k="b3">C'est pourquoi un groupe international d'experts recommande de le compléter par une autre mesure, par exemple le tour de taille.</span><sup class="ref">7</sup></p>
+  <p><span data-k="b4">Le tour de taille renseigne sur la graisse du ventre, qui est directement liée à certaines maladies, notamment le diabète et l'hypertension. En Suisse, le risque est considéré comme élevé au-dessus de 88 cm chez la femme et de 102 cm chez l'homme.</span><sup class="ref">3, 5</sup></p>
+  <p><a class="more" href="prise-en-charge.html" data-file="prise-en-charge.html" data-site="linkBmi">Calculer mon IMC sur la page «&nbsp;Prise en charge&nbsp;»</a></p>
+</section>
+
+<section class="card" aria-labelledby="s3-title">
+  <h2 id="s3-title" data-k="s3">D'où elle vient</h2>
+  <p><span data-k="c1">Il n'y a pas une cause unique. L'obésité naît de la rencontre entre le corps de chaque personne et le milieu dans lequel elle vit.</span><sup class="ref">1</sup></p>
+  <ul>
+    <li><span data-k="c2">L'hérédité&nbsp;: certaines personnes prennent du poids plus facilement que d'autres.</span><sup class="ref">1, 3</sup></li>
+    <li><span data-k="c3">Le milieu de vie&nbsp;: une nourriture très transformée et peu d'occasions de bouger.</span><sup class="ref">1, 3</sup></li>
+    <li><span data-k="c4">Le stress et le manque de sommeil.</span><sup class="ref">3</sup></li>
+    <li><span data-k="c5">L'état psychique, par exemple une dépression.</span><sup class="ref">6</sup></li>
+    <li><span data-k="c6">Certains médicaments, qui peuvent faire prendre du poids.</span><sup class="ref">3, 6</sup></li>
+    <li><span data-k="c7">Plus rarement, une maladie des hormones ou une maladie génétique.</span><sup class="ref">6</sup></li>
+  </ul>
+  <p><span data-k="c8">Le corps défend aussi son poids. Après un régime strict, il s'adapte pour longtemps, par exemple en dépensant moins d'énergie au repos. C'est une des raisons pour lesquelles le poids perdu revient souvent.</span><sup class="ref">6</sup></p>
+  <p><span data-k="c9">Si vous pensez qu'un médicament vous fait prendre du poids, ne l'arrêtez pas de vous-même&nbsp;: parlez-en à votre médecin ou à votre pharmacie.</span></p>
+</section>
+
+<section class="card" aria-labelledby="s4-title">
+  <h2 id="s4-title" data-k="s4">Ses risques pour la santé</h2>
+  <p><span data-k="d1">L'obésité augmente le risque de plusieurs maladies&nbsp;:</span></p>
+  <ul>
+    <li><span data-k="d2">le diabète de type 2&nbsp;;</span><sup class="ref">1, 3</sup></li>
+    <li><span data-k="d3">l'hypertension, l'infarctus, l'attaque cérébrale et l'insuffisance cardiaque&nbsp;;</span><sup class="ref">1, 3, 6</sup></li>
+    <li><span data-k="d4">certains cancers, notamment de l'intestin et, chez la femme, du sein et de l'utérus&nbsp;;</span><sup class="ref">3</sup></li>
+    <li><span data-k="d5">des maladies du foie et des reins&nbsp;;</span><sup class="ref">1, 3</sup></li>
+    <li><span data-k="d6">les apnées du sommeil, c'est-à-dire des pauses de la respiration pendant la nuit&nbsp;;</span><sup class="ref">3, 6</sup></li>
+    <li><span data-k="d7">l'usure des articulations (arthrose) et les douleurs du dos&nbsp;;</span><sup class="ref">3, 6</sup></li>
+    <li><span data-k="d8">une baisse de la fertilité&nbsp;;</span><sup class="ref">3</sup></li>
+    <li><span data-k="d9">la dépression.</span><sup class="ref">3, 4</sup></li>
+  </ul>
+  <p><span data-k="d10">Un risque plus élevé ne veut pas dire que la maladie viendra forcément. En Suisse, 15&nbsp;% des personnes avec une obésité disent avoir un diabète, contre 2&nbsp;% des personnes de poids normal. Pour l'hypertension, c'est 40&nbsp;% contre 12&nbsp;%.</span><sup class="ref">4</sup></p>
+  <p><span data-k="d11">Une perte de poids même modeste, dès 5&nbsp;% du poids, peut déjà améliorer certaines de ces maladies.</span><sup class="ref">6</sup></p>
+</section>
+
+<section class="card" aria-labelledby="s5-title">
+  <h2 id="s5-title" data-k="s5">Une maladie fréquente</h2>
+  <p><span data-k="e1">En Suisse, en 2022, 12&nbsp;% des personnes de 15 ans et plus avaient une obésité, et 31&nbsp;% un surpoids. En 1992, l'obésité touchait 5&nbsp;% de la population.</span><sup class="ref">4</sup></p>
+  <p><span data-k="e2">Ces chiffres viennent d'une enquête où chacun indique lui-même son poids et sa taille. Les chiffres réels sont probablement un peu plus élevés.</span><sup class="ref">4</sup></p>
+  <p><span data-k="e3">Dans le monde, environ une personne sur sept vit avec une obésité.</span><sup class="ref">1</sup></p>
+</section>
+
+<section class="card" aria-labelledby="s6-title">
+  <h2 id="s6-title" data-k="s6">Comment on la soigne</h2>
+  <p><span data-k="f1">L'obésité se soigne dans la durée, comme les autres maladies chroniques. Le traitement se choisit avec votre médecin, selon votre situation et vos objectifs.</span><sup class="ref">1, 5</sup></p>
+  <p><span data-k="f2">La base du traitement, ce sont des changements durables dans les habitudes de vie&nbsp;:</span><sup class="ref">6</sup></p>
+  <ul>
+    <li><span data-k="f3">l'alimentation, sans régime strict&nbsp;;</span><sup class="ref">6</sup></li>
+    <li><span data-k="f4">l'activité physique, qui fait du bien à la santé même sans perte de poids&nbsp;;</span><sup class="ref">6</sup></li>
+    <li><span data-k="f5">le rapport à la nourriture et le bien-être psychique, avec un soutien si nécessaire.</span><sup class="ref">5, 6</sup></li>
+  </ul>
+  <p><span data-k="f6">Plusieurs professionnels peuvent vous accompagner&nbsp;: médecin de famille, diététicien ou diététicienne, psychologue, physiothérapeute.</span><sup class="ref">6</sup></p>
+  <p><span data-k="f7">Dans certains cas, le médecin peut ajouter un médicament sur ordonnance ou proposer une opération de l'estomac (chirurgie bariatrique). Ces traitements s'ajoutent aux changements d'habitudes&nbsp;; ils ne les remplacent pas.</span><sup class="ref">1, 6</sup></p>
+  <p><span data-k="f8">L'opération est en général envisagée à partir d'un IMC de 35, quand les autres traitements n'ont pas suffi.</span><sup class="ref">5, 6</sup></p>
+  <p><span data-k="f9">Le suivi continue ensuite, car le poids peut remonter, notamment à l'arrêt d'un traitement.</span><sup class="ref">6</sup></p>
+  <p><a class="more" href="prise-en-charge.html" data-file="prise-en-charge.html" data-site="linkCov">Voir ce que l'assurance de base prend en charge</a></p>
+</section>
+
+<section class="card" aria-labelledby="s7-title">
+  <h2 id="s7-title" data-k="s7">Quand en parler à son médecin</h2>
+  <p><span data-k="g1">Si votre IMC est de 30 ou plus, si votre tour de taille dépasse les repères ci-dessus, ou simplement si votre poids vous inquiète, parlez-en à votre médecin de famille.</span></p>
+  <p><span data-k="g2">Il ou elle peut faire le point sur votre santé, rechercher d'éventuelles maladies associées et vous proposer un accompagnement.</span><sup class="ref">1, 5</sup></p>
+</section>
+
+<section class="card" aria-labelledby="ref-title">
+  <h2 id="ref-title" data-k="refTitle">Sources</h2>
+  <p class="eg"><span data-k="refIntro">Les petits chiffres dans le texte renvoient aux sources ci-dessous. Pages consultées le 27 décembre 2026.</span></p>
+  <ol class="refs">
+    <li><span data-k="r1">Organisation mondiale de la santé (OMS). Obésité et surpoids. Principaux repères, mise à jour du 7 octobre 2026.</span> <a href="https://www.who.int/fr/news-room/fact-sheets/detail/obesity-and-overweight" data-href-fr="https://www.who.int/fr/news-room/fact-sheets/detail/obesity-and-overweight" data-href-x="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight">who.int</a></li>
+    <li><span data-k="r2">Office fédéral de la santé publique (OFSP). Surpoids et obésité.</span> <a href="https://www.bag.admin.ch/fr/surpoids-et-obesite">bag.admin.ch</a></li>
+    <li><span data-k="r3">OFSP. Surpoids&nbsp;: connaissances de la population en 2022. Fiche d'information, février 2024.</span> <a href="https://www.bag.admin.ch/dam/bag/fr/dokumente/npp/faktenblaetter/faktenblaetter-koerpergewicht-bewegung/faktenblatt-wissen-uebergewicht.pdf.download.pdf/Fiche_information_connaissances_population_obesite_2022.pdf">bag.admin.ch (PDF)</a></li>
+    <li><span data-k="r4">Office fédéral de la statistique (OFS). Enquête suisse sur la santé 2022&nbsp;: surpoids et obésité. Novembre 2024.</span> <a href="https://dam-api.bfs.admin.ch/hub/api/dam/assets/32669765/master">bfs.admin.ch (PDF)</a></li>
+    <li><span data-k="r5">OFSP et Association suisse pour l'étude du métabolisme et de l'obésité (ASEMO). Guide pratique contre l'obésité, version courte du consensus de la Société suisse d'endocrinologie et de diabétologie (SSED). 2017.</span> <a href="https://www.bag.admin.ch/fr/guide-pratique-contre-lobesite">bag.admin.ch</a></li>
+    <li><span data-k="r6">Hôpitaux universitaires de Genève (HUG), Service de médecine de premier recours. Obésité. Stratégie 2025.</span> <a href="https://www.hug.ch/sites/interhug/files/2025-09/strategie_obesite_2025_1.pdf">hug.ch (PDF)</a></li>
+    <li><span data-k="r7">Rubino F, et al. Definition and diagnostic criteria of clinical obesity. The Lancet Diabetes &amp; Endocrinology, 2025&nbsp;; 13&nbsp;: 221-262 (en anglais).</span> <a href="https://doi.org/10.1016/S2213-8587%2824%2900316-4">doi.org</a></li>
+  </ol>
+</section>
+
+<style>
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--grey);font-size:.875rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<footer>
+  <p data-k="f1x">Information générale, sans valeur de conseil médical. Elle ne remplace pas une consultation.</p>
+  <p><a href="https://tally.so/r/e5EPZo" data-k="report">Signaler une erreur</a></p>
+  <p data-k="reportNote">Le formulaire s'ouvre sur un autre site, tally.so. N'y indiquez ni votre nom ni aucune donnée de santé.</p>
+  <p data-k="f2x">État&nbsp;: décembre 2026.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+/* French is the text in the page; the other three languages are held here. */
+var TR={
+ "en": {
+  "kicker": "Obesity explained simply",
+  "draft": "Draft. To be reviewed before release.",
+  "h1": "Understanding obesity",
+  "intro": "Obesity is a disease, not a character flaw. This page explains in plain words what it is, where it comes from, what the risks are and how it is treated.",
+  "s1": "A disease",
+  "a1": "Obesity is an excess of body fat that can harm health. The World Health Organization (WHO) describes it as a complex chronic disease: it lasts a long time and it has several causes.",
+  "a2": "It is neither a personal choice nor a lack of willpower.",
+  "a3": "People who live with it are nevertheless often judged: they are told they eat too much and move too little. The Swiss Federal Office of Public Health (FOPH) points out that obesity is a chronic disease and should be treated as one.",
+  "s2": "How it is recognised",
+  "b1": "The first marker is the body mass index (BMI): weight in kilos, divided by height in metres multiplied by itself.",
+  "b1x": "Example: 95 kg and 1.70 m give 95 ÷ (1.70 × 1.70) = 32.9.",
+  "k1": "BMI 25 to 29.9",
+  "v1": "Overweight",
+  "k2": "BMI 30 to 34.9",
+  "v2": "Obesity, class 1",
+  "k3": "BMI 35 to 39.9",
+  "v3": "Obesity, class 2",
+  "k4": "BMI 40 or more",
+  "v4": "Obesity, class 3",
+  "bnote": "Thresholds for adults.",
+  "b2": "BMI is a marker, not a diagnosis on its own. It does not tell fat from muscle.",
+  "b3": "This is why an international group of experts recommends adding another measurement, such as waist size.",
+  "b4": "Waist size reflects the fat around the belly, which is directly linked to certain diseases, in particular diabetes and high blood pressure. In Switzerland, the risk is considered high above 88 cm in women and 102 cm in men.",
+  "s3": "Where it comes from",
+  "c1": "There is no single cause. Obesity arises where each person's body meets the surroundings they live in.",
+  "c2": "Heredity: some people gain weight more easily than others.",
+  "c3": "Surroundings: highly processed food and few occasions to move.",
+  "c4": "Stress and lack of sleep.",
+  "c5": "Mental state, for example depression.",
+  "c6": "Certain medicines, which can cause weight gain.",
+  "c7": "More rarely, a hormonal disease or a genetic disease.",
+  "c8": "The body also defends its weight. After a strict diet it adapts for a long time, for example by using less energy at rest. This is one reason why lost weight often comes back.",
+  "c9": "If you think a medicine is making you gain weight, do not stop it on your own: talk to your doctor or pharmacy.",
+  "s4": "Its risks for health",
+  "d1": "Obesity raises the risk of several diseases:",
+  "d2": "type 2 diabetes;",
+  "d3": "high blood pressure, heart attack, stroke and heart failure;",
+  "d4": "certain cancers, in particular of the bowel and, in women, of the breast and the womb;",
+  "d5": "liver and kidney diseases;",
+  "d6": "sleep apnoea, meaning pauses in breathing during the night;",
+  "d7": "worn joints (osteoarthritis) and back pain;",
+  "d8": "reduced fertility;",
+  "d9": "depression.",
+  "d10": "A higher risk does not mean the disease is bound to come. In Switzerland, 15% of people with obesity say they have diabetes, against 2% of people of normal weight. For high blood pressure the figures are 40% against 12%.",
+  "d11": "Even a modest weight loss, from 5% of body weight, can already improve some of these diseases.",
+  "s5": "A common disease",
+  "e1": "In Switzerland in 2022, 12% of people aged 15 and over had obesity, and 31% were overweight. In 1992, obesity affected 5% of the population.",
+  "e2": "These figures come from a survey in which people report their own weight and height. The real figures are probably somewhat higher.",
+  "e3": "Worldwide, about one person in seven lives with obesity.",
+  "s6": "How it is treated",
+  "f1": "Obesity is treated over the long term, like other chronic diseases. Treatment is chosen with your doctor, according to your situation and your goals.",
+  "f2": "The basis of treatment is lasting changes in daily habits:",
+  "f3": "eating, without a strict diet;",
+  "f4": "physical activity, which is good for health even without weight loss;",
+  "f5": "your relationship with food and your mental well-being, with support if needed.",
+  "f6": "Several professionals can support you: family doctor, dietitian, psychologist, physiotherapist.",
+  "f7": "In some cases, the doctor may add a prescription medicine or suggest an operation on the stomach (bariatric surgery). These treatments come on top of the changes in habits; they do not replace them.",
+  "f8": "Surgery is generally considered from a BMI of 35, when other treatments have not been enough.",
+  "f9": "Follow-up then continues, because weight can go up again, especially when a treatment is stopped.",
+  "s7": "When to talk to your doctor",
+  "g1": "If your BMI is 30 or more, if your waist size is above the markers given above, or simply if your weight worries you, talk to your family doctor.",
+  "g2": "He or she can review your health, look for any related diseases and suggest support.",
+  "refTitle": "Sources",
+  "refIntro": "The small numbers in the text refer to the sources below. Pages consulted on 27 December 2026.",
+  "r1": "World Health Organization (WHO). Obesity and overweight. Fact sheet, updated 7 October 2026.",
+  "r2": "Swiss Federal Office of Public Health (FOPH). Surpoids et obésité (in French).",
+  "r3": "FOPH. Surpoids : connaissances de la population en 2022. Fact sheet, February 2024 (in French).",
+  "r4": "Swiss Federal Statistical Office (FSO). Enquête suisse sur la santé 2022 : surpoids et obésité. November 2024 (in French).",
+  "r5": "FOPH and Swiss Association for the Study of Metabolism and Obesity (ASEMO). Guide pratique contre l'obésité, short version of the consensus of the Swiss Society of Endocrinology and Diabetology (SGED-SSED). 2017 (in French).",
+  "r6": "Geneva University Hospitals (HUG), primary care medicine service. Obésité. Strategy 2025 (in French).",
+  "r7": "Rubino F, et al. Definition and diagnostic criteria of clinical obesity. The Lancet Diabetes & Endocrinology, 2025; 13: 221–262.",
+  "f1x": "General information, not medical advice. It does not replace a consultation.",
+  "report": "Report an error",
+  "reportNote": "The form opens on another site, tally.so. Do not give your name or any health details there.",
+  "f2x": "As of: December 2026."
+ },
+ "de": {
+  "kicker": "Adipositas einfach erklärt",
+  "draft": "Entwurf. Vor der Veröffentlichung prüfen.",
+  "h1": "Adipositas verstehen",
+  "intro": "Adipositas ist eine Krankheit, kein Charakterfehler. Diese Seite erklärt in einfachen Worten, was sie ist, woher sie kommt, welche Risiken sie mit sich bringt und wie sie behandelt wird.",
+  "s1": "Eine Krankheit",
+  "a1": "Adipositas ist ein Übermass an Körperfett, das der Gesundheit schaden kann. Die Weltgesundheitsorganisation (WHO) beschreibt sie als komplexe chronische Krankheit: Sie dauert lange und hat mehrere Ursachen.",
+  "a2": "Sie ist weder eine persönliche Entscheidung noch ein Mangel an Willenskraft.",
+  "a3": "Trotzdem werden Betroffene oft verurteilt: Man wirft ihnen vor, zu viel zu essen und sich zu wenig zu bewegen. Das Bundesamt für Gesundheit (BAG) hält fest, dass Adipositas eine chronische Krankheit ist und als solche behandelt werden soll.",
+  "s2": "Wie man sie erkennt",
+  "b1": "Der erste Anhaltspunkt ist der Body-Mass-Index (BMI): das Gewicht in Kilogramm, geteilt durch die Körpergrösse in Metern mal sich selbst.",
+  "b1x": "Beispiel: 95 kg bei 1,70 m ergeben 95 ÷ (1,70 × 1,70) = 32,9.",
+  "k1": "BMI 25 bis 29,9",
+  "v1": "Übergewicht",
+  "k2": "BMI 30 bis 34,9",
+  "v2": "Adipositas Grad 1",
+  "k3": "BMI 35 bis 39,9",
+  "v3": "Adipositas Grad 2",
+  "k4": "BMI 40 oder mehr",
+  "v4": "Adipositas Grad 3",
+  "bnote": "Grenzwerte für Erwachsene.",
+  "b2": "Der BMI ist ein Anhaltspunkt, für sich allein aber keine Diagnose. Er unterscheidet nicht zwischen Fett und Muskeln.",
+  "b3": "Deshalb empfiehlt eine internationale Expertengruppe, ihn durch eine weitere Messung zu ergänzen, zum Beispiel den Bauchumfang.",
+  "b4": "Der Bauchumfang gibt Auskunft über das Bauchfett, das direkt mit bestimmten Krankheiten zusammenhängt, vor allem mit Diabetes und Bluthochdruck. In der Schweiz gilt das Risiko als hoch bei mehr als 88 cm bei Frauen und mehr als 102 cm bei Männern.",
+  "s3": "Woher sie kommt",
+  "c1": "Es gibt nicht die eine Ursache. Adipositas entsteht im Zusammenspiel zwischen dem Körper eines Menschen und der Umgebung, in der er lebt.",
+  "c2": "Vererbung: Manche Menschen nehmen leichter zu als andere.",
+  "c3": "Lebensumfeld: stark verarbeitete Nahrung und wenig Gelegenheit zur Bewegung.",
+  "c4": "Stress und Schlafmangel.",
+  "c5": "Die psychische Verfassung, zum Beispiel eine Depression.",
+  "c6": "Bestimmte Medikamente, die zu einer Gewichtszunahme führen können.",
+  "c7": "Seltener eine hormonelle oder eine genetische Erkrankung.",
+  "c8": "Der Körper verteidigt zudem sein Gewicht. Nach einer strengen Diät passt er sich für lange Zeit an, zum Beispiel indem er in Ruhe weniger Energie verbraucht. Das ist einer der Gründe, weshalb das verlorene Gewicht oft zurückkommt.",
+  "c9": "Wenn Sie vermuten, dass ein Medikament Sie zunehmen lässt, setzen Sie es nicht selbst ab: Sprechen Sie mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+  "s4": "Ihre Risiken für die Gesundheit",
+  "d1": "Adipositas erhöht das Risiko für mehrere Krankheiten:",
+  "d2": "Typ-2-Diabetes;",
+  "d3": "Bluthochdruck, Herzinfarkt, Schlaganfall und Herzschwäche;",
+  "d4": "bestimmte Krebsarten, vor allem Darmkrebs und bei Frauen Brust- und Gebärmutterkrebs;",
+  "d5": "Leber- und Nierenkrankheiten;",
+  "d6": "Schlafapnoe, also Atempausen in der Nacht;",
+  "d7": "Gelenkverschleiss (Arthrose) und Rückenschmerzen;",
+  "d8": "verminderte Fruchtbarkeit;",
+  "d9": "Depression.",
+  "d10": "Ein höheres Risiko bedeutet nicht, dass die Krankheit zwingend eintritt. In der Schweiz geben 15 % der Menschen mit Adipositas an, Diabetes zu haben, gegenüber 2 % der Normalgewichtigen. Beim Bluthochdruck sind es 40 % gegenüber 12 %.",
+  "d11": "Schon eine bescheidene Gewichtsabnahme, ab 5 % des Körpergewichts, kann einige dieser Krankheiten verbessern.",
+  "s5": "Eine häufige Krankheit",
+  "e1": "In der Schweiz hatten 2022 12 % der Personen ab 15 Jahren Adipositas und 31 % Übergewicht. 1992 waren 5 % der Bevölkerung von Adipositas betroffen.",
+  "e2": "Diese Zahlen stammen aus einer Befragung, in der die Personen Gewicht und Grösse selbst angeben. Die tatsächlichen Zahlen liegen vermutlich etwas höher.",
+  "e3": "Weltweit lebt etwa jeder siebte Mensch mit Adipositas.",
+  "s6": "Wie sie behandelt wird",
+  "f1": "Adipositas wird langfristig behandelt, wie andere chronische Krankheiten. Die Behandlung wählen Sie gemeinsam mit Ihrer Ärztin oder Ihrem Arzt, je nach Ihrer Situation und Ihren Zielen.",
+  "f2": "Die Grundlage der Behandlung sind dauerhafte Veränderungen der Lebensgewohnheiten:",
+  "f3": "die Ernährung, ohne strenge Diät;",
+  "f4": "die Bewegung, die der Gesundheit auch ohne Gewichtsabnahme guttut;",
+  "f5": "das Verhältnis zum Essen und das psychische Wohlbefinden, bei Bedarf mit Unterstützung.",
+  "f6": "Mehrere Fachpersonen können Sie begleiten: Hausärztin oder Hausarzt, Ernährungsberatung, Psychologie, Physiotherapie.",
+  "f7": "In manchen Fällen kann die Ärztin oder der Arzt zusätzlich ein rezeptpflichtiges Medikament verschreiben oder eine Magenoperation (bariatrische Chirurgie) vorschlagen. Diese Behandlungen kommen zu den Veränderungen der Gewohnheiten hinzu; sie ersetzen sie nicht.",
+  "f8": "Eine Operation wird in der Regel ab einem BMI von 35 erwogen, wenn die anderen Behandlungen nicht ausgereicht haben.",
+  "f9": "Danach geht die Betreuung weiter, denn das Gewicht kann wieder steigen, besonders nach dem Absetzen einer Behandlung.",
+  "s7": "Wann ärztlichen Rat holen",
+  "g1": "Wenn Ihr BMI 30 oder mehr beträgt, wenn Ihr Bauchumfang über den oben genannten Werten liegt oder wenn Ihr Gewicht Sie einfach beunruhigt, sprechen Sie mit Ihrer Hausärztin oder Ihrem Hausarzt.",
+  "g2": "Sie oder er kann Ihre Gesundheit beurteilen, nach Begleiterkrankungen suchen und Ihnen eine Begleitung vorschlagen.",
+  "refTitle": "Quellen",
+  "refIntro": "Die kleinen Zahlen im Text verweisen auf die folgenden Quellen. Seiten abgerufen am 27. Dezember 2026.",
+  "r1": "Weltgesundheitsorganisation (WHO). Obesity and overweight. Faktenblatt, aktualisiert am 7. Oktober 2026 (auf Englisch).",
+  "r2": "Bundesamt für Gesundheit (BAG). Surpoids et obésité (auf Französisch).",
+  "r3": "BAG. Surpoids : connaissances de la population en 2022. Faktenblatt, Februar 2024 (auf Französisch).",
+  "r4": "Bundesamt für Statistik (BFS). Enquête suisse sur la santé 2022 : surpoids et obésité. November 2024 (auf Französisch).",
+  "r5": "BAG und ASEMO-SAMO. Guide pratique contre l'obésité, Kurzfassung des Konsensus der Schweizerischen Gesellschaft für Endokrinologie und Diabetologie (SGED). 2017 (auf Französisch; auch auf Deutsch erhältlich).",
+  "r6": "Universitätsspitäler Genf (HUG), Dienst für Hausarztmedizin. Obésité. Strategie 2025 (auf Französisch).",
+  "r7": "Rubino F, et al. Definition and diagnostic criteria of clinical obesity. The Lancet Diabetes & Endocrinology, 2025; 13: 221–262 (auf Englisch).",
+  "f1x": "Allgemeine Information, keine medizinische Beratung. Sie ersetzt keine Konsultation.",
+  "report": "Fehler melden",
+  "reportNote": "Das Formular öffnet sich auf einer anderen Website, tally.so. Geben Sie dort weder Ihren Namen noch Gesundheitsdaten an.",
+  "f2x": "Stand: Dezember 2026."
+ },
+ "it": {
+  "kicker": "L'obesità spiegata in modo semplice",
+  "draft": "Bozza. Da verificare prima della diffusione.",
+  "h1": "Capire l'obesità",
+  "intro": "L'obesità è una malattia, non un difetto di carattere. Questa pagina spiega con parole semplici che cos'è, da dove viene, quali rischi comporta e come si cura.",
+  "s1": "Una malattia",
+  "a1": "L'obesità è un eccesso di grasso nel corpo che può nuocere alla salute. L'Organizzazione mondiale della sanità (OMS) la descrive come una malattia cronica complessa: dura a lungo e ha più cause.",
+  "a2": "Non è né una scelta personale né una mancanza di volontà.",
+  "a3": "Eppure le persone interessate vengono spesso giudicate: si rimprovera loro di mangiare troppo e di muoversi troppo poco. L'Ufficio federale della sanità pubblica (UFSP) ricorda che l'obesità è una malattia cronica e che va curata come tale.",
+  "s2": "Come si riconosce",
+  "b1": "Il primo riferimento è l'indice di massa corporea (IMC): il peso in chili, diviso per l'altezza in metri moltiplicata per se stessa.",
+  "b1x": "Esempio: 95 kg per 1,70 m danno 95 ÷ (1,70 × 1,70) = 32,9.",
+  "k1": "IMC da 25 a 29,9",
+  "v1": "Sovrappeso",
+  "k2": "IMC da 30 a 34,9",
+  "v2": "Obesità di grado 1",
+  "k3": "IMC da 35 a 39,9",
+  "v3": "Obesità di grado 2",
+  "k4": "IMC di 40 o più",
+  "v4": "Obesità di grado 3",
+  "bnote": "Soglie per gli adulti.",
+  "b2": "L'IMC è un riferimento, ma da solo non è una diagnosi. Non distingue il grasso dai muscoli.",
+  "b3": "Per questo un gruppo internazionale di esperti raccomanda di completarlo con un'altra misura, per esempio il girovita.",
+  "b4": "Il girovita dà un'indicazione sul grasso addominale, che è direttamente legato ad alcune malattie, in particolare al diabete e all'ipertensione. In Svizzera il rischio è considerato elevato oltre 88 cm nella donna e oltre 102 cm nell'uomo.",
+  "s3": "Da dove viene",
+  "c1": "Non esiste una causa unica. L'obesità nasce dall'incontro tra il corpo di ogni persona e l'ambiente in cui vive.",
+  "c2": "L'ereditarietà: alcune persone ingrassano più facilmente di altre.",
+  "c3": "L'ambiente di vita: cibo molto trasformato e poche occasioni di muoversi.",
+  "c4": "Lo stress e la mancanza di sonno.",
+  "c5": "Lo stato psichico, per esempio una depressione.",
+  "c6": "Alcuni medicamenti, che possono far aumentare di peso.",
+  "c7": "Più raramente, una malattia ormonale o una malattia genetica.",
+  "c8": "Il corpo, inoltre, difende il proprio peso. Dopo una dieta rigida si adatta a lungo, per esempio consumando meno energia a riposo. È uno dei motivi per cui il peso perso spesso ritorna.",
+  "c9": "Se pensa che un medicamento la faccia aumentare di peso, non lo interrompa di sua iniziativa: ne parli con il suo medico o in farmacia.",
+  "s4": "I rischi per la salute",
+  "d1": "L'obesità aumenta il rischio di diverse malattie:",
+  "d2": "il diabete di tipo 2;",
+  "d3": "l'ipertensione, l'infarto, l'ictus e l'insufficienza cardiaca;",
+  "d4": "alcuni tumori, in particolare dell'intestino e, nella donna, del seno e dell'utero;",
+  "d5": "malattie del fegato e dei reni;",
+  "d6": "le apnee del sonno, cioè pause della respirazione durante la notte;",
+  "d7": "l'usura delle articolazioni (artrosi) e il mal di schiena;",
+  "d8": "una riduzione della fertilità;",
+  "d9": "la depressione.",
+  "d10": "Un rischio più alto non significa che la malattia arriverà per forza. In Svizzera il 15 % delle persone con obesità dichiara di avere il diabete, contro il 2 % delle persone di peso normale. Per l'ipertensione le cifre sono 40 % contro 12 %.",
+  "d11": "Anche una perdita di peso modesta, a partire dal 5 % del peso, può già migliorare alcune di queste malattie.",
+  "s5": "Una malattia frequente",
+  "e1": "In Svizzera, nel 2022, il 12 % delle persone dai 15 anni in su aveva un'obesità e il 31 % era in sovrappeso. Nel 1992 l'obesità riguardava il 5 % della popolazione.",
+  "e2": "Queste cifre provengono da un'indagine in cui ognuno indica da sé peso e altezza. Le cifre reali sono probabilmente un po' più alte.",
+  "e3": "Nel mondo, circa una persona su sette vive con l'obesità.",
+  "s6": "Come si cura",
+  "f1": "L'obesità si cura sul lungo periodo, come le altre malattie croniche. Il trattamento si sceglie insieme al medico, secondo la sua situazione e i suoi obiettivi.",
+  "f2": "La base del trattamento sono cambiamenti duraturi nelle abitudini di vita:",
+  "f3": "l'alimentazione, senza diete rigide;",
+  "f4": "l'attività fisica, che fa bene alla salute anche senza perdita di peso;",
+  "f5": "il rapporto con il cibo e il benessere psichico, con un sostegno se necessario.",
+  "f6": "Diversi professionisti possono accompagnarla: medico di famiglia, dietista, psicologo, fisioterapista.",
+  "f7": "In alcuni casi il medico può aggiungere un medicamento su ricetta o proporre un'operazione allo stomaco (chirurgia bariatrica). Questi trattamenti si aggiungono ai cambiamenti di abitudini; non li sostituiscono.",
+  "f8": "L'operazione viene presa in considerazione di regola a partire da un IMC di 35, quando gli altri trattamenti non sono bastati.",
+  "f9": "In seguito l'accompagnamento continua, perché il peso può risalire, soprattutto quando si interrompe un trattamento.",
+  "s7": "Quando parlarne al medico",
+  "g1": "Se il suo IMC è di 30 o più, se il suo girovita supera i valori indicati sopra, o semplicemente se il suo peso la preoccupa, ne parli con il suo medico di famiglia.",
+  "g2": "Potrà valutare la sua salute, cercare eventuali malattie associate e proporle un accompagnamento.",
+  "refTitle": "Fonti",
+  "refIntro": "I piccoli numeri nel testo rimandano alle fonti qui sotto. Pagine consultate il 27 dicembre 2026.",
+  "r1": "Organizzazione mondiale della sanità (OMS). Obesity and overweight. Scheda informativa, aggiornata il 7 ottobre 2026 (in inglese).",
+  "r2": "Ufficio federale della sanità pubblica (UFSP). Surpoids et obésité (in francese).",
+  "r3": "UFSP. Surpoids : connaissances de la population en 2022. Scheda informativa, febbraio 2024 (in francese).",
+  "r4": "Ufficio federale di statistica (UST). Enquête suisse sur la santé 2022 : surpoids et obésité. Novembre 2024 (in francese).",
+  "r5": "UFSP e ASEMO. Guide pratique contre l'obésité, versione breve del consenso della Società svizzera di endocrinologia e diabetologia (SSED). 2017 (in francese; disponibile anche in italiano).",
+  "r6": "Ospedali universitari di Ginevra (HUG), Servizio di medicina di primo ricorso. Obésité. Strategia 2025 (in francese).",
+  "r7": "Rubino F, et al. Definition and diagnostic criteria of clinical obesity. The Lancet Diabetes & Endocrinology, 2025; 13: 221–262 (in inglese).",
+  "f1x": "Informazione generale, senza valore di consulenza medica. Non sostituisce una visita.",
+  "report": "Segnalare un errore",
+  "reportNote": "Il modulo si apre su un altro sito, tally.so. Non vi indichi né il suo nome né dati sulla salute.",
+  "f2x": "Stato: dicembre 2026."
+ }
+};
+var LANGS=['de','fr','it','en'];
+/* Language: the #de, #fr, #it or #en part of the address if present, else the reader's browser language, else French. */
+function pickLang(){
+  var h=String(location.hash||'').slice(1).toLowerCase();
+  if(LANGS.indexOf(h)>=0) return h;
+  var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+  return 'fr';
+}
+var GROUP={fr:"Langue",en:"Language",de:"Sprache",it:"Lingua"};
+var FR={}, nodes=document.querySelectorAll('[data-k]'), cur='fr';
+nodes.forEach(function(n){ FR[n.getAttribute('data-k')]=n.textContent; });
+function setLang(l){
+  cur=l; document.documentElement.lang=l;
+  nodes.forEach(function(n){ var k=n.getAttribute('data-k'); n.textContent=(TR[l]&&TR[l][k])?TR[l][k]:FR[k]; });
+  LANGS.forEach(function(x){ document.getElementById('lang-'+x).setAttribute('aria-pressed',l===x); });
+  document.querySelector('.lang').setAttribute('aria-label',GROUP[l]);
+}
+LANGS.forEach(function(l){ document.getElementById('lang-'+l).addEventListener('click',function(){ setLang(l); try{location.hash=l;}catch(e){} }); });
+addEventListener('hashchange',function(){ var h=String(location.hash||'').slice(1).toLowerCase(); if(LANGS.indexOf(h)>=0&&h!==cur) setLang(h); });
+setLang(pickLang());
+})();
+</script>
+<script>
+/* A source that exists in French and in English: French readers get the French address, the others the English one. */
+(function(){
+function sync(){ var fr=document.documentElement.lang==='fr';
+  document.querySelectorAll('a[data-href-fr]').forEach(function(a){ a.setAttribute('href',a.getAttribute(fr?'data-href-fr':'data-href-x')); }); }
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+<script>
+(function(){
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "L'obésité", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Adipositas", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "L'obesità", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "Obesity", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, TEXT={"linkBmi": {"fr": "Calculer mon IMC sur la page « Prise en charge »", "de": "Meinen BMI auf der Seite «Kostenübernahme» berechnen", "it": "Calcolare il mio IMC nella pagina «Copertura»", "en": "Calculate my BMI on the Coverage page"}, "linkCov": {"fr": "Voir ce que l'assurance de base prend en charge", "de": "Was die Grundversicherung übernimmt", "it": "Che cosa copre l'assicurazione di base", "en": "See what basic insurance covers"}, "draft": {"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, "host": {"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."}};
+function sync(){
+  var l=document.documentElement.lang; if(!NAME[l]) l='fr';
+  var nav=document.querySelector('nav.site');
+  if(nav){ nav.setAttribute('aria-label',NAME[l]); nav.querySelectorAll('a').forEach(function(a,i){ a.textContent=LABELS[l][i]; }); }
+  document.querySelectorAll('[data-site]').forEach(function(n){ var t=TEXT[n.getAttribute('data-site')]; if(t) n.textContent=t[l]; });
+  document.querySelectorAll('a[data-file]').forEach(function(a){ a.setAttribute('href',a.getAttribute('data-file')+'#'+l); });
+  var h=document.querySelector('h1'); if(h&&h.textContent.trim()) document.title=h.textContent.trim();
+}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+</body>
+</html>

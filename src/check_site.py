@@ -18,7 +18,7 @@ from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(os.path.dirname(HERE), 'docs')
-FILES = ['index.html', 'calendrier.html', 'stylo.html', 'prise-en-charge.html', 'a-propos.html']
+FILES = ['index.html', 'calendrier.html', 'stylo.html', 'prise-en-charge.html', 'obesite.html', 'a-propos.html']
 FORM = 'https://tally.so/r/e5EPZo'
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 
@@ -65,7 +65,7 @@ async def run(base, live):
                     i = await pg.evaluate(PROBE)
                     cur = [n for n in i['nav'] if n[2] == 'page']
                     want_host = 1 if f in ('index.html', 'a-propos.html') else 0
-                    ok = (i['lang'] == lang and i['title'] == i['h1'] and len(i['nav']) == 5 and len(cur) == 1 and cur[0][1].startswith(f)
+                    ok = (i['lang'] == lang and i['title'] == i['h1'] and len(i['nav']) == len(FILES) and len(cur) == 1 and cur[0][1].startswith(f)
                           and all(n[1].endswith('#' + lang) for n in i['nav']) and i['over'] <= 0 and i['empty'] == 0 and i['form'] == [FORM]
                           and not errs and not outside and not failed and i['fonts'] >= 2 and i['small'] == 0 and len(i['host']) == want_host)
                     if not ok:
