@@ -22,7 +22,7 @@ SRC_FONTS = os.path.join(HERE, 'fonts')
 OUT = os.path.join(os.path.dirname(HERE), 'docs')
 
 # ---- settings ---------------------------------------------------------------------------------
-DOMAIN = ''                # written to docs/CNAME; '' while the site has no domain of its own
+DOMAIN = 'obesinfo.ch'     # written to docs/CNAME; '' while the site has no domain of its own
 DRAFT = True               # test version: every page carries the draft stamp and asks search engines not to list it
 FORM = 'https://tally.so/r/e5EPZo'     # "report an error" form
 LANGS = ('fr', 'de', 'it', 'en')       # French is the text written in the pages
