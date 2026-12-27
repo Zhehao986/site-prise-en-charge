@@ -205,7 +205,7 @@ sync();
 </script>
 ''' % (json.dumps({l: [lab[l] for _, lab in MENU] for l in LANGS}, ensure_ascii=False),
        json.dumps(MENU_NAME, ensure_ascii=False),
-       json.dumps(dict(LINKS, draft=DRAFT_TEXT, host=HOST), ensure_ascii=False))
+       json.dumps(dict(LINKS, host=HOST, **({'draft': DRAFT_TEXT} if DRAFT else {})), ensure_ascii=False))
 
 
 def head_meta(desc):

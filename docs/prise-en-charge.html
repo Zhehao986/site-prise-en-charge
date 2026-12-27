@@ -266,7 +266,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <script>
 (function(){
 var EN={
- draft:"Draft. To be reviewed before any release.",
  kicker:"Swiss basic health insurance, adults",
  h1:"What does basic health insurance cover for obesity?",
  intro:"Obesity is a chronic disease. Care rests on several measures, decided with a doctor. This page summarises what compulsory health insurance reimburses, and under which conditions.",
@@ -343,7 +342,6 @@ var EN={
  f3:"Published by Zoe."
 };
 var DE={
- draft:"Entwurf. Vor der Veröffentlichung prüfen lassen.",
  kicker:"Schweizer Grundversicherung, Erwachsene",
  h1:"Was übernimmt die Grundversicherung bei Adipositas?",
  intro:"Adipositas ist eine chronische Krankheit. Die Behandlung stützt sich auf mehrere Massnahmen, die mit einer Ärztin oder einem Arzt festgelegt werden. Diese Seite fasst zusammen, was die obligatorische Krankenpflegeversicherung vergütet und unter welchen Bedingungen.",
@@ -420,7 +418,6 @@ var DE={
  f3:"Herausgegeben von Zoe."
 };
 var IT={
- draft:"Bozza. Da far verificare prima della diffusione.",
  kicker:"Assicurazione di base svizzera, adulti",
  h1:"Che cosa copre l'assicurazione di base in caso di obesità?",
  intro:"L'obesità è una malattia cronica. La presa in carico si basa su più misure, decise con un medico. Questa pagina riassume ciò che l'assicurazione obbligatoria delle cure medico-sanitarie rimborsa, e a quali condizioni.",
@@ -552,7 +549,7 @@ setLang(pickLang());
 </script>
 <script>
 (function(){
-var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "L'obésité", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Adipositas", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "L'obesità", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "Obesity", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, TEXT={"linkBmi": {"fr": "Calculer mon IMC sur la page « Prise en charge »", "de": "Meinen BMI auf der Seite «Kostenübernahme» berechnen", "it": "Calcolare il mio IMC nella pagina «Copertura»", "en": "Calculate my BMI on the Coverage page"}, "linkCov": {"fr": "Voir ce que l'assurance de base prend en charge", "de": "Was die Grundversicherung übernimmt", "it": "Che cosa copre l'assicurazione di base", "en": "See what basic insurance covers"}, "draft": {"fr": "Projet. À relire avant diffusion.", "de": "Entwurf. Vor der Veröffentlichung prüfen.", "it": "Bozza. Da verificare prima della diffusione.", "en": "Draft. To be reviewed before release."}, "host": {"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."}};
+var LABELS={"fr": ["Accueil", "Calendrier", "Mode d'emploi du stylo", "Prise en charge", "L'obésité", "À propos"], "de": ["Startseite", "Kalender", "Pen-Anleitung", "Kostenübernahme", "Adipositas", "Über die Website"], "it": ["Inizio", "Calendario", "Istruzioni della penna", "Copertura", "L'obesità", "Chi sono"], "en": ["Home", "Calendar", "Pen instructions", "Coverage", "Obesity", "About"]}, NAME={"fr": "Pages du site", "de": "Seiten der Website", "it": "Pagine del sito", "en": "Site pages"}, TEXT={"linkBmi": {"fr": "Calculer mon IMC sur la page « Prise en charge »", "de": "Meinen BMI auf der Seite «Kostenübernahme» berechnen", "it": "Calcolare il mio IMC nella pagina «Copertura»", "en": "Calculate my BMI on the Coverage page"}, "linkCov": {"fr": "Voir ce que l'assurance de base prend en charge", "de": "Was die Grundversicherung übernimmt", "it": "Che cosa copre l'assicurazione di base", "en": "See what basic insurance covers"}, "host": {"fr": "Ce site est hébergé par GitHub Pages, un service de GitHub (Microsoft, États-Unis). Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, par exemple votre adresse IP.", "de": "Diese Website wird bei GitHub Pages gehostet, einem Dienst von GitHub (Microsoft, USA). Wie jeder Hosting-Anbieter kann GitHub technische Verbindungsdaten speichern, zum Beispiel Ihre IP-Adresse.", "it": "Questo sito è ospitato da GitHub Pages, un servizio di GitHub (Microsoft, Stati Uniti). Come ogni fornitore di hosting, GitHub può registrare dati tecnici di connessione, per esempio il suo indirizzo IP.", "en": "This site is hosted by GitHub Pages, a service of GitHub (Microsoft, United States). Like any host, GitHub may record technical connection data, such as your IP address."}};
 function sync(){
   var l=document.documentElement.lang; if(!NAME[l]) l='fr';
   var nav=document.querySelector('nav.site');
