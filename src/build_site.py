@@ -77,7 +77,7 @@ HOME = {
         t2="Mode d'emploi du stylo d'injection", t2d="Pour retrouver la notice officielle de votre stylo.",
         t3="Ce que l'assurance de base prend en charge", t3d="Un r\u00e9sum\u00e9 de ce que l'assurance de base rembourse en cas d'ob\u00e9sit\u00e9, et \u00e0 quelles conditions.",
         whoTitle="Qui est derri\u00e8re ce site",
-        who1="Zoe, pharmacien en formation postgrade FPH dans le canton de Vaud. Projet priv\u00e9, sans publicit\u00e9 ni financement d'une entreprise pharmaceutique ou d'une assurance.",
+        who1="Zoe, pharmacien en formation postgrade FPH dans le canton de Vaud. Projet priv\u00e9, sans financement d'une entreprise pharmaceutique ou d'une assurance.",
         whoLink="En savoir plus sur ce site"),
     'de': dict(
         h1="Adipositas-Behandlung: die Kostengutsprache rechtzeitig erneuern",
@@ -87,7 +87,7 @@ HOME = {
         t2="Gebrauchsanweisung f\u00fcr den Pen", t2d="Hier finden Sie die offizielle Patienteninformation zu Ihrem Pen.",
         t3="Was die Grundversicherung \u00fcbernimmt", t3d="Eine Zusammenfassung dessen, was die Grundversicherung bei Adipositas verg\u00fctet, und unter welchen Bedingungen.",
         whoTitle="Wer hinter dieser Website steht",
-        who1="Zoe, Apotheker in FPH-Weiterbildung im Kanton Waadt. Privates Projekt, ohne Werbung und ohne Geld von Pharmaunternehmen oder Krankenkassen.",
+        who1="Zoe, Apotheker in FPH-Weiterbildung im Kanton Waadt. Privates Projekt, ohne Geld von Pharmaunternehmen oder Krankenkassen.",
         whoLink="Mehr \u00fcber diese Website"),
     'it': dict(
         h1="Trattamento dell'obesit\u00e0: rinnovare in tempo la garanzia di assunzione dei costi",
@@ -97,7 +97,7 @@ HOME = {
         t2="Istruzioni per l'uso della penna", t2d="Per trovare il foglietto illustrativo ufficiale della sua penna.",
         t3="Che cosa copre l'assicurazione di base", t3d="Un riassunto di ci\u00f2 che l'assicurazione di base rimborsa in caso di obesit\u00e0, e a quali condizioni.",
         whoTitle="Chi c'\u00e8 dietro questo sito",
-        who1="Zoe, farmacista in formazione postgraduata FPH nel Canton Vaud. Progetto privato, senza pubblicit\u00e0 e senza finanziamenti da aziende farmaceutiche o da assicurazioni.",
+        who1="Zoe, farmacista in formazione postgraduata FPH nel Canton Vaud. Progetto privato, senza finanziamenti da aziende farmaceutiche o da assicurazioni.",
         whoLink="Saperne di pi\u00f9 su questo sito"),
     'en': dict(
         h1="Obesity treatment: renewing your cost approval in time",
@@ -107,7 +107,7 @@ HOME = {
         t2="Instructions for the injection pen", t2d="Find the official leaflet for your pen.",
         t3="What basic insurance covers", t3d="A summary of what basic insurance reimburses for obesity, and under which conditions.",
         whoTitle="Who is behind this site",
-        who1="Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no advertising and no funding from any pharmaceutical company or insurer.",
+        who1="Zoe, a pharmacist in postgraduate FPH training in the canton of Vaud. A private project, with no funding from any pharmaceutical company or insurer.",
         whoLink="More about this site"),
 }
 SHARED_WITH_ABOUT = ('kicker', 'draft', 'dataTitle', 'data1', 'f1', 'f2')
